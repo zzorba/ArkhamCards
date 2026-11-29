@@ -14,6 +14,8 @@ import {
   getDeckId,
   isArkhamBuildDeckId,
   isArkhamBuildDeck,
+  campaignDeck,
+  campaignDeckId,
   SYNC_DECK,
   UPLOAD_DECK,
   GroupedUploadedDecks,
@@ -85,7 +87,7 @@ export function uploadCampaignDeckHelper(
       });
     }
     while (deck) {
-      const deckId = getDeckId(deck);
+      const deckId = campaignDeckId(getDeckId(deck));
       if (!deck.previousDeckId) {
         await actions.createBaseDeck(deck, campaignId);
       } else {
@@ -378,6 +380,8 @@ function getPreviousDeck(
     investigator: previousDeck.investigator,
     arkhamdb_id: previousDeck.arkhamdb_id,
     arkhamdb_user: previousDeck.arkhamdb_user,
+    arkhambuild_id: previousDeck.arkhambuild_id,
+    arkhambuild_user: previousDeck.arkhambuild_user,
     local_uuid: previousDeck.local_uuid,
     content: previousDeck.content,
     content_hash: previousDeck.content_hash,
@@ -400,7 +404,8 @@ export function useDeckActions(): DeckActions {
   const [deleteAllArkhamDbDecks] = useDeleteAllArkhamDbDecksMutation();
   const [deleteAllArkhamBuildDecks] = useDeleteAllArkhamBuildDecksMutation();
   const [deleteAllLocalDecks] = useDeleteAllLocalDecksMutation();
-  const deleteDeck = useCallback(async(deckId: DeckId, campaignId: UploadedCampaignId, deleteAllVersions: boolean) => {
+  const deleteDeck = useCallback(async(theDeckId: DeckId, campaignId: UploadedCampaignId, deleteAllVersions: boolean) => {
+    const deckId = campaignDeckId(theDeckId);
     const owner_id = userId || '';
     if (deleteAllVersions) {
       const deckCache = getDeckCache(cache.current, userId);
@@ -619,7 +624,8 @@ export function useDeckActions(): DeckActions {
   const [updateLocalDeck] = useUpdateLocalDeckMutation();
   const [updateArkhamDbDeck] = useUpdateArkhamDbDeckMutation();
   const [updateArkhamBuildDeck] = useUpdateArkhamBuildDeckMutation();
-  const updateDeck = useCallback(async(deck: Deck, campaignId: UploadedCampaignId) => {
+  const updateDeck = useCallback(async(theDeck: Deck, campaignId: UploadedCampaignId) => {
+    const deck = campaignDeck(theDeck);
     const owner_id = userId || '';
     const content_hash = await hashDeck(deck);
     if (deck.local) {
@@ -730,12 +736,13 @@ export function useDeckActions(): DeckActions {
   const [createNextArkhamBuildDeck] = useInsertNextArkhamBuildDeckMutation();
   const [createNextLocalDeck] = useInsertNextLocalDeckMutation();
   const createBaseDeck = useCallback(async(
-    deck: Deck,
+    theDeck: Deck,
     campaignId: UploadedCampaignId,
   ): Promise<void> => {
     if (!userId) {
       throw new Error('No user');
     }
+    const deck = campaignDeck(theDeck);
     const handle = getUserHandle(cache.current, userId);
     const campaignName = getCampaignName(cache.current, campaignId.serverId);
     const cycleCode = getCampaignCycleCode(cache.current, campaignId.serverId);
@@ -807,13 +814,16 @@ export function useDeckActions(): DeckActions {
   }, [createNewDeck, userId]);
 
   const createNextDeck = useCallback(async(
-    deck: Deck,
+    theDeck: Deck,
     campaignId: UploadedCampaignId,
-    previousDeckId: DeckId
+    thePreviousDeckId: DeckId
   ): Promise<void> => {
     if (!userId) {
       throw new Error('No user');
     }
+    // Campaigns store ArkhamDB decks from arkham.build under their ArkhamDB id.
+    const deck = campaignDeck(theDeck);
+    const previousDeckId = campaignDeckId(thePreviousDeckId);
     const deckId = getDeckId(deck);
     const content_hash = await hashDeck(deck);
     const variables = {

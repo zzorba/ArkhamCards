@@ -8,7 +8,7 @@ import {
   MyDecksState,
   makeCampaignChaosBagSelector,
 } from '@reducers';
-import { Campaign, CampaignId, DeckId } from '@actions/types';
+import { Campaign, CampaignId, DeckId, campaignDeckId, isArkhamBuildArkhamDbDeck, arkhamBuildToArkhamDbDeck, ArkhamBuildDeck } from '@actions/types';
 import MiniCampaignT from '@data/interfaces/MiniCampaignT';
 import SingleCampaignT from '@data/interfaces/SingleCampaignT';
 import ChaosBagResultsT from '@data/interfaces/ChaosBagResultsT';
@@ -331,11 +331,21 @@ export function useMyDecks(
               );
             }
             if (arkhamBuildDeckPromise) {
+              const arkhamBuildDecks: ArkhamBuildDeck[] = await arkhamBuildDeckPromise;
               await syncCampaignDecks(
-                await arkhamBuildDeckPromise,
+                filter(arkhamBuildDecks, d => !isArkhamBuildArkhamDbDeck(d)),
                 remoteDecks,
                 deckActions
               );
+              if (!arkhamDbDeckPromise) {
+                // Campaigns know these by their ArkhamDB id. When we are signed in to ArkhamDB
+                // directly, its own sync already covers them.
+                await syncCampaignDecks(
+                  map(filter(arkhamBuildDecks, isArkhamBuildArkhamDbDeck), arkhamBuildToArkhamDbDeck),
+                  remoteDecks,
+                  deckActions
+                );
+              }
             }
           } catch (error) {
             console.log('Could not sync decks at the moment');
@@ -352,7 +362,8 @@ export function useMyDecks(
     }
     // DeckId.uuid is the local uuid, the ArkhamDB id or the arkham.build id.
     const remoteDeckIds = new Set(map(remoteMyDecks, (d) => d.id.uuid));
-    const filteredMyDecks = filter(myDecks, (d) => !remoteDeckIds.has(d.id.uuid));
+    // Campaigns store ArkhamDB decks from arkham.build under their ArkhamDB id.
+    const filteredMyDecks = filter(myDecks, (d) => !remoteDeckIds.has(campaignDeckId(d.id).uuid));
     return reverse(
       sortBy([...filteredMyDecks, ...remoteMyDecks], (r) => r.date_update)
     );

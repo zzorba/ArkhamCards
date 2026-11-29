@@ -25,11 +25,15 @@ import useArkhamBuildCustomCards from '@data/hooks/useArkhamBuildCustomCards';
 
 import { useAppDispatch } from '@app/store';
 import {
+  arkhamBuildArkhamDbUuid,
+  arkhamBuildDeckId,
   CampaignId,
   Customizations,
   Deck,
   DeckId,
   EditDeckState,
+  isArkhamBuildDeck,
+  isArkhamDbDeckId,
   ParsedDeck,
   Slots,
 } from '@actions/types';
@@ -373,6 +377,28 @@ function useParsedDeckHelper(
     cardsMissing: !cardsLoading && cardsMissing,
     dirty: dirtyRef,
   };
+}
+
+/**
+ * A deck opened by its ArkhamDB id (e.g. from a campaign) uses the copy that arkham.build
+ * serves when we have one, so it is viewed and saved as that arkham.build deck.
+ */
+export function usePreferredDeckId(id: DeckId): DeckId {
+  const copyUuid = isArkhamDbDeckId(id) ? arkhamBuildArkhamDbUuid(id.id) : undefined;
+  const copyUser = useSelector((state: AppState) => {
+    const copy = copyUuid ? state.decks.all[copyUuid] : undefined;
+    return copy && isArkhamBuildDeck(copy) ? copy.arkhambuild_user : undefined;
+  });
+  const copyOwner = useSelector((state: AppState) => {
+    const copy = copyUuid ? state.decks.all[copyUuid] : undefined;
+    return copy && isArkhamBuildDeck(copy) ? copy.arkhamdb_owner : undefined;
+  });
+  return useMemo(() => {
+    if (!copyUser || !isArkhamDbDeckId(id)) {
+      return id;
+    }
+    return arkhamBuildDeckId(copyUser, `${id.id}`, 'arkhamdb', copyOwner);
+  }, [id, copyUser, copyOwner]);
 }
 
 export function useParsedDeckWithFetch(

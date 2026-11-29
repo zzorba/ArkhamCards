@@ -11,6 +11,7 @@ import {
   InvestigatorTraumaData,
   Trauma,
   DeckId,
+  isArkhamBuildDeckId,
   SYSTEM_BASED_GUIDE_INPUT_TYPES,
   SYSTEM_BASED_GUIDE_INPUT_IDS,
   DelayedDeckEdits,
@@ -48,6 +49,16 @@ export interface CampaignGuideActions {
   undo: (scenarioId: string) => void;
   setBinaryAchievement: (achievementId: string, value: boolean) => void;
   setCountAchievement: (achievementId: string, value: number) => void;
+}
+
+function undoUpgradeMessage(deckId: DeckId): string {
+  if (deckId.local) {
+    return t`Looks like you are trying to undo a deck upgrade.\n\nNote that the app will NOT delete your latest deck upgrade, so your deck will still have the earlier changes applied.\n\nYou can view the deck and delete the most recent 'upgrade' to put things back the way they were.`;
+  }
+  if (isArkhamBuildDeckId(deckId)) {
+    return t`Looks like you are trying to undo a deck upgrade.\n\nNote that the app will NOT delete your latest deck upgrade from arkham.build, so your deck will still have the earlier changes applied.\n\nYou can view the deck and delete the most recent 'upgrade' to put things back the way they were.`;
+  }
+  return t`Looks like you are trying to undo a deck upgrade.\n\nNote that the app will NOT delete your latest deck upgrade from ArkhamDB, so your deck will still have the earlier changes applied.\n\nYou can view the deck and delete the most recent 'upgrade' to put things back the way they were.`;
 }
 
 export default class CampaignStateHelper {
@@ -234,8 +245,7 @@ export default class CampaignStateHelper {
       // This is a deck upgrade action.
       Alert.alert(
         isUpgrade ? t`Undo deck upgrade?` : t`Undo deck change?`,
-        isUpgrade ?
-          t`Looks like you are trying to undo a deck upgrade.\n\nNote that the app will NOT delete your latest deck upgrade from ArkhamDB, so your deck will still have the earlier changes applied.\n\nYou can view the deck and delete the most recent 'upgrade' to put things back the way they were.` :
+        isUpgrade ? undoUpgradeMessage(latestInput.deckId) :
           t`Looks like you are trying to undo a deck save.\n\nThe app will NOT be able to undo these changes, so if you proceed again the changes might be applied twice. You should view the deck and manually undo the edits before reapplying the changes.`,
         [
           {

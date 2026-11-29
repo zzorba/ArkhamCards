@@ -24,7 +24,9 @@ import {
   ARKHAM_BUILD_LOGIN,
   ARKHAM_BUILD_LOGIN_ERROR,
   ARKHAM_BUILD_LOGOUT,
+  ARKHAM_BUILD_SET_USER,
   SET_ARKHAM_BUILD_DECKS,
+  isArkhamBuildArkhamDbDeck,
   ArkhamDbDeck,
   ArkhamBuildDeck,
   SET_PACK_DRAFT,
@@ -105,13 +107,20 @@ export function completePatreonLoginFromRedirect(
 }
 
 export function logout(): ThunkAction<void, AppState, unknown, Action<string>> {
-  return (dispatch) => {
+  return (dispatch, getState) => {
     dispatch({
       type: ARKHAMDB_LOGIN_STARTED,
     });
     signOutFlow().then(() => {
+      const arkhamBuildArkhamDbIds: number[] = [];
+      forEach(getState().decks.all, deck => {
+        if (deck && isArkhamBuildArkhamDbDeck(deck)) {
+          arkhamBuildArkhamDbIds.push(parseInt(deck.arkhambuild_id, 10));
+        }
+      });
       dispatch({
         type: ARKHAMDB_LOGOUT,
+        arkhamBuildArkhamDbIds,
       });
     });
   };
@@ -304,6 +313,7 @@ export function refreshMyArkhamBuildDecks(): ThunkAction<Promise<ArkhamBuildDeck
     }
     try {
       const profile = await getArkhamBuildProfile();
+      dispatch({ type: ARKHAM_BUILD_SET_USER, user: profile.id });
       const response = await fetchArkhamBuildDecks(profile.id);
       // Deck lists need the custom cards (e.g. a fan-made investigator) before the decks show up.
       forEach(response.decks, deck => addFanMadeContent(deck.fan_made_content));
@@ -311,6 +321,7 @@ export function refreshMyArkhamBuildDecks(): ThunkAction<Promise<ArkhamBuildDeck
       dispatch({
         type: SET_ARKHAM_BUILD_DECKS,
         decks: response.decks,
+        arkhamDbAvailable: response.arkhamDbAvailable,
         timestamp: new Date(),
       });
       return response.decks;

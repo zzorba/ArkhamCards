@@ -11,6 +11,7 @@ import {
   SET_ARKHAM_BUILD_DECKS,
   ARKHAM_BUILD_LOGOUT,
   isArkhamBuildDeck,
+  isArkhamBuildArkhamDbDeck,
   NEW_DECK_AVAILABLE,
   DELETE_DECK,
   UPDATE_DECK,
@@ -382,10 +383,11 @@ export default function(
   }
   if (action.type === SET_ARKHAM_BUILD_DECKS) {
     const all: DecksMap = { ...state.all };
-    // Track existing arkham.build decks for removal
+    // Track existing arkham.build decks for removal. If arkham.build could not reach
+    // ArkhamDB this time, keep the ArkhamDB decks it gave us before.
     const abDecks: { [uuid: string]: boolean | undefined } = {};
     forEach(state.all, deck => {
-      if (deck && isArkhamBuildDeck(deck)) {
+      if (deck && isArkhamBuildDeck(deck) && (action.arkhamDbAvailable || !isArkhamBuildArkhamDbDeck(deck))) {
         abDecks[getDeckId(deck).uuid] = true;
       }
     });

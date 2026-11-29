@@ -34,7 +34,7 @@ import space, { xs, s } from '@styles/space';
 import COLORS from '@styles/colors';
 import { showCardCharts, showDrawSimulator } from '@components/nav/helper';
 import StyleContext from '@styles/StyleContext';
-import { useParsedDeckWithFetch, useShowDrawWeakness } from '@components/deck/hooks';
+import { useParsedDeckWithFetch, usePreferredDeckId, useShowDrawWeakness } from '@components/deck/hooks';
 import { useAdjustXpDialog, AlertButton, useAlertDialog, useBasicDialog, useSaveDialog, useSimpleTextDialog, useUploadLocalDeckDialog, useDialog } from '@components/deck/dialogs';
 import { Toggles, useBackButton, useCopyAction, useEffectUpdate, useFlag, useRequiredCards, useSettingValue, useTabooSet, useToggles } from '@components/core/hooks';
 import DeckBubbleHeader from '@components/deck/section/DeckBubbleHeader';
@@ -206,7 +206,8 @@ function DeckDetailView({
   const navigation = useNavigation();
 
   // Extract all params from route
-  const { id, title, subtitle, campaignId, modal, initialMode, fromCampaign } = route.params;
+  const { id: routeId, title, subtitle, campaignId, modal, initialMode, fromCampaign } = route.params;
+  const id = usePreferredDeckId(routeId);
 
   const { lang, arkhamDbDomain } = useContext(LanguageContext);
   const { backgroundStyle, colors, darkMode, typography, width } = useContext(StyleContext);
@@ -214,7 +215,7 @@ function DeckDetailView({
   const campaign = useCampaign(campaignId);
   const dispatch = useDispatch();
   const deckDispatch: DeckDispatch = useDispatch();
-  const { userId, arkhamDbUser, arkhamDb, arkhamBuild: arkhamBuildSignedIn } = useContext(ArkhamCardsAuthContext);
+  const { userId, arkhamDbUser, arkhamDb, arkhamBuild: arkhamBuildSignedIn, arkhamBuildUser } = useContext(ArkhamCardsAuthContext);
   const singleCardView = useSettingValue('single_card');
   const parsedDeckObj = useParsedDeckWithFetch(id, deckActions, initialMode);
   const [xpAdjustmentDialog, showXpAdjustmentDialog] = useAdjustXpDialog(parsedDeckObj);
@@ -717,7 +718,10 @@ function DeckDetailView({
   });
   const authedForEdits: boolean = !!deck && (
     deck.local ||
-    (isArkhamBuildDeck(deck) ? arkhamBuildSignedIn : ((arkhamDb && !arkhamDbUser) || deck.user_id === arkhamDbUser))
+    (isArkhamBuildDeck(deck) ?
+      // Until the signed in account is known, assume it owns the deck.
+      (arkhamBuildSignedIn && (!arkhamBuildUser || deck.arkhambuild_user === arkhamBuildUser)) :
+      ((arkhamDb && !arkhamDbUser) || deck.user_id === arkhamDbUser))
   );
   const editable = !!deckEdits?.editable && authedForEdits;
   const suggestArkhamDbLogin = !!deckEdits?.editable && !authedForEdits;
@@ -869,10 +873,10 @@ function DeckDetailView({
   }, [deck, arkhamDbDomain]);
 
   const viewArkhamBuild = useCallback(() => {
-    if (deck && !deck.local) {
-      Linking.openURL(`https://arkham.build/deck/view/${deckId.uuid}`);
+    if (deck && isArkhamBuildDeck(deck)) {
+      Linking.openURL(`https://arkham.build/deck/view/${deck.arkhambuild_id}`);
     }
-  }, [deck, deckId]);
+  }, [deck]);
 
   const deleteDeckPressed = useCallback(() => {
     if (!deck) {
@@ -939,14 +943,16 @@ function DeckDetailView({
       showDrawSimulator(navigation, colors, parsedDeck);
     }
   }, [parsedDeck, navigation, colors, setFabOpen, setMenuOpen]);
-  const copyDeckId = useCopyAction(deckId.uuid, t`Deck id copied!`);
+  // The id the deck has on its own service, not the key we store it under.
+  const publicDeckId = isArkhamBuildDeckId(deckId) ? deckId.arkhambuild_id : deckId.uuid;
+  const copyDeckId = useCopyAction(publicDeckId, t`Deck id copied!`);
   const onCopyDeckId = useCallback(() => {
     setMenuOpen(false);
     copyDeckId();
   }, [setMenuOpen, copyDeckId]);
 
   const copyDeckUrl = useCopyAction(`${arkhamDbDomain}/deck/view/${deckId.id}`, t`Link to deck copied!`);
-  const copyArkhamBuildUrl = useCopyAction(`https://arkham.build/deck/view/${deckId.uuid}`, t`Link to deck copied!`);
+  const copyArkhamBuildUrl = useCopyAction(`https://arkham.build/deck/view/${publicDeckId}`, t`Link to deck copied!`);
   const onCopyUrl = useCallback(() => {
     setMenuOpen(false);
     copyDeckUrl();
@@ -991,7 +997,7 @@ function DeckDetailView({
               onLongPress={!deck.local ? onCopyDeckId : undefined}
               numberOfLines={2}
               title={deckEdits.nameChange || deck.name}
-              description={!deck.local ? t`Deck #${deckId.uuid}` : undefined}
+              description={!deck.local ? t`Deck #${publicDeckId}` : undefined}
             />
             <MenuButton
               title={t`Taboo`}
@@ -1130,9 +1136,10 @@ function DeckDetailView({
             description={t`Open in browser`}
             onPress={viewDeck}
             onLongPress={onCopyUrl}
+            last={!editable}
           />
         ) }
-        { !deck.local && (
+        { isArkhamBuildDeck(deck) && (
           <MenuButton
             icon="world"
             title={t`View on arkham.build`}
@@ -1153,7 +1160,7 @@ function DeckDetailView({
         <View style={{ height: safeArea.bottom + s }} />
       </ScrollView>
     );
-  }, [safeArea, backgroundStyle, lang, onAddCardsPressed, editable, deck, deckId.uuid, deckEdits?.xpAdjustment, deckEdits?.nameChange, hasPendingEdits, tabooSet, parsedDeck,
+  }, [safeArea, backgroundStyle, lang, onAddCardsPressed, editable, deck, publicDeckId, deckEdits?.xpAdjustment, deckEdits?.nameChange, hasPendingEdits, tabooSet, parsedDeck,
     showUpgradeHistoryPressed, toggleCopyDialog, deleteDeckPressed, viewDeck, uploadToArkhamDB, uploadToArkhamBuild, showDescription,
     onUpgradePressed, showCardChartsPressed, showDrawSimulatorPressed, showEditNameDialog, showXpAdjustmentDialog, showTabooPicker,
     onEditSpecialPressed, onChecklistPressed, onDraftCards, onCopyDeckId, onCopyUrl, tagString,
@@ -1302,7 +1309,7 @@ function DeckDetailView({
         { cardsMissingMessage && (
           <View style={space.paddingSideM}>
             <Text style={[typography.text, space.paddingBottomS]}>
-              {t`This deck contains new cards that the app hasn't seen before.\n\nPlease go to the 'Settings' tab and choose 'Check ArkhamDB for updates.'\n\nWhen it is finished, you can try to load the deck again.`}
+              {t`This deck contains new cards that the app hasn't seen before.\n\nPlease go to the 'Settings' tab and choose 'Check for card updates.'\n\nWhen it is finished, you can try to load the deck again.`}
             </Text>
             <View>
               <ArkhamButton

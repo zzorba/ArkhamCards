@@ -1,15 +1,18 @@
-import { find, flatMap, forEach, isNil, keys, map, omit, omitBy, values } from 'lodash';
+import { filter, find, flatMap, forEach, isNil, keys, map, omit, omitBy, sortBy, values } from 'lodash';
 import { t } from 'ttag';
 
-import Card from './types/Card';
+import Card, { TranslationData } from './types/Card';
 import DeckOption from './types/DeckOption';
 import Database from './sqlite/Database';
 import { Card_Type_Code_Enum, SingleCardFragment } from '@generated/graphql/apollo-schema';
 import { DeckMeta, Slots } from '@actions/types';
+import CustomizationOption from './types/CustomizationOption';
+import DeckRequirement from './types/DeckRequirement';
 import {
   ArkhamBuildDeckRequirements,
   ArkhamBuildFanMadeCard,
   ArkhamBuildFanMadeContent,
+  ArkhamBuildHiddenSlots,
   ArkhamBuildRestrictions,
 } from './types/ArkhamBuildFanMadeContent';
 
@@ -59,10 +62,13 @@ function simpleDeckRequirements(requirements: ArkhamBuildDeckRequirements) {
   };
 }
 
-function cardFromArkhamBuildFanMade(
+type ArkhamBuildCardFragment = SingleCardFragment & { translations: [] };
+type PackData = TranslationData['packs'][string];
+
+function fragmentFromArkhamBuildFanMade(
   raw: ArkhamBuildFanMadeCard,
   content: ArkhamBuildFanMadeContent
-): Card | undefined {
+): { fragment: ArkhamBuildCardFragment; pack: PackData } | undefined {
   const type_code = find(values(Card_Type_Code_Enum), type => type === raw.type_code);
   if (!type_code) {
     return undefined;
@@ -73,7 +79,7 @@ function cardFromArkhamBuildFanMade(
   const cycle = pack?.cycle_code ? content.cycles?.[pack.cycle_code] : undefined;
   const pack_name = pack?.real_name || pack?.name || t`Custom Content`;
 
-  const fragment: SingleCardFragment & { translations: [] } = {
+  const fragment: ArkhamBuildCardFragment = {
     id: code,
     code,
     // Custom cards are never taboo'd, so they are visible under every taboo set.
@@ -101,8 +107,13 @@ function cardFromArkhamBuildFanMade(
     real_slot: raw.real_slot || raw.slot,
     real_flavor: raw.real_flavor || raw.flavor,
     real_back_name: raw.real_back_name || raw.back_name,
+    real_back_subname: raw.real_back_subname || raw.back_subname,
     real_back_text: raw.real_back_text || raw.back_text,
+    real_back_traits: raw.real_back_traits || raw.back_traits,
     real_back_flavor: raw.real_back_flavor || raw.back_flavor,
+    real_customization_text: raw.real_customization_text || raw.customization_text,
+    real_customization_change: raw.real_customization_change || raw.customization_change,
+    customization_options: raw.customization_options,
     cost: raw.cost,
     xp: raw.xp,
     health: raw.health,
@@ -113,6 +124,23 @@ function cardFromArkhamBuildFanMade(
     myriad: raw.myriad,
     permanent: raw.permanent,
     double_sided: raw.double_sided,
+    hidden: raw.hidden,
+    exile: raw.exile,
+    victory: raw.victory,
+    vengeance: raw.vengeance,
+    enemy_damage: raw.enemy_damage,
+    enemy_horror: raw.enemy_horror,
+    enemy_fight: raw.enemy_fight,
+    enemy_evade: raw.enemy_evade,
+    clues: raw.clues,
+    clues_fixed: raw.clues_fixed,
+    shroud: raw.shroud,
+    doom: raw.doom,
+    stage: raw.stage,
+    tags: raw.tags,
+    alternate_of_code: raw.alternate_of_code,
+    duplicate_of_code: raw.duplicate_of_code,
+    back_link_id: raw.back_link_id,
     illustrator: raw.illustrator,
     skill_willpower: raw.skill_willpower,
     skill_intellect: raw.skill_intellect,
@@ -121,26 +149,45 @@ function cardFromArkhamBuildFanMade(
     skill_wild: raw.skill_wild,
     deck_options: raw.deck_options,
     simple_deck_requirements: raw.deck_requirements ? simpleDeckRequirements(raw.deck_requirements) : undefined,
+    side_deck_options: raw.side_deck_options,
+    simple_side_deck_requirements: raw.side_deck_requirements ? simpleDeckRequirements(raw.side_deck_requirements) : undefined,
     restrictions: raw.restrictions,
     imageurl: raw.image_url || raw.thumbnail_url,
     backimageurl: raw.back_image_url || raw.back_thumbnail_url,
   };
+  return {
+    fragment,
+    pack: {
+      id: pack_code,
+      code: pack_code,
+      name: pack_name,
+      position: pack?.position ?? 0,
+      cycle_position: cycle?.position ?? 999,
+      cycle_code: cycle?.code ?? pack_code,
+      cycle_name: cycle?.real_name || cycle?.name || pack_name,
+      known: 0,
+      total: 0,
+    },
+  };
+}
 
-  return Card.fromGraphQl(fragment, {
+function cardFromArkhamBuildFanMade(
+  raw: ArkhamBuildFanMadeCard,
+  content: ArkhamBuildFanMadeContent
+): Card | undefined {
+  const front = fragmentFromArkhamBuildFanMade(raw, content);
+  if (!front) {
+    return undefined;
+  }
+  // A card's back can be a separate (hidden) card, which our database stores as its linked card.
+  const backRaw = raw.back_link_id ? content.cards[raw.back_link_id] : undefined;
+  const back = backRaw ? fragmentFromArkhamBuildFanMade(backRaw, content) : undefined;
+  return Card.fromGraphQl({ ...front.fragment, linked_card: back?.fragment }, {
     lang: 'en',
     encounterSets: {},
     packs: {
-      [pack_code]: {
-        id: pack_code,
-        code: pack_code,
-        name: pack_name,
-        position: pack?.position ?? 0,
-        cycle_position: cycle?.position ?? 999,
-        cycle_code: cycle?.code ?? pack_code,
-        cycle_name: cycle?.real_name || cycle?.name || pack_name,
-        known: 0,
-        total: 0,
-      },
+      [front.pack.code]: front.pack,
+      ...(back ? { [back.pack.code]: back.pack } : {}),
     },
     cardTypeNames: cardTypeNames(),
     subTypeNames: {},
@@ -161,7 +208,12 @@ export async function upsertArkhamBuildCustomCards(
     const card = cardFromArkhamBuildFanMade(raw, content);
     return card ? [card] : [];
   });
-  await db.replaceCards(cards);
+  // Like the main card sync, a back is written as its front's linked card, and before the front.
+  const backs = flatMap(cards, card => card.linked_card ? [card.linked_card] : []);
+  const backCodes = new Set(map(backs, card => card.code));
+  const others = filter(cards, card => !backCodes.has(card.code));
+  await db.replaceCards(backs);
+  await db.replaceCards(others);
   if (!cards.length) {
     return [];
   }
@@ -172,7 +224,24 @@ export async function upsertArkhamBuildCustomCards(
 export interface ParsedArkhamBuildMeta {
   meta: DeckMeta;
   fan_made_content?: ArkhamBuildFanMadeContent;
-  hidden_slots?: Slots;
+  hidden_slots?: ArkhamBuildHiddenSlots;
+}
+
+function isSlots(value: unknown): value is Slots {
+  return !!value && typeof value === 'object' && !Array.isArray(value);
+}
+
+function parseHiddenSlots(value: unknown): ArkhamBuildHiddenSlots | undefined {
+  if (!isSlots(value)) {
+    return undefined;
+  }
+  const { slots, sideSlots, ignoreDeckLimitSlots, investigator_code } = value as { [key: string]: unknown };
+  return {
+    slots: isSlots(slots) ? slots : {},
+    sideSlots: isSlots(sideSlots) ? sideSlots : null,
+    ignoreDeckLimitSlots: isSlots(ignoreDeckLimitSlots) ? ignoreDeckLimitSlots : null,
+    investigator_code: typeof investigator_code === 'string' ? investigator_code : null,
+  };
 }
 
 /**
@@ -194,16 +263,14 @@ export function parseArkhamBuildMeta(metaJson: string | undefined): ParsedArkham
   }
   const meta: DeckMeta = {};
   let fan_made_content: ArkhamBuildFanMadeContent | undefined;
-  let hidden_slots: Slots | undefined;
+  let hidden_slots: ArkhamBuildHiddenSlots | undefined;
   forEach(parsed, (value: unknown, key: string) => {
     if (key === 'fan_made_content') {
       if (value && typeof value === 'object' && 'cards' in value) {
         fan_made_content = value as ArkhamBuildFanMadeContent;
       }
     } else if (key === 'hidden_slots') {
-      if (value && typeof value === 'object') {
-        hidden_slots = value as Slots;
-      }
+      hidden_slots = parseHiddenSlots(value);
     } else if (typeof value === 'string') {
       meta[key] = value;
     }
@@ -245,11 +312,10 @@ export function buildFanMadeContent(
   return keys(result.cards).length ? result : undefined;
 }
 
-function deckRequirementsFromCard(
-  card: Card,
+function deckRequirementsToArkhamBuild(
+  requirements: DeckRequirement | undefined,
   toUuid: (code: string) => string
 ): ArkhamBuildDeckRequirements | undefined {
-  const requirements = card.deck_requirements;
   if (!requirements) {
     return undefined;
   }
@@ -273,19 +339,70 @@ function deckRequirementsFromCard(
   };
 }
 
+// We store restrictions normalized as `#value#,#value#`. Like ArkhamDB, arkham.build expects
+// lowercase traits, which is what normalizing leaves us with.
+function denormalizeArray(normalized: string | undefined): string[] | undefined {
+  const values = flatMap(normalized?.split(','), value => {
+    const v = value.replace(/^#|#$/g, '');
+    return v ? [v] : [];
+  });
+  return values.length ? values : undefined;
+}
+
 function restrictionsFromCard(
   card: Card,
   toUuid: (code: string) => string
 ): ArkhamBuildRestrictions | undefined {
-  if (!card.restrictions_all_investigators?.length) {
-    return undefined;
-  }
   const investigator: { [code: string]: string } = {};
   forEach(card.restrictions_all_investigators, code => {
     const id = toUuid(code);
     investigator[id] = id;
   });
-  return { investigator };
+  const restrictions = omitBy({
+    investigator: keys(investigator).length ? investigator : undefined,
+    faction: denormalizeArray(card.restrictions_faction),
+    trait: denormalizeArray(card.restrictions_trait),
+  }, isNil);
+  return keys(restrictions).length ? restrictions : undefined;
+}
+
+/**
+ * We keep customizations parsed, so rebuild the raw ArkhamDB shape, and the
+ * customization text from each option's title and text.
+ */
+function customizationsToArkhamBuild(options: CustomizationOption[] | undefined) {
+  if (!options?.length) {
+    return {};
+  }
+  const sorted = sortBy(options, option => option.index);
+  const customization_text = map(sorted, option => {
+    const boxes = '□'.repeat(Math.max(option.xp ?? 1, 1));
+    return option.title ? `${boxes} <b>${option.title}</b> ${option.text ?? ''}` : `${boxes} ${option.text ?? ''}`;
+  }).join('\n');
+  const changes = map(sorted, option => option.text_edit ?? '');
+  const customization_change = find(changes, change => !!change) ? changes.join('\n') : undefined;
+  return {
+    customization_options: map(sorted, option => omitBy({
+      xp: option.xp,
+      real_traits: option.real_traits,
+      real_slot: option.real_slot,
+      real_text: option.real_text,
+      tags: option.tags,
+      health: option.health,
+      sanity: option.sanity,
+      cost: option.cost,
+      choice: option.choice,
+      deck_limit: option.deck_limit,
+      text_change: option.text_change,
+      position: option.position,
+      quantity: option.quantity,
+      card: option.card ? deckOptionToArkhamBuild(option.card) : undefined,
+    }, isEmptyValue)),
+    customization_text,
+    real_customization_text: customization_text,
+    customization_change,
+    real_customization_change: customization_change,
+  };
 }
 
 const isEmptyValue = (value: unknown) => isNil(value) || (Array.isArray(value) && !value.length);
@@ -309,25 +426,38 @@ function deckOptionToArkhamBuild(option: DeckOption): Record<string, unknown> {
 }
 
 function fanMadeCardFromCard(card: Card, uuid: string, toUuid: (code: string) => string, info?: CustomContentInfo): ArkhamBuildFanMadeCard {
+  // arkham.build builds decks from the English `real_*` fields. We don't keep English subname,
+  // flavor or back text, so those `real_*` fields are left out rather than filled with a translation.
+  const name = card.real_name || card.name;
+  const text = card.real_text || card.text;
+  const traits = card.real_traits || card.traits;
+  const slot = card.real_slot || card.slot;
+  const back_traits = card.real_back_traits || card.back_traits;
+  const linkedUuid = card.linked_card?.uuid;
   const result: ArkhamBuildFanMadeCard = {
     id: uuid,
     code: uuid,
-    name: card.name,
-    real_name: card.real_name,
+    name,
+    real_name: name,
     subname: card.subname,
     type_code: card.type_code,
     subtype_code: card.subtype_code,
     faction_code: card.faction_code || 'neutral',
     faction2_code: card.faction2_code,
     faction3_code: card.faction3_code,
-    text: card.text,
-    real_text: card.real_text,
+    text,
+    real_text: text,
+    flavor: card.flavor,
     back_name: card.back_name,
+    back_subname: card.back_subname,
     back_text: card.back_text,
-    traits: card.traits,
-    real_traits: card.real_traits,
-    slot: card.slot,
-    real_slot: card.real_slot,
+    back_flavor: card.back_flavor,
+    traits,
+    real_traits: traits,
+    back_traits,
+    real_back_traits: back_traits,
+    slot,
+    real_slot: slot,
     pack_code: packUuid(card.pack_code, info),
     encounter_code: card.encounter_code ? encounterSetUuid(card.encounter_code, info) : undefined,
     encounter_position: card.encounter_position,
@@ -344,13 +474,25 @@ function fanMadeCardFromCard(card: Card, uuid: string, toUuid: (code: string) =>
     myriad: card.myriad,
     permanent: card.permanent,
     double_sided: card.double_sided,
+    hidden: card.hidden,
+    exile: card.exile,
+    victory: card.victory,
+    vengeance: card.vengeance,
+    enemy_damage: card.enemy_damage,
+    enemy_horror: card.enemy_horror,
+    enemy_fight: card.enemy_fight,
+    enemy_evade: card.enemy_evade,
+    clues: card.clues,
+    clues_fixed: card.clues_fixed,
+    shroud: card.shroud,
+    doom: card.doom,
+    stage: card.stage,
+    tags: card.tags?.length ? card.tags : undefined,
     image_url: card.imageurl,
     // Without a thumbnail arkham.build looks for an official one by uuid, which never exists.
     thumbnail_url: card.thumbnail_url || card.imageurl,
     back_image_url: card.backimageurl,
     back_thumbnail_url: card.backimageurl,
-    flavor: card.flavor,
-    back_flavor: card.back_flavor,
     illustrator: card.illustrator,
     skill_willpower: card.skill_willpower,
     skill_intellect: card.skill_intellect,
@@ -358,8 +500,16 @@ function fanMadeCardFromCard(card: Card, uuid: string, toUuid: (code: string) =>
     skill_agility: card.skill_agility,
     skill_wild: card.skill_wild,
     deck_options: card.deck_options?.length ? map(card.deck_options, deckOptionToArkhamBuild) : undefined,
-    deck_requirements: deckRequirementsFromCard(card, toUuid),
+    deck_requirements: deckRequirementsToArkhamBuild(card.deck_requirements, toUuid),
+    side_deck_options: card.side_deck_options?.length ? map(card.side_deck_options, deckOptionToArkhamBuild) : undefined,
+    side_deck_requirements: deckRequirementsToArkhamBuild(card.side_deck_requirements, toUuid),
     restrictions: restrictionsFromCard(card, toUuid),
+    ...customizationsToArkhamBuild(card.customization_options),
+    back_link_id: linkedUuid || undefined,
+    bonded_to: card.bonded_name,
+    bonded_count: card.bonded_name ? card.quantity : undefined,
+    alternate_of_code: card.alternate_of_code ? toUuid(card.alternate_of_code) : undefined,
+    duplicate_of_code: card.duplicate_of_code ? toUuid(card.duplicate_of_code) : undefined,
     official: false,
   };
   // sqlite hands back nulls for empty columns; leave those keys out entirely.
@@ -400,13 +550,16 @@ export function fanMadeContentFromCards(cards: Card[], info?: CustomContentInfo)
     }
   });
   const toUuid = (code: string) => uuids[code] || code;
+  // arkham.build expects a card used as another card's back to be hidden.
+  const backCodes = new Set(flatMap(cards, card => card.linked_card ? [card.linked_card.code] : []));
   const result: ArkhamBuildFanMadeContent = { cards: {}, packs: {}, cycles: {}, encounter_sets: {} };
   forEach(cards, card => {
     const uuid = uuids[card.code];
     if (!uuid) {
       return;
     }
-    result.cards[uuid] = fanMadeCardFromCard(card, uuid, toUuid, info);
+    const fanMadeCard = fanMadeCardFromCard(card, uuid, toUuid, info);
+    result.cards[uuid] = backCodes.has(card.code) ? { ...fanMadeCard, hidden: true } : fanMadeCard;
     // arkham.build requires real_name and position; the defaults match how it loads fan-made projects.
     const pack_code = packUuid(card.pack_code, info);
     if (result.packs && !result.packs[pack_code]) {

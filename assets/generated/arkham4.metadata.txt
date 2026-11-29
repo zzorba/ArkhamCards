@@ -1,13 +1,13 @@
 {
   "schemaVersion": 56,
   "cache": {
-    "lastAttemptedSync": "2026-11-21T18:06:04.696Z",
-    "cardCount": 8585,
-    "lastModified": "2026-11-21T16:25:02.693881",
-    "lastModifiedTranslation": "2026-11-21T16:25:13.39335"
+    "lastAttemptedSync": "2026-11-28T22:25:42.047Z",
+    "cardCount": 8597,
+    "lastModified": "2026-11-27T21:50:46.63341",
+    "lastModifiedTranslation": "2026-11-27T21:50:48.322116"
   },
   "cardLang": "en",
-  "exportedAt": "2026-11-21T18:06:45.754Z",
+  "exportedAt": "2026-11-28T22:26:05.452Z",
   "packs": [
     {
       "id": "core",

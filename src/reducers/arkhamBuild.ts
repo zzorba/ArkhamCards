@@ -3,12 +3,15 @@ import {
   ARKHAM_BUILD_LOGIN,
   ARKHAM_BUILD_LOGIN_ERROR,
   ARKHAM_BUILD_LOGOUT,
+  ARKHAM_BUILD_SET_USER,
   ArkhamBuildActions,
 } from '@actions/types';
 
 export interface ArkhamBuildState {
   loading: boolean;
   status: boolean;
+  // arkham.build user id of the signed in account, once known.
+  user?: string;
   error: string | null;
 }
 const DEFAULT_ARKHAM_BUILD_STATE: ArkhamBuildState = {
@@ -39,11 +42,17 @@ export default function(
       loading: false,
       error: action.error.toString() !== 'User Cancelled.' ? action.error.toString() : null,
     };
+  } else if (action.type === ARKHAM_BUILD_SET_USER) {
+    return {
+      ...state,
+      user: action.user,
+    };
   } else if (action.type === ARKHAM_BUILD_LOGOUT) {
     return {
       ...state,
       loading: false,
       status: false,
+      user: undefined,
       error: null,
     };
   }

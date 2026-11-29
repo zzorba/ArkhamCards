@@ -54,6 +54,9 @@ import {
   ChecklistSlots,
   CardPoolMode,
   isArkhamBuildDeck,
+  isArkhamDbDeckId,
+  arkhamBuildArkhamDbUuid,
+  campaignDeckId,
 } from '@actions/types';
 import Card, { CardsMap } from '@data/types/Card';
 import { chapterCardPool, ChaosBag, POOL_CORE_CH2_CYCLE, POOL_CURRENT_PACKS, POOL_INVESTIGATOR_CH2_CYCLE, reprintPackToPack, SPECIAL_PACKS } from '@app_constants';
@@ -541,7 +544,9 @@ export const getDeckToCampaignMap = createSelector(
         forEach(campaign.deckIds || [], deckId => {
           let deck = getDeck(decks, deckId);
           while (deck) {
-            result[getDeckId(deck).uuid] = campaign;
+            const id = getDeckId(deck);
+            result[id.uuid] = campaign;
+            result[campaignDeckId(id).uuid] = campaign;
             if (deck.nextDeckId) {
               deck = getDeck(decks, deck.nextDeckId);
             } else {
@@ -689,7 +694,11 @@ export const getMyDecksState: (state: AppState) => MyDecksState = createSelector
   getDeckToCampaignMap,
   (allDecks, dateUpdated, refreshing, error, deckToCampaign) => {
     const myDecks = map(reverse(sortBy(filter(values(allDecks), deck => {
-      return !!deck && !deck.nextDeckId;
+      if (!deck || deck.nextDeckId) {
+        return false;
+      }
+      // An ArkhamDB deck that arkham.build also serves is only shown as the arkham.build deck.
+      return !(!deck.local && !isArkhamBuildDeck(deck) && allDecks[arkhamBuildArkhamDbUuid(deck.id)]);
     }), deck => deck.date_update)), deck => {
       const id = getDeckId(deck);
       return new MiniDeckRedux(deck, deckToCampaign[id.uuid] || undefined);
@@ -711,6 +720,13 @@ export const getEffectiveDeckId = (state: AppState, id: DeckId): DeckId => {
 };
 
 export function getDeck(all: DecksMap, id: DeckId): Deck | undefined {
+  if (isArkhamDbDeckId(id)) {
+    // Prefer the copy of an ArkhamDB deck that arkham.build serves, when we have one.
+    const arkhamBuildCopy = all[arkhamBuildArkhamDbUuid(id.id)];
+    if (arkhamBuildCopy) {
+      return arkhamBuildCopy;
+    }
+  }
   if (id.uuid in all) {
     return all[id.uuid] || undefined;
   }
@@ -1045,7 +1061,7 @@ export const makeCampaignChaosBagSelector = () =>
 
 export function getDeckUploadedCampaigns(state: AppState, id: DeckId): UploadedDeck | undefined {
   const uploaded = state.decks.syncedDecks || {};
-  return uploaded[id.uuid];
+  return uploaded[campaignDeckId(id).uuid];
 }
 
 const getTrackedQueriesIds = (state: AppState) => state.trackedQueries.ids;

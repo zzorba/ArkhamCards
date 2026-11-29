@@ -1,3 +1,4 @@
+import { omit } from 'lodash';
 import {
   ChaosBag,
   ChaosTokenType,
@@ -6,7 +7,7 @@ import {
   SlotCodeType,
 } from '@app_constants';
 import { CardFilterData, FilterState } from '@lib/filters';
-import { ArkhamBuildFanMadeContent } from '@data/types/ArkhamBuildFanMadeContent';
+import { ArkhamBuildFanMadeContent, ArkhamBuildHiddenSlots } from '@data/types/ArkhamBuildFanMadeContent';
 import Card, { InvestigatorChoice } from '@data/types/Card';
 import { LEAD_INVESTIGATOR_STEP_ID } from '@data/scenario/fixedSteps';
 import {
@@ -144,6 +145,9 @@ export interface ArkhamBuildDeckId {
   arkhamdb_user: undefined;
   arkhambuild_user: string;
   arkhambuild_id: string;
+  // Set for ArkhamDB decks that arkham.build serves from the user's linked ArkhamDB account.
+  arkhambuild_source?: 'arkhamdb';
+  arkhamdb_owner?: number;
 }
 export type DeckId = LocalDeckId | ArkhamDbDeckId | ArkhamBuildDeckId;
 
@@ -212,7 +216,11 @@ export interface ArkhamBuildDeck extends BaseDeck {
   arkhambuild_user: string;
   user_id: undefined;
   // Object valued meta key from arkham.build, kept out of DeckMeta and merged back in on write.
-  hidden_slots?: Slots;
+  hidden_slots?: ArkhamBuildHiddenSlots;
+  // Set for ArkhamDB decks that arkham.build serves from the user's linked ArkhamDB account.
+  // arkhambuild_id is then the ArkhamDB deck id, and arkhamdb_owner the ArkhamDB user id.
+  arkhambuild_source?: 'arkhamdb';
+  arkhamdb_owner?: number;
 }
 
 export interface LocalDeck extends BaseDeck {
@@ -234,14 +242,7 @@ export function getDeckId(deck: Deck): DeckId {
     };
   }
   if (isArkhamBuildDeck(deck)) {
-    return {
-      id: undefined,
-      arkhamdb_user: undefined,
-      arkhambuild_user: deck.arkhambuild_user,
-      arkhambuild_id: deck.arkhambuild_id,
-      local: false,
-      uuid: deck.arkhambuild_id,
-    };
+    return arkhamBuildDeckId(deck.arkhambuild_user, deck.arkhambuild_id, deck.arkhambuild_source, deck.arkhamdb_owner);
   }
   return {
     id: deck.id,
@@ -251,12 +252,91 @@ export function getDeckId(deck: Deck): DeckId {
   };
 }
 
+/**
+ * The uuid of an ArkhamDB deck as served by arkham.build, kept apart from the uuid of
+ * the same deck fetched from ArkhamDB directly so both can be stored side by side.
+ */
+export function arkhamBuildArkhamDbUuid(arkhamDbId: number | string): string {
+  return `arkhamdb:${arkhamDbId}`;
+}
+
+export function arkhamBuildDeckId(
+  arkhambuild_user: string,
+  arkhambuild_id: string,
+  arkhambuild_source?: 'arkhamdb',
+  arkhamdb_owner?: number
+): ArkhamBuildDeckId {
+  if (arkhambuild_source === 'arkhamdb') {
+    return {
+      id: undefined,
+      arkhamdb_user: undefined,
+      arkhambuild_user,
+      arkhambuild_id,
+      arkhambuild_source,
+      arkhamdb_owner,
+      local: false,
+      uuid: arkhamBuildArkhamDbUuid(arkhambuild_id),
+    };
+  }
+  return {
+    id: undefined,
+    arkhamdb_user: undefined,
+    arkhambuild_user,
+    arkhambuild_id,
+    local: false,
+    uuid: arkhambuild_id,
+  };
+}
+
 export function isArkhamBuildDeckId(deckId: DeckId): deckId is ArkhamBuildDeckId {
   return !deckId.local && !!(deckId as ArkhamBuildDeckId).arkhambuild_id;
 }
 
 export function isArkhamDbDeckId(deckId: DeckId): deckId is ArkhamDbDeckId {
   return !deckId.local && !isArkhamBuildDeckId(deckId);
+}
+
+export function isArkhamBuildArkhamDbDeck(deck: Deck): deck is ArkhamBuildDeck {
+  return isArkhamBuildDeck(deck) && deck.arkhambuild_source === 'arkhamdb';
+}
+
+/**
+ * Campaigns refer to ArkhamDB decks by their ArkhamDB id, even when the deck itself
+ * came from arkham.build, so the same deck is never stored under two ids.
+ */
+export function campaignDeckId(deckId: DeckId): DeckId {
+  if (isArkhamBuildDeckId(deckId) && deckId.arkhambuild_source === 'arkhamdb') {
+    return {
+      id: parseInt(deckId.arkhambuild_id, 10),
+      arkhamdb_user: deckId.arkhamdb_owner || 0,
+      local: false,
+      uuid: deckId.arkhambuild_id,
+      serverId: deckId.serverId,
+    };
+  }
+  return deckId;
+}
+
+/**
+ * An ArkhamDB deck from arkham.build, in the ArkhamDB form the campaign server stores.
+ */
+export function arkhamBuildToArkhamDbDeck(deck: ArkhamBuildDeck): ArkhamDbDeck {
+  return {
+    ...omit(deck, ['arkhambuild_id', 'arkhambuild_user', 'arkhambuild_source', 'arkhamdb_owner', 'hidden_slots']),
+    id: parseInt(deck.arkhambuild_id, 10),
+    local: undefined,
+    uuid: undefined,
+    user_id: deck.arkhamdb_owner || 0,
+    previousDeckId: deck.previousDeckId ? campaignDeckId(deck.previousDeckId) : undefined,
+    nextDeckId: deck.nextDeckId ? campaignDeckId(deck.nextDeckId) : undefined,
+  };
+}
+
+/**
+ * The same deck as campaignDeckId, in the form the campaign server stores.
+ */
+export function campaignDeck(deck: Deck): Deck {
+  return isArkhamBuildArkhamDbDeck(deck) ? arkhamBuildToArkhamDbDeck(deck) : deck;
 }
 
 export type Deck = ArkhamDbDeck | ArkhamBuildDeck | LocalDeck;
@@ -840,6 +920,7 @@ export type MiscLocalSetting =
   | 'justify'
   | 'hide_campaign_decks'
   | 'hide_arkhamdb_decks'
+  | 'hide_arkhambuild_decks'
   | 'android_one_ui_fix'
   | 'card_grid'
   | 'beta1'
@@ -1154,6 +1235,8 @@ export const SET_ARKHAM_BUILD_DECKS = 'SET_ARKHAM_BUILD_DECKS';
 export interface SetArkhamBuildDecksAction {
   type: typeof SET_ARKHAM_BUILD_DECKS;
   decks: ArkhamBuildDeck[];
+  // When false, the decks have no ArkhamDB decks and the ones already stored are kept.
+  arkhamDbAvailable: boolean;
   timestamp: Date;
 }
 export const MY_DECKS_START_REFRESH = 'MY_DECKS_START_REFRESH';
@@ -1370,6 +1453,8 @@ interface ArkhamDbLoginWithArkhamCardsAction {
 export const ARKHAMDB_LOGOUT = 'ARKHAMDB_LOGOUT';
 interface ArkhamDbLogoutAction {
   type: typeof ARKHAMDB_LOGOUT;
+  // ArkhamDB deck ids that arkham.build still serves, so campaigns can keep them.
+  arkhamBuildArkhamDbIds?: number[];
 }
 
 export const CLEAR_FILTER = 'CLEAR_FILTER';
@@ -1865,6 +1950,12 @@ interface ArkhamBuildLoginAction {
   type: typeof ARKHAM_BUILD_LOGIN;
 }
 
+export const ARKHAM_BUILD_SET_USER = 'ARKHAM_BUILD_SET_USER';
+interface ArkhamBuildSetUserAction {
+  type: typeof ARKHAM_BUILD_SET_USER;
+  user: string;
+}
+
 export const ARKHAM_BUILD_LOGIN_ERROR = 'ARKHAM_BUILD_LOGIN_ERROR';
 interface ArkhamBuildLoginErrorAction {
   type: typeof ARKHAM_BUILD_LOGIN_ERROR;
@@ -1880,6 +1971,7 @@ export type ArkhamBuildActions =
   | ArkhamBuildLoginAction
   | ArkhamBuildLoginStartedAction
   | ArkhamBuildLoginErrorAction
+  | ArkhamBuildSetUserAction
   | ArkhamBuildLogoutAction;
 
 export const TRACKED_QUERIES_ADD = 'TRACKED_QUERIES_ADD';

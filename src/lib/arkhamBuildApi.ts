@@ -3,6 +3,8 @@ import { filter, find, flatMap, forEach, fromPairs, keys, map, omit, trim, uniq 
 import { getAccessToken } from './arkhamBuildAuth';
 import {
   ArkhamBuildDeck,
+  ArkhamBuildDeckId,
+  arkhamBuildDeckId,
   DeckMeta,
   DeckProblemType,
   Slots,
@@ -24,7 +26,8 @@ import {
   parseArkhamBuildMeta,
   remapMetaCodes,
 } from '@data/arkhamBuildCards';
-import { ArkhamBuildFanMadeContent } from '@data/types/ArkhamBuildFanMadeContent';
+import { ArkhamBuildFanMadeContent, ArkhamBuildHiddenSlots } from '@data/types/ArkhamBuildFanMadeContent';
+import { where } from '@data/sqlite/query';
 import { getDatabase } from '@data/sqlite/DatabaseProvider';
 import Card from '@data/types/Card';
 import { GRAPHQL_SERVER } from '@data/apollo/createApolloClient';
@@ -41,8 +44,10 @@ export interface ArkhamBuildUser {
   username: string;
 }
 
+export type ArkhamBuildDeckSource = 'account' | 'arkhamdb';
+
 interface ManifestDeckEntry {
-  source: 'account' | 'arkhamdb';
+  source: ArkhamBuildDeckSource;
   id: string | number;
   updatedAt: string;
   version: string;
@@ -60,7 +65,7 @@ interface ManifestResponse {
 
 interface ArkhamBuildApiDeck {
   id: string | number;
-  source?: string | null;
+  source?: ArkhamBuildDeckSource | null;
   name: string;
   investigator_code: string;
   date_creation: string;
@@ -172,26 +177,22 @@ function cleanDeck(apiDeck: ArkhamBuildApiDeck, arkhambuild_user: string): Arkha
     exile_string: apiDeck.exile_string || undefined,
     problem: find(DECK_PROBLEMS, problem => problem === apiDeck.problem),
   };
+  if (apiDeck.source === 'arkhamdb') {
+    deck.arkhambuild_source = 'arkhamdb';
+    deck.arkhamdb_owner = apiDeck.user_id ?? undefined;
+  }
 
+  const linkedDeckId = (id: string | number): ArkhamBuildDeckId => arkhamBuildDeckId(
+    arkhambuild_user,
+    `${id}`,
+    deck.arkhambuild_source,
+    deck.arkhamdb_owner
+  );
   if (apiDeck.previous_deck !== null && apiDeck.previous_deck !== undefined) {
-    deck.previousDeckId = {
-      id: undefined,
-      arkhamdb_user: undefined,
-      arkhambuild_user,
-      arkhambuild_id: `${apiDeck.previous_deck}`,
-      local: false,
-      uuid: `${apiDeck.previous_deck}`,
-    };
+    deck.previousDeckId = linkedDeckId(apiDeck.previous_deck);
   }
   if (apiDeck.next_deck !== null && apiDeck.next_deck !== undefined) {
-    deck.nextDeckId = {
-      id: undefined,
-      arkhamdb_user: undefined,
-      arkhambuild_user,
-      arkhambuild_id: `${apiDeck.next_deck}`,
-      local: false,
-      uuid: `${apiDeck.next_deck}`,
-    };
+    deck.nextDeckId = linkedDeckId(apiDeck.next_deck);
   }
 
   return deck;
@@ -206,7 +207,7 @@ export interface ArkhamBuildDeckContent {
   taboo_id?: number;
   meta?: DeckMeta;
   fan_made_content?: ArkhamBuildFanMadeContent;
-  hidden_slots?: Slots;
+  hidden_slots?: ArkhamBuildHiddenSlots;
   description_md?: string;
   tags?: string;
   problem?: DeckProblemType;
@@ -262,7 +263,7 @@ interface DeckCodeFields {
   slots?: Slots;
   sideSlots?: Slots;
   ignoreDeckLimitSlots?: Slots;
-  hidden_slots?: Slots;
+  hidden_slots?: ArkhamBuildHiddenSlots;
   meta?: DeckMeta;
 }
 
@@ -272,7 +273,10 @@ function deckCardCodes(deck: DeckCodeFields): string[] {
     ...keys(deck.slots),
     ...keys(deck.sideSlots),
     ...keys(deck.ignoreDeckLimitSlots),
-    ...keys(deck.hidden_slots),
+    ...keys(deck.hidden_slots?.slots),
+    ...keys(deck.hidden_slots?.sideSlots),
+    ...keys(deck.hidden_slots?.ignoreDeckLimitSlots),
+    ...(deck.hidden_slots?.investigator_code ? [deck.hidden_slots.investigator_code] : []),
     ...metaCardCodes(deck.meta),
   ]);
 }
@@ -288,6 +292,21 @@ function remapSlots(slots: Slots | undefined, codes: { [code: string]: string })
   return result;
 }
 
+function remapHiddenSlots(
+  hidden: ArkhamBuildHiddenSlots | undefined,
+  codes: { [code: string]: string }
+): ArkhamBuildHiddenSlots | undefined {
+  if (!hidden) {
+    return hidden;
+  }
+  return {
+    slots: remapSlots(hidden.slots, codes) || {},
+    sideSlots: remapSlots(hidden.sideSlots ?? undefined, codes) ?? null,
+    ignoreDeckLimitSlots: remapSlots(hidden.ignoreDeckLimitSlots ?? undefined, codes) ?? null,
+    investigator_code: hidden.investigator_code ? (codes[hidden.investigator_code] || hidden.investigator_code) : null,
+  };
+}
+
 function remapCodes<T extends DeckCodeFields>(deck: T, codes: { [code: string]: string }): T {
   const remap = (code: string | undefined) => code ? (codes[code] || code) : code;
   return {
@@ -296,7 +315,7 @@ function remapCodes<T extends DeckCodeFields>(deck: T, codes: { [code: string]: 
     slots: remapSlots(deck.slots, codes),
     sideSlots: remapSlots(deck.sideSlots, codes),
     ignoreDeckLimitSlots: remapSlots(deck.ignoreDeckLimitSlots, codes),
-    hidden_slots: remapSlots(deck.hidden_slots, codes),
+    hidden_slots: remapHiddenSlots(deck.hidden_slots, codes),
     meta: deck.meta ? remapMetaCodes(deck.meta, codes) : deck.meta,
   };
 }
@@ -315,9 +334,15 @@ async function exportCustomCards(content: ArkhamBuildDeckContent): Promise<Arkha
   if (!cards.length) {
     return content;
   }
+  const loaded = new Set(map(cards, card => card.code));
+  const addCards = (more: Card[]) => forEach(more, card => {
+    if (isExportable(card) && !loaded.has(card.code)) {
+      loaded.add(card.code);
+      cards.push(card);
+    }
+  });
   // Required cards (e.g. a signature weakness) may not be in the deck yet, but
   // arkham.build still needs to resolve them from the investigator's requirements.
-  const loaded = new Set(map(cards, card => card.code));
   const requiredCodes = filter(
     uniq(flatMap(cards, card => flatMap(card.deck_requirements?.card, req => [
       ...(req.code ? [req.code] : []),
@@ -326,8 +351,15 @@ async function exportCustomCards(content: ArkhamBuildDeckContent): Promise<Arkha
     code => !loaded.has(code)
   );
   if (requiredCodes.length) {
-    cards.push(...filter(await db.getCardsByCodes(requiredCodes), isExportable));
+    addCards(await db.getCardsByCodes(requiredCodes));
   }
+  // arkham.build adds bonded cards itself, finding them by the name of the card they are bonded to.
+  const bondedTo = uniq(flatMap(cards, card => card.bonded_name ? [] : [card.real_name]));
+  if (bondedTo.length) {
+    addCards(await db.getCards(where('c.bonded_name IN (:...bondedTo)', { bondedTo })));
+  }
+  // A card's back can be a separate hidden card, which arkham.build needs alongside it.
+  addCards(flatMap(cards, card => card.linked_card ? [card.linked_card] : []));
   const toUuid = fromPairs(flatMap(cards, card => card.uuid ? [[card.code, card.uuid]] : []));
   const info = await fetchCustomContentInfo(cards);
   return {
@@ -417,17 +449,30 @@ export async function createDeck(
   return await importCustomCards(cleanDeck(apiDeck, arkhambuild_user));
 }
 
+function deckPath(source: ArkhamBuildDeckSource, arkhambuild_id: string): string {
+  return `/v2/user/decks/${source}/${encodeURIComponent(arkhambuild_id)}`;
+}
+
+/**
+ * ArkhamDB decks need fan_made_content too: arkham.build uses it to move fan-made cards
+ * out of the deck before saving it to ArkhamDB, and puts them back when the deck is read.
+ */
+async function writeBody(content: ArkhamBuildDeckContent): Promise<string> {
+  return JSON.stringify(deckWriteBody(await exportCustomCards(content)));
+}
+
 export async function updateDeck(
   arkhambuild_user: string,
+  source: ArkhamBuildDeckSource,
   arkhambuild_id: string,
   content: ArkhamBuildDeckContent
 ): Promise<ArkhamBuildDeck> {
-  const response = await authenticatedFetch(`/v2/user/decks/account/${encodeURIComponent(arkhambuild_id)}`, {
+  const response = await authenticatedFetch(deckPath(source, arkhambuild_id), {
     method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify(deckWriteBody(await exportCustomCards(content))),
+    body: await writeBody(content),
   });
   if (response.status !== 200) {
     throw await errorFromResponse(response, 'Update deck');
@@ -442,16 +487,26 @@ export async function updateDeck(
  */
 export async function upgradeDeck(
   arkhambuild_user: string,
+  source: ArkhamBuildDeckSource,
   arkhambuild_id: string,
   content: ArkhamBuildDeckContent
 ): Promise<ArkhamBuildDeck> {
-  const response = await authenticatedFetch(`/v2/user/decks/account/${encodeURIComponent(arkhambuild_id)}/upgrade`, {
+  const response = await authenticatedFetch(`${deckPath(source, arkhambuild_id)}/upgrade`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify(deckWriteBody(await exportCustomCards(content))),
+    body: await writeBody(content),
   });
+  if (response.status === 409 && source === 'arkhamdb') {
+    const error = await errorFromResponse(response, 'Upgrade deck');
+    const childId = await unsavedArkhamDbUpgrade(arkhambuild_id, error);
+    if (childId === undefined) {
+      throw error;
+    }
+    // ArkhamDB created the child but arkham.build could not save its content, so save it now.
+    return await updateDeck(arkhambuild_user, source, childId, content);
+  }
   if (response.status !== 201) {
     throw await errorFromResponse(response, 'Upgrade deck');
   }
@@ -459,12 +514,29 @@ export async function upgradeDeck(
   return await importCustomCards(cleanDeck(apiDeck, arkhambuild_user));
 }
 
+/**
+ * The id of the child an ArkhamDB upgrade created but left without its content, if that is
+ * what the 409 means. A parent that already had an upgrade is a real conflict instead.
+ */
+async function unsavedArkhamDbUpgrade(arkhambuild_id: string, error: Error): Promise<string | undefined> {
+  if (error.message === 'Deck already has an upgrade') {
+    return undefined;
+  }
+  const response = await authenticatedFetch(deckPath('arkhamdb', arkhambuild_id));
+  if (response.status !== 200) {
+    return undefined;
+  }
+  const parent: ArkhamBuildApiDeck = await response.json();
+  return parent.next_deck !== null && parent.next_deck !== undefined ? `${parent.next_deck}` : undefined;
+}
+
 export async function deleteDeck(
+  source: ArkhamBuildDeckSource,
   arkhambuild_id: string,
   deleteAllVersions: boolean
 ): Promise<void> {
   const response = await authenticatedFetch(
-    `/v2/user/decks/account/${encodeURIComponent(arkhambuild_id)}${deleteAllVersions ? '?all=true' : ''}`,
+    `${deckPath(source, arkhambuild_id)}${deleteAllVersions ? '?all=true' : ''}`,
     { method: 'DELETE' }
   );
   // Already gone is fine.
@@ -475,18 +547,24 @@ export async function deleteDeck(
 
 export interface ArkhamBuildDecksResponse {
   decks: ArkhamBuildDeck[];
+  // False when arkham.build could not reach the linked ArkhamDB account (or none is linked),
+  // in which case decks only has the account decks.
+  arkhamDbAvailable: boolean;
 }
 
-export async function fetchDecks(arkhambuild_user: string): Promise<ArkhamBuildDecksResponse> {
-  // Step 1: Get manifest (account decks only, since ArkhamDB decks are synced separately)
-  const manifestResponse = await authenticatedFetch('/v2/user/decks/manifest?source=account');
+class StaleSyncTokenError extends Error {}
+
+async function fetchManifestDecks(arkhambuild_user: string): Promise<ArkhamBuildDecksResponse> {
+  // Step 1: Get the manifest of both account decks and decks from the linked ArkhamDB account.
+  const manifestResponse = await authenticatedFetch('/v2/user/decks/manifest');
   if (manifestResponse.status !== 200) {
     throw new Error(`Manifest failed: ${manifestResponse.status}`);
   }
   const manifest: ManifestResponse = await manifestResponse.json();
+  const arkhamDbAvailable = manifest.providers.arkhamdb.available;
 
   if (manifest.decks.length === 0) {
-    return { decks: [] };
+    return { decks: [], arkhamDbAvailable };
   }
 
   // Step 2: Batch fetch full deck objects
@@ -502,24 +580,41 @@ export async function fetchDecks(arkhambuild_user: string): Promise<ArkhamBuildD
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        arkhamdbSyncToken: null,
+        // ArkhamDB targets are read from the snapshot this token names.
+        arkhamdbSyncToken: manifest.arkhamdbSyncToken,
         decks: chunk,
       }),
     });
+    if (batchResponse.status === 409) {
+      throw new StaleSyncTokenError();
+    }
     if (batchResponse.status !== 200) {
       throw new Error(`Batch failed: ${batchResponse.status}`);
     }
     const batch: { decks: ArkhamBuildApiDeck[] } = await batchResponse.json();
-    const cleaned = flatMap(batch.decks, apiDeck => {
+    // Results come back in the order of the targets.
+    const cleaned = flatMap(batch.decks, (apiDeck, index) => {
       if (apiDeck && apiDeck.id && apiDeck.name && apiDeck.slots) {
-        return [cleanDeck(apiDeck, arkhambuild_user)];
+        return [cleanDeck({ ...apiDeck, source: apiDeck.source ?? chunk[index]?.source }, arkhambuild_user)];
       }
       return [];
     });
     allDecks.push(...await Promise.all(map(cleaned, importCustomCards)));
   }
 
-  return { decks: allDecks };
+  return { decks: allDecks, arkhamDbAvailable };
+}
+
+export async function fetchDecks(arkhambuild_user: string): Promise<ArkhamBuildDecksResponse> {
+  try {
+    return await fetchManifestDecks(arkhambuild_user);
+  } catch (e) {
+    if (e instanceof StaleSyncTokenError) {
+      // The server dropped the ArkhamDB snapshot, so start again from a new manifest.
+      return await fetchManifestDecks(arkhambuild_user);
+    }
+    throw e;
+  }
 }
 
 export default {

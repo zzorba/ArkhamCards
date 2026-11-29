@@ -45,6 +45,7 @@ import {
   SET_INVESTIGATOR_SORT,
   SetInvestigatorSortAction,
   isArkhamBuildDeckId,
+  campaignDeckId,
   isArkhamBuildDeck,
 } from '@actions/types';
 import { login, arkhamBuildLogin } from '@actions';
@@ -59,7 +60,7 @@ import {
 } from '@lib/arkhamBuildApi';
 import { buildFanMadeContent, metaCardCodes } from '@data/arkhamBuildCards';
 import { getKnownFanMadeContent } from '@data/fanMadeContent';
-import { ArkhamBuildFanMadeContent } from '@data/types/ArkhamBuildFanMadeContent';
+import { ArkhamBuildFanMadeContent, ArkhamBuildHiddenSlots } from '@data/types/ArkhamBuildFanMadeContent';
 import { AppState, getDeckUploadedCampaigns } from '@reducers/index';
 import { DeckActions } from '@data/remote/decks';
 import LatestDeckT from '@data/interfaces/LatestDeckT';
@@ -110,7 +111,7 @@ function setNewDeck(
           map(uploads.campaignId, campaignId => actions.createNextDeck(deck, campaignId, previousDeckId).then(() => {
             dispatch({
               type: UPLOAD_DECK,
-              deckId: getDeckId(deck),
+              deckId: campaignDeckId(getDeckId(deck)),
               campaignId,
             });
           }))
@@ -256,7 +257,7 @@ function arkhamBuildFanMadeContent(state: AppState, deck: DeckCardCodes): Arkham
   return buildFanMadeContent(codes, sources);
 }
 
-function arkhamBuildDeckContent(state: AppState, deck: Deck, hidden_slots: Slots | undefined): ArkhamBuildDeckContent {
+function arkhamBuildDeckContent(state: AppState, deck: Deck, hidden_slots: ArkhamBuildHiddenSlots | undefined): ArkhamBuildDeckContent {
   return {
     name: deck.name,
     investigator_code: deck.investigator_code,
@@ -290,7 +291,7 @@ export const deleteDeckAction = (
         resolve(true);
       } else if (isArkhamBuildDeckId(id)) {
         handleArkhamBuildAuthErrors(
-          deleteArkhamBuildDeck(id.arkhambuild_id, deleteAllVersion),
+          deleteArkhamBuildDeck(id.arkhambuild_source || 'account', id.arkhambuild_id, deleteAllVersion),
           () => {
             dispatch(removeDeck(userId, actions, id, deleteAllVersion));
             resolve(true);
@@ -347,6 +348,7 @@ export const saveDeckUpgrade = (
         handleArkhamBuildAuthErrors(
           upgradeArkhamBuildDeck(
             deck.arkhambuild_user,
+            deck.arkhambuild_source || 'account',
             deck.arkhambuild_id,
             arkhamBuildDeckContent(getState(), upgradedDeck, deck.hidden_slots)
           ),
@@ -436,6 +438,7 @@ export const saveDeckChanges = (
           handleArkhamBuildAuthErrors(
             updateArkhamBuildDeck(
               deck.arkhambuild_user,
+              deck.arkhambuild_source || 'account',
               deck.arkhambuild_id,
               arkhamBuildDeckContent(getState(), newDeck, deck.hidden_slots)
             ),

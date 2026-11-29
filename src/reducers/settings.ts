@@ -59,6 +59,7 @@ interface SettingsState {
   beta1?: boolean;
   hideCampaignDecks?: boolean;
   hideArkhamDbDecks?: boolean;
+  hideArkhamBuildDecks?: boolean;
   playbackRate?: number | undefined;
   androidOneUiFix?: boolean;
   version?: number;
@@ -269,6 +270,11 @@ export default function(
           return {
             ...state,
             hideArkhamDbDecks: action.value,
+          };
+        case 'hide_arkhambuild_decks':
+          return {
+            ...state,
+            hideArkhamBuildDecks: action.value,
           };
         case 'android_one_ui_fix':
           return {

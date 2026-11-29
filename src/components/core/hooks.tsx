@@ -691,6 +691,7 @@ export function useSettingValue(setting: MiscSetting): boolean {
 
       case 'hide_campaign_decks': return !!state.settings.hideCampaignDecks;
       case 'hide_arkhamdb_decks': return !!state.settings.hideArkhamDbDecks;
+      case 'hide_arkhambuild_decks': return !!state.settings.hideArkhamBuildDecks;
       case 'android_one_ui_fix': return !!state.settings.androidOneUiFix;
       case 'low_memory':
         return Platform.OS === 'android' || !!state.settings.lowMemory;

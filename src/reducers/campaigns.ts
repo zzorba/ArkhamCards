@@ -18,6 +18,7 @@ import {
   SET_CAMPAIGN_NOTES,
   REPLACE_LOCAL_DECK,
   getDeckId,
+  isArkhamBuildDeckId,
   NEW_CHAOS_BAG_RESULTS,
   ENSURE_UUID,
   Campaign,
@@ -132,11 +133,17 @@ export default function(
     };
   }
   if (action.type === ARKHAMDB_LOGOUT) {
+    // arkham.build decks, including ArkhamDB decks it serves, survive an ArkhamDB sign out.
+    const arkhamBuildArkhamDbIds = new Set(action.arkhamBuildArkhamDbIds || []);
     const all: { [id: string]: Campaign } = {};
     forEach(state.all, (campaign, id) => {
       all[id] = {
         ...campaign,
-        deckIds: filter(campaign.deckIds || [], deckId => deckId.local),
+        deckIds: filter(campaign.deckIds || [], deckId =>
+          deckId.local ||
+          isArkhamBuildDeckId(deckId) ||
+          arkhamBuildArkhamDbIds.has(deckId.id)
+        ),
       };
     });
     return {

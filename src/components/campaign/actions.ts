@@ -34,6 +34,7 @@ import {
   CampaignId,
   DeckId,
   getDeckId,
+  campaignDeckId,
   RemoveUploadDeckAction,
   REMOVE_UPLOAD_DECK,
   CampaignSyncRequiredAction,
@@ -69,7 +70,8 @@ function getBaseDeckIds(
       }
       deck = previousDeck;
     }
-    return deck ? getDeckId(deck) : deckId;
+    // Campaigns store ArkhamDB decks from arkham.build under their ArkhamDB id.
+    return campaignDeckId(deck ? getDeckId(deck) : deckId);
   });
 }
 
@@ -520,7 +522,7 @@ export function removeLocalCampaign(
         while (deck) {
           dispatch({
             type: REMOVE_UPLOAD_DECK,
-            deckId: getDeckId(deck),
+            deckId: campaignDeckId(getDeckId(deck)),
             campaignId,
           });
           if (!deck.nextDeckId) {

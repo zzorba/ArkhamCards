@@ -31,8 +31,12 @@ export interface ArkhamBuildFanMadeCard {
   real_back_text?: string;
   back_name?: string;
   real_back_name?: string;
+  back_subname?: string;
+  real_back_subname?: string;
   traits?: string;
   real_traits?: string;
+  back_traits?: string;
+  real_back_traits?: string;
   slot?: string;
   real_slot?: string;
   pack_code?: string;
@@ -67,7 +71,35 @@ export interface ArkhamBuildFanMadeCard {
   skill_wild?: number;
   deck_options?: Record<string, unknown>[];
   deck_requirements?: ArkhamBuildDeckRequirements;
+  side_deck_options?: Record<string, unknown>[];
+  side_deck_requirements?: ArkhamBuildDeckRequirements;
   restrictions?: ArkhamBuildRestrictions;
+  customization_options?: Record<string, unknown>[];
+  customization_text?: string;
+  real_customization_text?: string;
+  customization_change?: string;
+  real_customization_change?: string;
+  // The code of the hidden card that is this card's back.
+  back_link_id?: string;
+  hidden?: boolean;
+  // Name of the card this card is bonded to, and how many copies come with it.
+  bonded_to?: string;
+  bonded_count?: number;
+  tags?: string[];
+  exile?: boolean;
+  victory?: number;
+  vengeance?: number;
+  enemy_damage?: number;
+  enemy_horror?: number;
+  enemy_fight?: number;
+  enemy_evade?: number;
+  clues?: number;
+  clues_fixed?: boolean;
+  shroud?: number;
+  doom?: number;
+  stage?: number;
+  alternate_of_code?: string;
+  duplicate_of_code?: string;
   official?: boolean;
 }
 
@@ -102,4 +134,12 @@ export interface ArkhamBuildFanMadeContent {
   packs?: { [code: string]: ArkhamBuildFanMadePack };
   cycles?: { [code: string]: ArkhamBuildFanMadeCycle };
   encounter_sets?: { [code: string]: ArkhamBuildFanMadeEncounterSet };
+}
+
+// Where arkham.build keeps the fan-made cards of an ArkhamDB deck, which ArkhamDB itself cannot store.
+export interface ArkhamBuildHiddenSlots {
+  slots: { [code: string]: number };
+  sideSlots: { [code: string]: number } | null;
+  ignoreDeckLimitSlots: { [code: string]: number } | null;
+  investigator_code: string | null;
 }

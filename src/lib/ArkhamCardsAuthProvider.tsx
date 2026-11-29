@@ -33,6 +33,7 @@ export default function ArkhamCardsAuthProvider({ children }: Props) {
   const arkhamDb = useSelector((state: AppState) => state.signedIn.status);
   const arkhamDbUser = useSelector((state: AppState) => state.signedIn.status ? state.decks.arkhamDbUser : undefined);
   const arkhamBuild = useSelector((state: AppState) => state.arkhamBuild.status);
+  const arkhamBuildUser = useSelector((state: AppState) => state.arkhamBuild.status ? state.arkhamBuild.user : undefined);
   const [state, setState] = useState<State>({
     user: currentUser,
     userId: currentUser?.uid,
@@ -95,8 +96,9 @@ export default function ArkhamCardsAuthProvider({ children }: Props) {
       arkhamDbUser,
       arkhamDb,
       arkhamBuild,
+      arkhamBuildUser,
     };
-  }, [state, arkhamDbUser, arkhamDb, arkhamBuild])
+  }, [state, arkhamDbUser, arkhamDb, arkhamBuild, arkhamBuildUser])
   return (
     <ArkhamCardsAuthContext.Provider value={context}>
       { children }
