@@ -183,7 +183,9 @@ export function useCampaignDeckFromRemote(id: DeckId | undefined, campaignId: Ca
       arkhamdb_id: (id && isArkhamDbDeckId(id)) ? id.id : 0,
     },
     fetchPolicy: 'cache-and-network',
-    skip: !campaignId?.serverId || !id || !isArkhamDbDeckId(id),
+    // This has always skipped ArkhamDB decks, so they come from redux. Running it would
+    // change which copy campaigns show, so that is left for a deliberate change.
+    skip: !campaignId?.serverId || !!(id && !id.local),
   });
   const { data: arkhamBuildData } = useGetLatestArkhamBuildDeckQuery({
     variables: {

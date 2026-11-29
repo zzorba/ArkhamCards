@@ -306,10 +306,16 @@ export default function(
         all[id] = deck;
       }
     });
+    if (action.type === ARKHAMDB_LOGOUT) {
+      // Same reset as before arkham.build existed, apart from keeping its decks.
+      return {
+        ...DEFAULT_DECK_STATE,
+        arkhamDbUser: undefined,
+        all,
+      };
+    }
     return {
       ...state,
-      arkhamDbUser: action.type === ARKHAMDB_LOGOUT ? undefined : state.arkhamDbUser,
-      lastModified: action.type === ARKHAMDB_LOGOUT ? undefined : state.lastModified,
       all,
     };
   }

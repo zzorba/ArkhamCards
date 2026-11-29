@@ -663,8 +663,14 @@ export const uploadLocalDeck = (
     dispatch(replaceLocalDeck(getDeckId(localDeck), deck));
     if (userId && uploads?.campaignId.length) {
       await replaceLocalDeckRequest(localDeck.uuid, getDeckId(deck));
-      // The campaigns still hold the local deck's contents, so send them the uploaded deck.
-      await Promise.all(map(uploads.campaignId, campaignId => actions.updateDeck(deck, campaignId)));
+      // The campaigns still hold the local deck's contents (and no ArkhamDB owner, so they can't
+      // find the deck), so send them the uploaded deck. The upload itself already worked, so a
+      // failure here is only logged.
+      try {
+        await Promise.all(map(uploads.campaignId, campaignId => actions.updateDeck(deck, campaignId)));
+      } catch (e) {
+        console.log(`Could not update campaigns with uploaded deck: ${e}`);
+      }
     }
     return deck;
   };

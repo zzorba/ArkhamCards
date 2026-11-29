@@ -877,6 +877,7 @@ export function useUpdateCampaignActions(): UpdateCampaignActions {
                 id: -1,
                 campaign_id: campaignId.serverId,
                 arkhamdb_id: -1,
+                arkhambuild_id: null,
                 local_uuid: '',
                 investigator,
                 owner_id: userId,

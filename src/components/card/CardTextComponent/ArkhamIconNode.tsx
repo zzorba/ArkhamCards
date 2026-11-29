@@ -53,6 +53,7 @@ const ALL_ICONS = new Set([
   'bless',
   'frost',
   'blood',
+  'moon',
   'seal_a',
   'seal_b',
   'seal_c',

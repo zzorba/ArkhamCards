@@ -25,7 +25,7 @@ import BasicButton from '@components/core/BasicButton';
 import withLoginState, { LoginStateProps } from '@components/core/withLoginState';
 import useCopyDeckDialog from '@components/deck/useCopyDeckDialog';
 import { deleteDeckAction } from '@components/deck/actions';
-import { CampaignId, CardId, DeckId, DEFAULT_SORT, EditDeckState, getDeckId, INVESTIGATOR_PROBLEM, isArkhamBuildDeck, isArkhamBuildDeckId, TOO_FEW_CARDS, UPDATE_DECK_EDIT } from '@actions/types';
+import { CampaignId, CardId, DeckId, DEFAULT_SORT, EditDeckState, getDeckId, INVESTIGATOR_PROBLEM, isArkhamBuildArkhamDbDeck, isArkhamBuildDeck, isArkhamBuildDeckId, TOO_FEW_CARDS, UPDATE_DECK_EDIT } from '@actions/types';
 import Card from '@data/types/Card';
 import DeckViewTab from './DeckViewTab';
 import { PreLoadedDeckNavFooter } from '@components/deck/DeckNavFooter';
@@ -867,14 +867,15 @@ function DeckDetailView({
   }, [arkhamBuildSignedIn, deckDispatch, deck, hasPendingEdits, showAlert, setFabOpen, setMenuOpen, uploadLocalDeck]);
 
   const viewDeck = useCallback(() => {
-    if (deck && !deck.local && !isArkhamBuildDeck(deck)) {
-      Linking.openURL(`${arkhamDbDomain}/deck/view/${deck.id}`);
+    if (deck && !deck.local && (!isArkhamBuildDeck(deck) || isArkhamBuildArkhamDbDeck(deck))) {
+      Linking.openURL(`${arkhamDbDomain}/deck/view/${isArkhamBuildDeck(deck) ? deck.arkhambuild_id : deck.id}`);
     }
   }, [deck, arkhamDbDomain]);
 
   const viewArkhamBuild = useCallback(() => {
-    if (deck && isArkhamBuildDeck(deck)) {
-      Linking.openURL(`https://arkham.build/deck/view/${deck.arkhambuild_id}`);
+    if (deck && !deck.local) {
+      // arkham.build can also show ArkhamDB decks by their ArkhamDB id.
+      Linking.openURL(`https://arkham.build/deck/view/${isArkhamBuildDeck(deck) ? deck.arkhambuild_id : deck.id}`);
     }
   }, [deck]);
 
@@ -951,7 +952,7 @@ function DeckDetailView({
     copyDeckId();
   }, [setMenuOpen, copyDeckId]);
 
-  const copyDeckUrl = useCopyAction(`${arkhamDbDomain}/deck/view/${deckId.id}`, t`Link to deck copied!`);
+  const copyDeckUrl = useCopyAction(`${arkhamDbDomain}/deck/view/${publicDeckId}`, t`Link to deck copied!`);
   const copyArkhamBuildUrl = useCopyAction(`https://arkham.build/deck/view/${publicDeckId}`, t`Link to deck copied!`);
   const onCopyUrl = useCallback(() => {
     setMenuOpen(false);
@@ -1129,17 +1130,16 @@ function DeckDetailView({
             numberOfLines={2}
           />
         ) }
-        { !deck.local && !isArkhamBuildDeck(deck) && (
+        { !deck.local && (!isArkhamBuildDeck(deck) || isArkhamBuildArkhamDbDeck(deck)) && (
           <MenuButton
             icon="world"
             title={t`View on ArkhamDB`}
             description={t`Open in browser`}
             onPress={viewDeck}
             onLongPress={onCopyUrl}
-            last={!editable}
           />
         ) }
-        { isArkhamBuildDeck(deck) && (
+        { !deck.local && (
           <MenuButton
             icon="world"
             title={t`View on arkham.build`}

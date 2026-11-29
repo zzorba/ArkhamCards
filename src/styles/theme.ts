@@ -338,6 +338,7 @@ export const LIGHT_THEME: ThemeColors = {
     curse: '#3A2342',
     frost: '#3D3A63',
     blood: '#C22026',
+    moon: '#1d4759',
   },
   tokenFill: {
     bless: '#BFA640',

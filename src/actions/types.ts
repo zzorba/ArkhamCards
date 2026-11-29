@@ -632,6 +632,7 @@ export const CROWN_OF_EGIL = 'zce';
 export const CALL_OF_THE_PLAGUEBEARER = 'zcp';
 export const CYCLOPEAN_FOUNDATIONS = 'zcf';
 export const HEART_OF_DARKNESS = 'zhod';
+export const CIRCUS_EX_MORTIS = 'zcx';
 
 export type CampaignCycleCode =
   | typeof CUSTOM

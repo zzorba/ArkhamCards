@@ -11,7 +11,7 @@ import { DeckTarget, saveClonedDeck } from './actions';
 import { showDeckModal } from '@components/nav/helper';
 import useNetworkStatus from '@components/core/useNetworkStatus';
 import { arkhamBuildLogin, login } from '@actions';
-import { Deck, DeckId, getDeckId, isArkhamBuildDeck } from '@actions/types';
+import { Deck, DeckId, getDeckId, isArkhamBuildArkhamDbDeck, isArkhamBuildDeck } from '@actions/types';
 import NewDialog from '@components/core/NewDialog';
 import { parseBasicDeck } from '@lib/parseDeck';
 import { makeBaseDeckSelector, makeLatestDeckSelector, AppState } from '@reducers';
@@ -88,10 +88,15 @@ export default function useCopyDeckDialog({ campaign, deckId, signedIn, actions 
   // Fan-made content (ours or arkham.build's) can go to arkham.build, but not to ArkhamDB.
   const arkhamBuildEligible = deck?.deck.investigator_code !== CUSTOM_INVESTIGATOR;
   const [deckTarget, setDeckTarget] = useState<DeckTarget>(() => {
-    if (!deck || deck.deck.local) {
+    // Like before arkham.build, copies go to ArkhamDB unless the deck is known to be local.
+    // An ArkhamDB deck that arkham.build serves still lives on ArkhamDB, so it copies there too.
+    if (deck?.deck.local) {
       return 'local';
     }
-    return isArkhamBuildDeck(deck.deck) ? 'arkhambuild' : 'arkhamdb';
+    if (!deck || !isArkhamBuildDeck(deck.deck)) {
+      return 'arkhamdb';
+    }
+    return isArkhamBuildArkhamDbDeck(deck.deck) && signedIn ? 'arkhamdb' : 'arkhambuild';
   });
   const [selectedDeckId, setSelectedDeckId] = useState(deckId);
   const [error, setError] = useState<string | undefined>();
