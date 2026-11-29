@@ -1,5 +1,5 @@
 import React, { Ref, useCallback, useContext } from 'react';
-import { NativeSyntheticEvent, Platform, ReturnKeyType, StyleSheet, Text, TextInput, TextInputSubmitEditingEventData, View } from 'react-native';
+import { Platform, ReturnKeyTypeOptions, StyleSheet, Text, TextInput, TextInputInstance, TextInputSubmitEditingEvent, View } from 'react-native';
 
 import StyleContext from '@styles/StyleContext';
 import space, { s, xs } from '@styles/space';
@@ -9,7 +9,7 @@ interface Props {
   onChangeText: (value: string) => void;
   placeholder?: string;
 
-  textInputRef?: Ref<TextInput>;
+  textInputRef?: Ref<TextInputInstance>;
   error?: string;
 
   onSubmit?: (text: string) => void;
@@ -18,13 +18,13 @@ interface Props {
   paddingBottom?: number;
   disabled?: boolean;
 
-  returnKeyType?: ReturnKeyType;
+  returnKeyType?: ReturnKeyTypeOptions;
   shrink?: boolean;
 }
 export default function TextInputLine({ shrink, value, onChangeText, returnKeyType, disabled, textInputRef, error, placeholder, paddingBottom, onSubmit, onFocus, onBlur }: Props) {
   const { colors, typography } = useContext(StyleContext);
 
-  const onSubmitEditting = useCallback((e: NativeSyntheticEvent<TextInputSubmitEditingEventData>) => {
+  const onSubmitEditting = useCallback((e: TextInputSubmitEditingEvent) => {
     onSubmit && onSubmit(e.nativeEvent.text);
   }, [onSubmit]);
 

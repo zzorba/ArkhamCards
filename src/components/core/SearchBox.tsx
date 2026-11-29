@@ -1,10 +1,10 @@
 import React, { forwardRef, useCallback, useContext, useImperativeHandle, useMemo, useRef } from 'react';
 import {
-  NativeSyntheticEvent,
   TextInput,
+  TextInputInstance,
   Platform,
   StyleSheet,
-  TextInputSubmitEditingEventData,
+  TextInputSubmitEditingEvent,
   View,
 } from 'react-native';
 import { t } from 'ttag';
@@ -34,7 +34,7 @@ export interface SearchBoxHandles {
 
 function SearchBox({ onChangeText, placeholder, value, toggleAdvanced, advancedOpen }: Props, ref: any) {
   const { colors, fontScale } = useContext(StyleContext);
-  const textInputRef = useRef<TextInput>(null);
+  const textInputRef = useRef<TextInputInstance>(null);
   const clear = useCallback(() => {
     onChangeText('', true);
     textInputRef.current?.clear();
@@ -43,7 +43,7 @@ function SearchBox({ onChangeText, placeholder, value, toggleAdvanced, advancedO
   const onSearchUpdated = useCallback((value: string) => {
     onChangeText(value, false);
   }, [onChangeText]);
-  const onSubmit = useCallback((e: NativeSyntheticEvent<TextInputSubmitEditingEventData>) => {
+  const onSubmit = useCallback((e: TextInputSubmitEditingEvent) => {
     onChangeText(e.nativeEvent.text, true);
   }, [onChangeText]);
 

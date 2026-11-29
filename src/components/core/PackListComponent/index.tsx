@@ -32,13 +32,13 @@ type PackItem = {
   packs: Pack[];
 }
 
-interface PackCycle extends SectionListData<PackItem> {
+type PackCycle = SectionListData<PackItem> & {
   title: string;
   id: string;
   data: PackItem[];
   isChapter?: boolean;
   chapter?: number;
-}
+};
 
 interface Props {
   alwaysShowCoreSet?: boolean;
