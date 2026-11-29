@@ -94,7 +94,7 @@ export default function SearchMultiSelectView() {
     if (Platform.OS === 'android') {
       return <View style={{ height: searchBoxHeight(fontScale) }} />;
     }
-    return null;
+    return undefined;
   }, [fontScale]);
 
   const selectedSet = useMemo(() => new Set(selection), [selection]);
