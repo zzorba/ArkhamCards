@@ -782,7 +782,6 @@ export function getCampaignLog(
     case GOB:
     case FOF:
     case COB:
-    case CIRCUS_EX_MORTIS:
       return {
         sections: [
           t`Campaign Notes`,
@@ -822,6 +821,14 @@ export function getCampaignLog(
         ],
         counts: [t`Strange Assistance`],
       };
+    case CIRCUS_EX_MORTIS:
+      return {
+        sections: [
+          t`Campaign Notes`,
+          t`Destinies`,
+          t`Vices`,
+        ],
+      }
     default: {
       /* eslint-disable @typescript-eslint/no-unused-vars */
       const _exhaustiveCheck: never = cycleCode;
