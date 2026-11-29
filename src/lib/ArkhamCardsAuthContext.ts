@@ -8,8 +8,11 @@ interface ArkhamCardsAuthContextType {
 
   arkhamDb: boolean;
   arkhamDbUser: number | undefined;
+
+  arkhamBuild: boolean;
+  arkhamBuildUser: string | undefined;
 }
 
-export const ArkhamCardsAuthContext = React.createContext<ArkhamCardsAuthContextType>({ loading: true, arkhamDb: false, arkhamDbUser: undefined });
+export const ArkhamCardsAuthContext = React.createContext<ArkhamCardsAuthContextType>({ loading: true, arkhamDb: false, arkhamDbUser: undefined, arkhamBuild: false, arkhamBuildUser: undefined });
 
 export default ArkhamCardsAuthContext;

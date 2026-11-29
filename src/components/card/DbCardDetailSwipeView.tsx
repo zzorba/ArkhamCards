@@ -18,7 +18,8 @@ import { msgid, ngettext, t } from 'ttag';
 import { find, filter, map, slice, sortBy, sumBy } from 'lodash';
 
 import CardDetailComponent from './CardDetailView/CardDetailComponent';
-import { rightButtonsForCard } from './CardDetailView';
+import { cardShareUrl, rightButtonsForCard } from './CardDetailView';
+import ArkhamCardsAuthContext from '@lib/ArkhamCardsAuthContext';
 import { makeTabooSetSelector, AppState, getPackSpoilers, getPacksInCollection } from '@reducers';
 import Card from '@data/types/Card';
 import COLORS from '@styles/colors';
@@ -245,6 +246,7 @@ function DbCardDetailSwipeViewComponent(props: Props & { parsedDeck: ParsedDeckR
   const deckEdits = parsedDeck?.deckEdits;
   const { backgroundStyle, width, height } = useContext(StyleContext);
   const { db } = useContext(DatabaseContext);
+  const { arkhamBuild } = useContext(ArkhamCardsAuthContext);
   const tabooSetSelector: (state: AppState, tabooSetOverride?: number) => number | undefined = useMemo(makeTabooSetSelector, []);
   const tabooSetId = useSelector((state: AppState) => tabooSetSelector(state, tabooSetOverride));
   const packInCollection = useSelector(getPacksInCollection);
@@ -293,7 +295,7 @@ function DbCardDetailSwipeViewComponent(props: Props & { parsedDeck: ParsedDeckR
     if (currentCard) {
       if (buttonId === 'share') {
         const arkhamDbDomain = getArkhamDbDomain(getSystemLanguage());
-        Linking.openURL(`${arkhamDbDomain}/card/${currentCard.code}#reviews-header`);
+        Linking.openURL(cardShareUrl(currentCard.code, arkhamBuild, arkhamDbDomain));
       } else if (buttonId === 'deck') {
         showInvestigatorCards(currentCard.code);
       } else if (buttonId === 'faq') {
@@ -305,7 +307,7 @@ function DbCardDetailSwipeViewComponent(props: Props & { parsedDeck: ParsedDeckR
         showInvestigators(currentCard.code);
       }
     }
-  }, [navigation, currentCard, showInvestigatorCards, showInvestigators]);
+  }, [navigation, currentCard, arkhamBuild, showInvestigatorCards, showInvestigators]);
 
   const backPressed = useCallback(() => {
     navigation.goBack();

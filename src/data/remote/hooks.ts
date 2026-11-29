@@ -2,7 +2,7 @@ import { useContext, useMemo, useEffect, useCallback, useRef } from 'react';
 import { flatMap, forEach, map, omit } from 'lodash';
 
 import { useDebounce } from 'use-debounce';
-import { CampaignId, DeckId, UploadedCampaignId, GroupedUploadedDecks } from '@actions/types';
+import { CampaignId, DeckId, UploadedCampaignId, GroupedUploadedDecks, isArkhamBuildDeckId, isArkhamDbDeckId } from '@actions/types';
 import {
   MiniCampaignFragment,
   useGetProfileQuery,
@@ -17,6 +17,7 @@ import {
   useGetLatestDeckQuery,
   useGetLatestLocalDeckQuery,
   useGetLatestArkhamDbDeckQuery,
+  useGetLatestArkhamBuildDeckQuery,
   useGetChaosBagResultsQuery,
   ChaosBagResultsDocument,
   useGetMyDecksQuery,
@@ -179,22 +180,32 @@ export function useCampaignDeckFromRemote(id: DeckId | undefined, campaignId: Ca
   const { data: arkhamDbData } = useGetLatestArkhamDbDeckQuery({
     variables: {
       campaign_id: campaignId?.serverId || 0,
-      arkhamdb_id: (id && !id.local) ? id.id : 0,
+      arkhamdb_id: (id && isArkhamDbDeckId(id)) ? id.id : 0,
     },
     fetchPolicy: 'cache-and-network',
+    // This has always skipped ArkhamDB decks, so they come from redux. Running it would
+    // change which copy campaigns show, so that is left for a deliberate change.
     skip: !campaignId?.serverId || !!(id && !id.local),
+  });
+  const { data: arkhamBuildData } = useGetLatestArkhamBuildDeckQuery({
+    variables: {
+      campaign_id: campaignId?.serverId || 0,
+      arkhambuild_id: (id && isArkhamBuildDeckId(id)) ? id.arkhambuild_id : '',
+    },
+    fetchPolicy: 'cache-and-network',
+    skip: !campaignId?.serverId || !id || !isArkhamBuildDeckId(id),
   });
 
   const result = useMemo(() => {
     if (!id || !campaignId?.serverId) {
       return undefined;
     }
-    const data = id.local ? localData : arkhamDbData;
+    const data = id.local ? localData : (isArkhamBuildDeckId(id) ? arkhamBuildData : arkhamDbData);
     if (!data?.campaign_deck?.length) {
       return undefined;
     }
     return new LatestDeckRemote(data.campaign_deck[0]);
-  }, [localData, arkhamDbData, id, campaignId]);
+  }, [localData, arkhamDbData, arkhamBuildData, id, campaignId]);
   return useCachedValue(result);
 }
 
@@ -367,7 +378,15 @@ export function useMyProfile(useCached: boolean): [UserProfile | undefined, bool
 
 function parseAllDeck(allDecks: AllDeckFragment[]): GroupedUploadedDecks {
   const deckIds = map(allDecks, i => {
-    const deckId: DeckId = i.arkhamdb_id && i.arkhamdb_user ? {
+    const deckId: DeckId = i.arkhambuild_id && i.arkhambuild_user ? {
+      id: undefined,
+      arkhamdb_user: undefined,
+      arkhambuild_user: i.arkhambuild_user,
+      arkhambuild_id: i.arkhambuild_id,
+      local: false,
+      uuid: i.arkhambuild_id,
+      serverId: i.id,
+    } : i.arkhamdb_id && i.arkhamdb_user ? {
       id: i.arkhamdb_id,
       arkhamdb_user: i.arkhamdb_user,
       local: false,
@@ -380,7 +399,15 @@ function parseAllDeck(allDecks: AllDeckFragment[]): GroupedUploadedDecks {
       uuid: i.local_uuid || '',
       serverId: i.id,
     };
-    const nextDeckId: DeckId | undefined = i.next_deck && (i.arkhamdb_user && i.next_deck.arkhamdb_id ? {
+    const nextDeckId: DeckId | undefined = i.next_deck && (i.arkhambuild_user && i.next_deck.arkhambuild_id ? {
+      id: undefined,
+      arkhamdb_user: undefined,
+      arkhambuild_user: i.arkhambuild_user,
+      arkhambuild_id: i.next_deck.arkhambuild_id,
+      local: false,
+      uuid: i.next_deck.arkhambuild_id,
+      serverId: i.next_deck.id,
+    } : i.arkhamdb_user && i.next_deck.arkhamdb_id ? {
       id: i.next_deck.arkhamdb_id,
       arkhamdb_user: i.arkhamdb_user,
       local: false,
@@ -486,7 +513,8 @@ export function useLatestDeckRemote(deckId: DeckId, campaign_id: CampaignId | un
       __typename: 'campaign_deck',
       campaign_id: campaign_id?.serverId || 0,
       local_uuid: deckId.local ? deckId.uuid : null,
-      arkhamdb_id: deckId.local ? null : deckId.id,
+      arkhamdb_id: isArkhamDbDeckId(deckId) ? deckId.id : null,
+      arkhambuild_id: isArkhamBuildDeckId(deckId) ? deckId.arkhambuild_id : null,
     }),
     returnPartialData: true,
   }, true);

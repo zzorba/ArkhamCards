@@ -230,6 +230,15 @@ function NormalChaosToken({ iconKey, size, shadowStyle, status, border }: {
               { !!border && <ChaosTokenBordeer size={size} /> }
             </>
           );
+        case 'moon':
+          return (
+            <>
+              <ChaosTokenPart name="token_number_fill" color="#1d4759" size={size} />
+              <ChaosTokenPart name="token_moon_overlay" color="#e6e1d3" size={size} />
+              <ChaosTokenPart name="token_moon_fill" color="#FFFFFF" size={size} />
+              <ChaosTokenPart name="token_moon_highlight" color="#1d4759" size={size} />
+            </>
+          )
       }
     }
     return null;

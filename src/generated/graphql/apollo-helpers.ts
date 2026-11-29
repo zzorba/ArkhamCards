@@ -72,7 +72,7 @@ export type UsersSearchOutputFieldPolicy = {
 	hasMore?: FieldPolicy<any> | FieldReadFunction<any>,
 	users?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type all_cardKeySpecifier = ('advanced_for' | 'alt_art_investigator' | 'alternate_of_code' | 'alternate_required_code' | 'back_illustrator' | 'back_link_id' | 'backimagesrc' | 'backimageurl' | 'clues' | 'clues_fixed' | 'code' | 'cost' | 'customization_options' | 'deck_limit' | 'deck_options' | 'deck_requirements' | 'doom' | 'double_sided' | 'duplicate_of_code' | 'encounter_code' | 'encounter_position' | 'encounter_sets' | 'encounter_sets_aggregate' | 'enemy_damage' | 'enemy_evade' | 'enemy_fight' | 'enemy_horror' | 'errata_date' | 'exceptional' | 'exile' | 'faction2_code' | 'faction3_code' | 'faction_code' | 'gender' | 'heals_damage' | 'heals_horror' | 'health' | 'health_per_investigator' | 'hidden' | 'id' | 'illustrator' | 'imagesrc' | 'imageurl' | 'investigator_id' | 'is_unique' | 'linked' | 'linked_card' | 'myriad' | 'official' | 'pack' | 'pack_code' | 'pack_position' | 'packs' | 'packs_aggregate' | 'parallel_of_code' | 'permanent' | 'position' | 'preview' | 'quantity' | 'real_back_flavor' | 'real_back_name' | 'real_back_subname' | 'real_back_text' | 'real_back_traits' | 'real_customization_change' | 'real_customization_text' | 'real_encounter_set_name' | 'real_flavor' | 'real_name' | 'real_pack_name' | 'real_slot' | 'real_subname' | 'real_taboo_original_back_text' | 'real_taboo_original_text' | 'real_taboo_text_change' | 'real_text' | 'real_traits' | 'replacement_for' | 'reprint_of_code' | 'restrictions' | 'sanity' | 'shroud' | 'side_deck_options' | 'side_deck_requirements' | 'signature_for' | 'simple_deck_requirements' | 'simple_side_deck_requirements' | 'skill_agility' | 'skill_combat' | 'skill_intellect' | 'skill_wild' | 'skill_willpower' | 'spoiler' | 'stage' | 'subtype_code' | 'taboo_placeholder' | 'taboo_set' | 'taboo_set_id' | 'taboo_xp' | 'tags' | 'translations' | 'translations_aggregate' | 'type' | 'type_code' | 'updated_at' | 'vengeance' | 'version' | 'victory' | 'xp' | all_cardKeySpecifier)[];
+export type all_cardKeySpecifier = ('advanced_for' | 'alt_art_investigator' | 'alternate_of_code' | 'alternate_required_code' | 'back_illustrator' | 'back_link_id' | 'backimagesrc' | 'backimageurl' | 'clues' | 'clues_fixed' | 'code' | 'cost' | 'customization_options' | 'deck_limit' | 'deck_options' | 'deck_requirements' | 'doom' | 'double_sided' | 'duplicate_of_code' | 'encounter_code' | 'encounter_position' | 'encounter_sets' | 'encounter_sets_aggregate' | 'enemy_damage' | 'enemy_evade' | 'enemy_fight' | 'enemy_horror' | 'errata_date' | 'exceptional' | 'exile' | 'faction2_code' | 'faction3_code' | 'faction_code' | 'gender' | 'heals_damage' | 'heals_horror' | 'health' | 'health_per_investigator' | 'hidden' | 'id' | 'illustrator' | 'imagesrc' | 'imageurl' | 'investigator_id' | 'is_unique' | 'linked' | 'linked_card' | 'myriad' | 'official' | 'pack' | 'pack_code' | 'pack_position' | 'packs' | 'packs_aggregate' | 'parallel_of_code' | 'permanent' | 'position' | 'preview' | 'quantity' | 'real_back_flavor' | 'real_back_name' | 'real_back_subname' | 'real_back_text' | 'real_back_traits' | 'real_customization_change' | 'real_customization_text' | 'real_encounter_set_name' | 'real_flavor' | 'real_name' | 'real_pack_name' | 'real_slot' | 'real_subname' | 'real_taboo_original_back_text' | 'real_taboo_original_text' | 'real_taboo_text_change' | 'real_text' | 'real_traits' | 'replacement_for' | 'reprint_of_code' | 'restrictions' | 'sanity' | 'shroud' | 'side_deck_options' | 'side_deck_requirements' | 'signature_for' | 'simple_deck_requirements' | 'simple_side_deck_requirements' | 'skill_agility' | 'skill_combat' | 'skill_intellect' | 'skill_wild' | 'skill_willpower' | 'spoiler' | 'stage' | 'subtype_code' | 'taboo_placeholder' | 'taboo_set' | 'taboo_set_id' | 'taboo_xp' | 'tags' | 'thumbnail_url' | 'translations' | 'translations_aggregate' | 'type' | 'type_code' | 'updated_at' | 'uuid' | 'vengeance' | 'version' | 'victory' | 'xp' | all_cardKeySpecifier)[];
 export type all_cardFieldPolicy = {
 	advanced_for?: FieldPolicy<any> | FieldReadFunction<any>,
 	alt_art_investigator?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -174,11 +174,13 @@ export type all_cardFieldPolicy = {
 	taboo_set_id?: FieldPolicy<any> | FieldReadFunction<any>,
 	taboo_xp?: FieldPolicy<any> | FieldReadFunction<any>,
 	tags?: FieldPolicy<any> | FieldReadFunction<any>,
+	thumbnail_url?: FieldPolicy<any> | FieldReadFunction<any>,
 	translations?: FieldPolicy<any> | FieldReadFunction<any>,
 	translations_aggregate?: FieldPolicy<any> | FieldReadFunction<any>,
 	type?: FieldPolicy<any> | FieldReadFunction<any>,
 	type_code?: FieldPolicy<any> | FieldReadFunction<any>,
 	updated_at?: FieldPolicy<any> | FieldReadFunction<any>,
+	uuid?: FieldPolicy<any> | FieldReadFunction<any>,
 	vengeance?: FieldPolicy<any> | FieldReadFunction<any>,
 	version?: FieldPolicy<any> | FieldReadFunction<any>,
 	victory?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -233,7 +235,7 @@ export type all_card_avg_fieldsFieldPolicy = {
 	victory?: FieldPolicy<any> | FieldReadFunction<any>,
 	xp?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type all_card_max_fieldsKeySpecifier = ('advanced_for' | 'alternate_of_code' | 'alternate_required_code' | 'back_illustrator' | 'back_link_id' | 'backimagesrc' | 'backimageurl' | 'clues' | 'code' | 'cost' | 'deck_limit' | 'doom' | 'duplicate_of_code' | 'encounter_code' | 'encounter_position' | 'enemy_damage' | 'enemy_evade' | 'enemy_fight' | 'enemy_horror' | 'errata_date' | 'faction2_code' | 'faction3_code' | 'faction_code' | 'health' | 'id' | 'illustrator' | 'imagesrc' | 'imageurl' | 'investigator_id' | 'pack_code' | 'pack_position' | 'parallel_of_code' | 'position' | 'quantity' | 'real_back_flavor' | 'real_back_name' | 'real_back_subname' | 'real_back_text' | 'real_back_traits' | 'real_customization_change' | 'real_customization_text' | 'real_encounter_set_name' | 'real_flavor' | 'real_name' | 'real_pack_name' | 'real_slot' | 'real_subname' | 'real_taboo_original_back_text' | 'real_taboo_original_text' | 'real_taboo_text_change' | 'real_text' | 'real_traits' | 'replacement_for' | 'reprint_of_code' | 'sanity' | 'shroud' | 'signature_for' | 'skill_agility' | 'skill_combat' | 'skill_intellect' | 'skill_wild' | 'skill_willpower' | 'stage' | 'subtype_code' | 'taboo_set_id' | 'taboo_xp' | 'updated_at' | 'vengeance' | 'version' | 'victory' | 'xp' | all_card_max_fieldsKeySpecifier)[];
+export type all_card_max_fieldsKeySpecifier = ('advanced_for' | 'alternate_of_code' | 'alternate_required_code' | 'back_illustrator' | 'back_link_id' | 'backimagesrc' | 'backimageurl' | 'clues' | 'code' | 'cost' | 'deck_limit' | 'doom' | 'duplicate_of_code' | 'encounter_code' | 'encounter_position' | 'enemy_damage' | 'enemy_evade' | 'enemy_fight' | 'enemy_horror' | 'errata_date' | 'faction2_code' | 'faction3_code' | 'faction_code' | 'health' | 'id' | 'illustrator' | 'imagesrc' | 'imageurl' | 'investigator_id' | 'pack_code' | 'pack_position' | 'parallel_of_code' | 'position' | 'quantity' | 'real_back_flavor' | 'real_back_name' | 'real_back_subname' | 'real_back_text' | 'real_back_traits' | 'real_customization_change' | 'real_customization_text' | 'real_encounter_set_name' | 'real_flavor' | 'real_name' | 'real_pack_name' | 'real_slot' | 'real_subname' | 'real_taboo_original_back_text' | 'real_taboo_original_text' | 'real_taboo_text_change' | 'real_text' | 'real_traits' | 'replacement_for' | 'reprint_of_code' | 'sanity' | 'shroud' | 'signature_for' | 'skill_agility' | 'skill_combat' | 'skill_intellect' | 'skill_wild' | 'skill_willpower' | 'stage' | 'subtype_code' | 'taboo_set_id' | 'taboo_xp' | 'thumbnail_url' | 'updated_at' | 'uuid' | 'vengeance' | 'version' | 'victory' | 'xp' | all_card_max_fieldsKeySpecifier)[];
 export type all_card_max_fieldsFieldPolicy = {
 	advanced_for?: FieldPolicy<any> | FieldReadFunction<any>,
 	alternate_of_code?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -301,13 +303,15 @@ export type all_card_max_fieldsFieldPolicy = {
 	subtype_code?: FieldPolicy<any> | FieldReadFunction<any>,
 	taboo_set_id?: FieldPolicy<any> | FieldReadFunction<any>,
 	taboo_xp?: FieldPolicy<any> | FieldReadFunction<any>,
+	thumbnail_url?: FieldPolicy<any> | FieldReadFunction<any>,
 	updated_at?: FieldPolicy<any> | FieldReadFunction<any>,
+	uuid?: FieldPolicy<any> | FieldReadFunction<any>,
 	vengeance?: FieldPolicy<any> | FieldReadFunction<any>,
 	version?: FieldPolicy<any> | FieldReadFunction<any>,
 	victory?: FieldPolicy<any> | FieldReadFunction<any>,
 	xp?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type all_card_min_fieldsKeySpecifier = ('advanced_for' | 'alternate_of_code' | 'alternate_required_code' | 'back_illustrator' | 'back_link_id' | 'backimagesrc' | 'backimageurl' | 'clues' | 'code' | 'cost' | 'deck_limit' | 'doom' | 'duplicate_of_code' | 'encounter_code' | 'encounter_position' | 'enemy_damage' | 'enemy_evade' | 'enemy_fight' | 'enemy_horror' | 'errata_date' | 'faction2_code' | 'faction3_code' | 'faction_code' | 'health' | 'id' | 'illustrator' | 'imagesrc' | 'imageurl' | 'investigator_id' | 'pack_code' | 'pack_position' | 'parallel_of_code' | 'position' | 'quantity' | 'real_back_flavor' | 'real_back_name' | 'real_back_subname' | 'real_back_text' | 'real_back_traits' | 'real_customization_change' | 'real_customization_text' | 'real_encounter_set_name' | 'real_flavor' | 'real_name' | 'real_pack_name' | 'real_slot' | 'real_subname' | 'real_taboo_original_back_text' | 'real_taboo_original_text' | 'real_taboo_text_change' | 'real_text' | 'real_traits' | 'replacement_for' | 'reprint_of_code' | 'sanity' | 'shroud' | 'signature_for' | 'skill_agility' | 'skill_combat' | 'skill_intellect' | 'skill_wild' | 'skill_willpower' | 'stage' | 'subtype_code' | 'taboo_set_id' | 'taboo_xp' | 'updated_at' | 'vengeance' | 'version' | 'victory' | 'xp' | all_card_min_fieldsKeySpecifier)[];
+export type all_card_min_fieldsKeySpecifier = ('advanced_for' | 'alternate_of_code' | 'alternate_required_code' | 'back_illustrator' | 'back_link_id' | 'backimagesrc' | 'backimageurl' | 'clues' | 'code' | 'cost' | 'deck_limit' | 'doom' | 'duplicate_of_code' | 'encounter_code' | 'encounter_position' | 'enemy_damage' | 'enemy_evade' | 'enemy_fight' | 'enemy_horror' | 'errata_date' | 'faction2_code' | 'faction3_code' | 'faction_code' | 'health' | 'id' | 'illustrator' | 'imagesrc' | 'imageurl' | 'investigator_id' | 'pack_code' | 'pack_position' | 'parallel_of_code' | 'position' | 'quantity' | 'real_back_flavor' | 'real_back_name' | 'real_back_subname' | 'real_back_text' | 'real_back_traits' | 'real_customization_change' | 'real_customization_text' | 'real_encounter_set_name' | 'real_flavor' | 'real_name' | 'real_pack_name' | 'real_slot' | 'real_subname' | 'real_taboo_original_back_text' | 'real_taboo_original_text' | 'real_taboo_text_change' | 'real_text' | 'real_traits' | 'replacement_for' | 'reprint_of_code' | 'sanity' | 'shroud' | 'signature_for' | 'skill_agility' | 'skill_combat' | 'skill_intellect' | 'skill_wild' | 'skill_willpower' | 'stage' | 'subtype_code' | 'taboo_set_id' | 'taboo_xp' | 'thumbnail_url' | 'updated_at' | 'uuid' | 'vengeance' | 'version' | 'victory' | 'xp' | all_card_min_fieldsKeySpecifier)[];
 export type all_card_min_fieldsFieldPolicy = {
 	advanced_for?: FieldPolicy<any> | FieldReadFunction<any>,
 	alternate_of_code?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -375,7 +379,9 @@ export type all_card_min_fieldsFieldPolicy = {
 	subtype_code?: FieldPolicy<any> | FieldReadFunction<any>,
 	taboo_set_id?: FieldPolicy<any> | FieldReadFunction<any>,
 	taboo_xp?: FieldPolicy<any> | FieldReadFunction<any>,
+	thumbnail_url?: FieldPolicy<any> | FieldReadFunction<any>,
 	updated_at?: FieldPolicy<any> | FieldReadFunction<any>,
+	uuid?: FieldPolicy<any> | FieldReadFunction<any>,
 	vengeance?: FieldPolicy<any> | FieldReadFunction<any>,
 	version?: FieldPolicy<any> | FieldReadFunction<any>,
 	victory?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -1284,9 +1290,11 @@ export type campaign_avg_fieldsFieldPolicy = {
 	link_b_campaign_id?: FieldPolicy<any> | FieldReadFunction<any>,
 	link_campaign_id?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type campaign_deckKeySpecifier = ('archived' | 'arkhamdb_id' | 'arkhamdb_user' | 'base' | 'campaign' | 'campaign_id' | 'content' | 'content_hash' | 'id' | 'investigator' | 'investigator_data' | 'local_uuid' | 'next_deck' | 'next_deck_id' | 'other_decks' | 'other_decks_aggregate' | 'owner' | 'owner_id' | 'previous_deck' | 'previous_decks' | 'previous_decks_aggregate' | 'updated_at' | campaign_deckKeySpecifier)[];
+export type campaign_deckKeySpecifier = ('archived' | 'arkhambuild_id' | 'arkhambuild_user' | 'arkhamdb_id' | 'arkhamdb_user' | 'base' | 'campaign' | 'campaign_id' | 'content' | 'content_hash' | 'id' | 'investigator' | 'investigator_data' | 'local_uuid' | 'next_deck' | 'next_deck_id' | 'other_decks' | 'other_decks_aggregate' | 'owner' | 'owner_id' | 'previous_deck' | 'previous_decks' | 'previous_decks_aggregate' | 'updated_at' | campaign_deckKeySpecifier)[];
 export type campaign_deckFieldPolicy = {
 	archived?: FieldPolicy<any> | FieldReadFunction<any>,
+	arkhambuild_id?: FieldPolicy<any> | FieldReadFunction<any>,
+	arkhambuild_user?: FieldPolicy<any> | FieldReadFunction<any>,
 	arkhamdb_id?: FieldPolicy<any> | FieldReadFunction<any>,
 	arkhamdb_user?: FieldPolicy<any> | FieldReadFunction<any>,
 	base?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -1336,8 +1344,10 @@ export type campaign_deck_avg_fieldsFieldPolicy = {
 	id?: FieldPolicy<any> | FieldReadFunction<any>,
 	next_deck_id?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type campaign_deck_max_fieldsKeySpecifier = ('arkhamdb_id' | 'arkhamdb_user' | 'campaign_id' | 'content_hash' | 'id' | 'investigator' | 'local_uuid' | 'next_deck_id' | 'owner_id' | 'updated_at' | campaign_deck_max_fieldsKeySpecifier)[];
+export type campaign_deck_max_fieldsKeySpecifier = ('arkhambuild_id' | 'arkhambuild_user' | 'arkhamdb_id' | 'arkhamdb_user' | 'campaign_id' | 'content_hash' | 'id' | 'investigator' | 'local_uuid' | 'next_deck_id' | 'owner_id' | 'updated_at' | campaign_deck_max_fieldsKeySpecifier)[];
 export type campaign_deck_max_fieldsFieldPolicy = {
+	arkhambuild_id?: FieldPolicy<any> | FieldReadFunction<any>,
+	arkhambuild_user?: FieldPolicy<any> | FieldReadFunction<any>,
 	arkhamdb_id?: FieldPolicy<any> | FieldReadFunction<any>,
 	arkhamdb_user?: FieldPolicy<any> | FieldReadFunction<any>,
 	campaign_id?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -1349,8 +1359,10 @@ export type campaign_deck_max_fieldsFieldPolicy = {
 	owner_id?: FieldPolicy<any> | FieldReadFunction<any>,
 	updated_at?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type campaign_deck_min_fieldsKeySpecifier = ('arkhamdb_id' | 'arkhamdb_user' | 'campaign_id' | 'content_hash' | 'id' | 'investigator' | 'local_uuid' | 'next_deck_id' | 'owner_id' | 'updated_at' | campaign_deck_min_fieldsKeySpecifier)[];
+export type campaign_deck_min_fieldsKeySpecifier = ('arkhambuild_id' | 'arkhambuild_user' | 'arkhamdb_id' | 'arkhamdb_user' | 'campaign_id' | 'content_hash' | 'id' | 'investigator' | 'local_uuid' | 'next_deck_id' | 'owner_id' | 'updated_at' | campaign_deck_min_fieldsKeySpecifier)[];
 export type campaign_deck_min_fieldsFieldPolicy = {
+	arkhambuild_id?: FieldPolicy<any> | FieldReadFunction<any>,
+	arkhambuild_user?: FieldPolicy<any> | FieldReadFunction<any>,
 	arkhamdb_id?: FieldPolicy<any> | FieldReadFunction<any>,
 	arkhamdb_user?: FieldPolicy<any> | FieldReadFunction<any>,
 	campaign_id?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -1959,14 +1971,16 @@ export type card_cycle_variance_fieldsKeySpecifier = ('position' | card_cycle_va
 export type card_cycle_variance_fieldsFieldPolicy = {
 	position?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type card_encounter_setKeySpecifier = ('cards' | 'cards_aggregate' | 'code' | 'locale' | 'name' | 'official' | card_encounter_setKeySpecifier)[];
+export type card_encounter_setKeySpecifier = ('cards' | 'cards_aggregate' | 'code' | 'icon_url' | 'locale' | 'name' | 'official' | 'uuid' | card_encounter_setKeySpecifier)[];
 export type card_encounter_setFieldPolicy = {
 	cards?: FieldPolicy<any> | FieldReadFunction<any>,
 	cards_aggregate?: FieldPolicy<any> | FieldReadFunction<any>,
 	code?: FieldPolicy<any> | FieldReadFunction<any>,
+	icon_url?: FieldPolicy<any> | FieldReadFunction<any>,
 	locale?: FieldPolicy<any> | FieldReadFunction<any>,
 	name?: FieldPolicy<any> | FieldReadFunction<any>,
-	official?: FieldPolicy<any> | FieldReadFunction<any>
+	official?: FieldPolicy<any> | FieldReadFunction<any>,
+	uuid?: FieldPolicy<any> | FieldReadFunction<any>
 };
 export type card_encounter_set_aggregateKeySpecifier = ('aggregate' | 'nodes' | card_encounter_set_aggregateKeySpecifier)[];
 export type card_encounter_set_aggregateFieldPolicy = {
@@ -1979,17 +1993,21 @@ export type card_encounter_set_aggregate_fieldsFieldPolicy = {
 	max?: FieldPolicy<any> | FieldReadFunction<any>,
 	min?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type card_encounter_set_max_fieldsKeySpecifier = ('code' | 'locale' | 'name' | card_encounter_set_max_fieldsKeySpecifier)[];
+export type card_encounter_set_max_fieldsKeySpecifier = ('code' | 'icon_url' | 'locale' | 'name' | 'uuid' | card_encounter_set_max_fieldsKeySpecifier)[];
 export type card_encounter_set_max_fieldsFieldPolicy = {
 	code?: FieldPolicy<any> | FieldReadFunction<any>,
+	icon_url?: FieldPolicy<any> | FieldReadFunction<any>,
 	locale?: FieldPolicy<any> | FieldReadFunction<any>,
-	name?: FieldPolicy<any> | FieldReadFunction<any>
+	name?: FieldPolicy<any> | FieldReadFunction<any>,
+	uuid?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type card_encounter_set_min_fieldsKeySpecifier = ('code' | 'locale' | 'name' | card_encounter_set_min_fieldsKeySpecifier)[];
+export type card_encounter_set_min_fieldsKeySpecifier = ('code' | 'icon_url' | 'locale' | 'name' | 'uuid' | card_encounter_set_min_fieldsKeySpecifier)[];
 export type card_encounter_set_min_fieldsFieldPolicy = {
 	code?: FieldPolicy<any> | FieldReadFunction<any>,
+	icon_url?: FieldPolicy<any> | FieldReadFunction<any>,
 	locale?: FieldPolicy<any> | FieldReadFunction<any>,
-	name?: FieldPolicy<any> | FieldReadFunction<any>
+	name?: FieldPolicy<any> | FieldReadFunction<any>,
+	uuid?: FieldPolicy<any> | FieldReadFunction<any>
 };
 export type card_encounter_set_mutation_responseKeySpecifier = ('affected_rows' | 'returning' | card_encounter_set_mutation_responseKeySpecifier)[];
 export type card_encounter_set_mutation_responseFieldPolicy = {
@@ -4206,8 +4224,9 @@ export type conquest_users_mutation_responseFieldPolicy = {
 	affected_rows?: FieldPolicy<any> | FieldReadFunction<any>,
 	returning?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type cycleKeySpecifier = ('code' | 'official' | 'packs' | 'packs_aggregate' | 'position' | 'real_name' | 'translations' | 'translations_aggregate' | cycleKeySpecifier)[];
+export type cycleKeySpecifier = ('chapter' | 'code' | 'official' | 'packs' | 'packs_aggregate' | 'position' | 'real_name' | 'translations' | 'translations_aggregate' | cycleKeySpecifier)[];
 export type cycleFieldPolicy = {
+	chapter?: FieldPolicy<any> | FieldReadFunction<any>,
 	code?: FieldPolicy<any> | FieldReadFunction<any>,
 	official?: FieldPolicy<any> | FieldReadFunction<any>,
 	packs?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -4236,18 +4255,21 @@ export type cycle_aggregate_fieldsFieldPolicy = {
 	var_samp?: FieldPolicy<any> | FieldReadFunction<any>,
 	variance?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type cycle_avg_fieldsKeySpecifier = ('position' | cycle_avg_fieldsKeySpecifier)[];
+export type cycle_avg_fieldsKeySpecifier = ('chapter' | 'position' | cycle_avg_fieldsKeySpecifier)[];
 export type cycle_avg_fieldsFieldPolicy = {
+	chapter?: FieldPolicy<any> | FieldReadFunction<any>,
 	position?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type cycle_max_fieldsKeySpecifier = ('code' | 'position' | 'real_name' | cycle_max_fieldsKeySpecifier)[];
+export type cycle_max_fieldsKeySpecifier = ('chapter' | 'code' | 'position' | 'real_name' | cycle_max_fieldsKeySpecifier)[];
 export type cycle_max_fieldsFieldPolicy = {
+	chapter?: FieldPolicy<any> | FieldReadFunction<any>,
 	code?: FieldPolicy<any> | FieldReadFunction<any>,
 	position?: FieldPolicy<any> | FieldReadFunction<any>,
 	real_name?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type cycle_min_fieldsKeySpecifier = ('code' | 'position' | 'real_name' | cycle_min_fieldsKeySpecifier)[];
+export type cycle_min_fieldsKeySpecifier = ('chapter' | 'code' | 'position' | 'real_name' | cycle_min_fieldsKeySpecifier)[];
 export type cycle_min_fieldsFieldPolicy = {
+	chapter?: FieldPolicy<any> | FieldReadFunction<any>,
 	code?: FieldPolicy<any> | FieldReadFunction<any>,
 	position?: FieldPolicy<any> | FieldReadFunction<any>,
 	real_name?: FieldPolicy<any> | FieldReadFunction<any>
@@ -4294,32 +4316,39 @@ export type cycle_name_mutation_responseFieldPolicy = {
 	affected_rows?: FieldPolicy<any> | FieldReadFunction<any>,
 	returning?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type cycle_stddev_fieldsKeySpecifier = ('position' | cycle_stddev_fieldsKeySpecifier)[];
+export type cycle_stddev_fieldsKeySpecifier = ('chapter' | 'position' | cycle_stddev_fieldsKeySpecifier)[];
 export type cycle_stddev_fieldsFieldPolicy = {
+	chapter?: FieldPolicy<any> | FieldReadFunction<any>,
 	position?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type cycle_stddev_pop_fieldsKeySpecifier = ('position' | cycle_stddev_pop_fieldsKeySpecifier)[];
+export type cycle_stddev_pop_fieldsKeySpecifier = ('chapter' | 'position' | cycle_stddev_pop_fieldsKeySpecifier)[];
 export type cycle_stddev_pop_fieldsFieldPolicy = {
+	chapter?: FieldPolicy<any> | FieldReadFunction<any>,
 	position?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type cycle_stddev_samp_fieldsKeySpecifier = ('position' | cycle_stddev_samp_fieldsKeySpecifier)[];
+export type cycle_stddev_samp_fieldsKeySpecifier = ('chapter' | 'position' | cycle_stddev_samp_fieldsKeySpecifier)[];
 export type cycle_stddev_samp_fieldsFieldPolicy = {
+	chapter?: FieldPolicy<any> | FieldReadFunction<any>,
 	position?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type cycle_sum_fieldsKeySpecifier = ('position' | cycle_sum_fieldsKeySpecifier)[];
+export type cycle_sum_fieldsKeySpecifier = ('chapter' | 'position' | cycle_sum_fieldsKeySpecifier)[];
 export type cycle_sum_fieldsFieldPolicy = {
+	chapter?: FieldPolicy<any> | FieldReadFunction<any>,
 	position?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type cycle_var_pop_fieldsKeySpecifier = ('position' | cycle_var_pop_fieldsKeySpecifier)[];
+export type cycle_var_pop_fieldsKeySpecifier = ('chapter' | 'position' | cycle_var_pop_fieldsKeySpecifier)[];
 export type cycle_var_pop_fieldsFieldPolicy = {
+	chapter?: FieldPolicy<any> | FieldReadFunction<any>,
 	position?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type cycle_var_samp_fieldsKeySpecifier = ('position' | cycle_var_samp_fieldsKeySpecifier)[];
+export type cycle_var_samp_fieldsKeySpecifier = ('chapter' | 'position' | cycle_var_samp_fieldsKeySpecifier)[];
 export type cycle_var_samp_fieldsFieldPolicy = {
+	chapter?: FieldPolicy<any> | FieldReadFunction<any>,
 	position?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type cycle_variance_fieldsKeySpecifier = ('position' | cycle_variance_fieldsKeySpecifier)[];
+export type cycle_variance_fieldsKeySpecifier = ('chapter' | 'position' | cycle_variance_fieldsKeySpecifier)[];
 export type cycle_variance_fieldsFieldPolicy = {
+	chapter?: FieldPolicy<any> | FieldReadFunction<any>,
 	position?: FieldPolicy<any> | FieldReadFunction<any>
 };
 export type faction_nameKeySpecifier = ('code' | 'locale' | 'name' | faction_nameKeySpecifier)[];
@@ -6511,7 +6540,7 @@ export type oauth_scopes_mutation_responseFieldPolicy = {
 	affected_rows?: FieldPolicy<any> | FieldReadFunction<any>,
 	returning?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type packKeySpecifier = ('cards' | 'cards_aggregate' | 'chapter' | 'code' | 'cycle' | 'cycle_code' | 'official' | 'position' | 'real_name' | 'replaced' | 'reprint' | 'reprint_packs' | 'translations' | 'translations_aggregate' | 'type' | packKeySpecifier)[];
+export type packKeySpecifier = ('cards' | 'cards_aggregate' | 'chapter' | 'code' | 'cycle' | 'cycle_code' | 'icon_url' | 'official' | 'position' | 'real_name' | 'replaced' | 'reprint' | 'reprint_packs' | 'translations' | 'translations_aggregate' | 'type' | 'uuid' | packKeySpecifier)[];
 export type packFieldPolicy = {
 	cards?: FieldPolicy<any> | FieldReadFunction<any>,
 	cards_aggregate?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -6519,6 +6548,7 @@ export type packFieldPolicy = {
 	code?: FieldPolicy<any> | FieldReadFunction<any>,
 	cycle?: FieldPolicy<any> | FieldReadFunction<any>,
 	cycle_code?: FieldPolicy<any> | FieldReadFunction<any>,
+	icon_url?: FieldPolicy<any> | FieldReadFunction<any>,
 	official?: FieldPolicy<any> | FieldReadFunction<any>,
 	position?: FieldPolicy<any> | FieldReadFunction<any>,
 	real_name?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -6527,7 +6557,8 @@ export type packFieldPolicy = {
 	reprint_packs?: FieldPolicy<any> | FieldReadFunction<any>,
 	translations?: FieldPolicy<any> | FieldReadFunction<any>,
 	translations_aggregate?: FieldPolicy<any> | FieldReadFunction<any>,
-	type?: FieldPolicy<any> | FieldReadFunction<any>
+	type?: FieldPolicy<any> | FieldReadFunction<any>,
+	uuid?: FieldPolicy<any> | FieldReadFunction<any>
 };
 export type pack_aggregateKeySpecifier = ('aggregate' | 'nodes' | pack_aggregateKeySpecifier)[];
 export type pack_aggregateFieldPolicy = {
@@ -6553,23 +6584,27 @@ export type pack_avg_fieldsFieldPolicy = {
 	chapter?: FieldPolicy<any> | FieldReadFunction<any>,
 	position?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type pack_max_fieldsKeySpecifier = ('chapter' | 'code' | 'cycle_code' | 'position' | 'real_name' | 'type' | pack_max_fieldsKeySpecifier)[];
+export type pack_max_fieldsKeySpecifier = ('chapter' | 'code' | 'cycle_code' | 'icon_url' | 'position' | 'real_name' | 'type' | 'uuid' | pack_max_fieldsKeySpecifier)[];
 export type pack_max_fieldsFieldPolicy = {
 	chapter?: FieldPolicy<any> | FieldReadFunction<any>,
 	code?: FieldPolicy<any> | FieldReadFunction<any>,
 	cycle_code?: FieldPolicy<any> | FieldReadFunction<any>,
+	icon_url?: FieldPolicy<any> | FieldReadFunction<any>,
 	position?: FieldPolicy<any> | FieldReadFunction<any>,
 	real_name?: FieldPolicy<any> | FieldReadFunction<any>,
-	type?: FieldPolicy<any> | FieldReadFunction<any>
+	type?: FieldPolicy<any> | FieldReadFunction<any>,
+	uuid?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type pack_min_fieldsKeySpecifier = ('chapter' | 'code' | 'cycle_code' | 'position' | 'real_name' | 'type' | pack_min_fieldsKeySpecifier)[];
+export type pack_min_fieldsKeySpecifier = ('chapter' | 'code' | 'cycle_code' | 'icon_url' | 'position' | 'real_name' | 'type' | 'uuid' | pack_min_fieldsKeySpecifier)[];
 export type pack_min_fieldsFieldPolicy = {
 	chapter?: FieldPolicy<any> | FieldReadFunction<any>,
 	code?: FieldPolicy<any> | FieldReadFunction<any>,
 	cycle_code?: FieldPolicy<any> | FieldReadFunction<any>,
+	icon_url?: FieldPolicy<any> | FieldReadFunction<any>,
 	position?: FieldPolicy<any> | FieldReadFunction<any>,
 	real_name?: FieldPolicy<any> | FieldReadFunction<any>,
-	type?: FieldPolicy<any> | FieldReadFunction<any>
+	type?: FieldPolicy<any> | FieldReadFunction<any>,
+	uuid?: FieldPolicy<any> | FieldReadFunction<any>
 };
 export type pack_mutation_responseKeySpecifier = ('affected_rows' | 'returning' | pack_mutation_responseKeySpecifier)[];
 export type pack_mutation_responseFieldPolicy = {

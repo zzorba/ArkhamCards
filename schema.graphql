@@ -13,273 +13,6 @@ directive @cached(
   refresh: Boolean! = false
 ) on QUERY
 
-"""
-Boolean expression to compare columns of type "Boolean". All fields are combined with logical 'AND'.
-"""
-input Boolean_comparison_exp {
-  _eq: Boolean
-  _gt: Boolean
-  _gte: Boolean
-  _in: [Boolean!]
-  _is_null: Boolean
-  _lt: Boolean
-  _lte: Boolean
-  _neq: Boolean
-  _nin: [Boolean!]
-}
-
-input CreateCampaignInput {
-  campaignId: String!
-  guided: Boolean
-  linked: LinkedCampaignId
-}
-
-type CreateCampaignOutput {
-  campaignId: Int!
-  campaignIdA: Int
-  campaignIdB: Int
-}
-
-input CreateDeckInput {
-  description: String
-  ignoreDeckLimitSlots: jsonb!
-  investigator: String!
-  meta: jsonb
-  name: String!
-  problem: String
-  slots: jsonb!
-  tabooSetId: Int
-  tags: String
-}
-
-type CreateDeckOutput {
-  deck: arkhamdb_deck
-  deckId: String!
-}
-
-type DeckId {
-  campaignId: Int!
-  id: Int!
-}
-
-input DeleteCampaignInput {
-  campaignId: String!
-  serverId: Int!
-}
-
-type DeleteCampaignOutput {
-  campaignId: Int!
-}
-
-input DeleteDeckInput {
-  deckId: Int!
-  deleteAllVersions: Boolean!
-}
-
-type DeleteDeckOutput {
-  success: Boolean!
-}
-
-enum EditAccessAction {
-  grant
-  revoke
-}
-
-input EditCampaignAccessInput {
-  action: EditAccessAction!
-  campaignId: String!
-  serverId: Int!
-  users: [String!]!
-}
-
-type EditCampaignAccessOutput {
-  campaignId: Int!
-}
-
-enum FriendRequestAction {
-  request
-  revoke
-}
-
-input FriendRequestInput {
-  action: FriendRequestAction!
-  userId: String!
-}
-
-type FriendRequestOutput {
-  success: Boolean!
-}
-
-"""
-Boolean expression to compare columns of type "Int". All fields are combined with logical 'AND'.
-"""
-input Int_comparison_exp {
-  _eq: Int
-  _gt: Int
-  _gte: Int
-  _in: [Int!]
-  _is_null: Boolean
-  _lt: Int
-  _lte: Int
-  _neq: Int
-  _nin: [Int!]
-}
-
-input LinkedCampaignId {
-  campaignIdA: String!
-  campaignIdB: String!
-}
-
-input LoginInput {
-  code: String!
-  redirectUri: String!
-  state: String!
-}
-
-type LoginOutput {
-  success: Boolean!
-}
-
-type LogoutOutput {
-  success: Boolean!
-}
-
-input MigrateLoginInput {
-  accessToken: String!
-  refreshToken: String!
-}
-
-type MigrateLoginOutput {
-  success: Boolean!
-}
-
-input RefreshDecksInput {
-  force: Boolean!
-}
-
-type RefreshDecksOutput {
-  updated: Boolean!
-}
-
-"""
-Boolean expression to compare columns of type "String". All fields are combined with logical 'AND'.
-"""
-input String_array_comparison_exp {
-  """is the array contained in the given array value"""
-  _contained_in: [String!]
-
-  """does the array contain the given value"""
-  _contains: [String!]
-  _eq: [String!]
-  _gt: [String!]
-  _gte: [String!]
-  _in: [[String!]!]
-  _is_null: Boolean
-  _lt: [String!]
-  _lte: [String!]
-  _neq: [String!]
-  _nin: [[String!]!]
-}
-
-"""
-Boolean expression to compare columns of type "String". All fields are combined with logical 'AND'.
-"""
-input String_comparison_exp {
-  _eq: String
-  _gt: String
-  _gte: String
-
-  """does the column match the given case-insensitive pattern"""
-  _ilike: String
-  _in: [String!]
-
-  """
-  does the column match the given POSIX regular expression, case insensitive
-  """
-  _iregex: String
-  _is_null: Boolean
-
-  """does the column match the given pattern"""
-  _like: String
-  _lt: String
-  _lte: String
-  _neq: String
-
-  """does the column NOT match the given case-insensitive pattern"""
-  _nilike: String
-  _nin: [String!]
-
-  """
-  does the column NOT match the given POSIX regular expression, case insensitive
-  """
-  _niregex: String
-
-  """does the column NOT match the given pattern"""
-  _nlike: String
-
-  """
-  does the column NOT match the given POSIX regular expression, case sensitive
-  """
-  _nregex: String
-
-  """does the column NOT match the given SQL regular expression"""
-  _nsimilar: String
-
-  """
-  does the column match the given POSIX regular expression, case sensitive
-  """
-  _regex: String
-
-  """does the column match the given SQL regular expression"""
-  _similar: String
-}
-
-input UpdateHandleInput {
-  handle: String!
-  userId: String
-}
-
-type UpdateHandleOutput {
-  success: Boolean!
-  user: users
-  userId: String!
-}
-
-input UpgradeDeckInput {
-  deckId: Int!
-  exiles: jsonb
-  xp: Int!
-}
-
-type UpgradeDeckOutput {
-  deckId: Int!
-  upgradedDeckId: Int!
-}
-
-input UploadLocalCampaignDeckInput {
-  arkhamDbId: Int!
-  localDeckId: String!
-}
-
-type UploadLocalCampaignDeckOutput {
-  deckIds: [DeckId!]!
-}
-
-type UserSearchResult {
-  handle: String!
-  id: String!
-}
-
-input UsersSearchInput {
-  continueToken: String
-  search: String!
-}
-
-type UsersSearchOutput {
-  hasMore: String!
-  users: [UserSearchResult!]!
-}
-
 scalar _text
 
 """
@@ -487,6 +220,7 @@ type all_card {
     """JSON select path"""
     path: String
   ): jsonb
+  thumbnail_url: String
 
   """An array relationship"""
   translations(
@@ -528,6 +262,7 @@ type all_card {
   type: card_type_code!
   type_code: card_type_code_enum!
   updated_at: timestamptz
+  uuid: String
   vengeance: Int
   version: Int!
   victory: Int
@@ -797,11 +532,13 @@ input all_card_bool_exp {
   taboo_set_id: Int_comparison_exp
   taboo_xp: Int_comparison_exp
   tags: jsonb_comparison_exp
+  thumbnail_url: String_comparison_exp
   translations: all_card_text_bool_exp
   translations_aggregate: all_card_text_aggregate_bool_exp
   type: card_type_code_bool_exp
   type_code: card_type_code_enum_comparison_exp
   updated_at: timestamptz_comparison_exp
+  uuid: String_comparison_exp
   vengeance: Int_comparison_exp
   version: Int_comparison_exp
   victory: Int_comparison_exp
@@ -821,6 +558,11 @@ enum all_card_constraint {
   unique or primary key constraint on columns "id"
   """
   all_card_pkey
+
+  """
+  unique or primary key constraint on columns "uuid"
+  """
+  all_card_uuid_key
 }
 
 """
@@ -839,7 +581,8 @@ input all_card_delete_at_path_input {
 }
 
 """
-delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+delete the array element with specified index (negative integers count from the
+end). throws an error if top level container is not an array
 """
 input all_card_delete_elem_input {
   customization_options: Int
@@ -1003,10 +746,12 @@ input all_card_insert_input {
   taboo_set_id: Int
   taboo_xp: Int
   tags: jsonb
+  thumbnail_url: String
   translations: all_card_text_arr_rel_insert_input
   type: card_type_code_obj_rel_insert_input
   type_code: card_type_code_enum
   updated_at: timestamptz
+  uuid: String
   vengeance: Int
   version: Int
   victory: Int
@@ -1081,7 +826,9 @@ type all_card_max_fields {
   subtype_code: String
   taboo_set_id: Int
   taboo_xp: Int
+  thumbnail_url: String
   updated_at: timestamptz
+  uuid: String
   vengeance: Int
   version: Int
   victory: Int
@@ -1158,7 +905,9 @@ input all_card_max_order_by {
   subtype_code: order_by
   taboo_set_id: order_by
   taboo_xp: order_by
+  thumbnail_url: order_by
   updated_at: order_by
+  uuid: order_by
   vengeance: order_by
   version: order_by
   victory: order_by
@@ -1233,7 +982,9 @@ type all_card_min_fields {
   subtype_code: String
   taboo_set_id: Int
   taboo_xp: Int
+  thumbnail_url: String
   updated_at: timestamptz
+  uuid: String
   vengeance: Int
   version: Int
   victory: Int
@@ -1310,7 +1061,9 @@ input all_card_min_order_by {
   subtype_code: order_by
   taboo_set_id: order_by
   taboo_xp: order_by
+  thumbnail_url: order_by
   updated_at: order_by
+  uuid: order_by
   vengeance: order_by
   version: order_by
   victory: order_by
@@ -1447,10 +1200,12 @@ input all_card_order_by {
   taboo_set_id: order_by
   taboo_xp: order_by
   tags: order_by
+  thumbnail_url: order_by
   translations_aggregate: all_card_text_aggregate_order_by
   type: card_type_code_order_by
   type_code: order_by
   updated_at: order_by
+  uuid: order_by
   vengeance: order_by
   version: order_by
   victory: order_by
@@ -1759,10 +1514,16 @@ enum all_card_select_column {
   tags
 
   """column name"""
+  thumbnail_url
+
+  """column name"""
   type_code
 
   """column name"""
   updated_at
+
+  """column name"""
+  uuid
 
   """column name"""
   vengeance
@@ -1986,8 +1747,10 @@ input all_card_set_input {
   taboo_set_id: Int
   taboo_xp: Int
   tags: jsonb
+  thumbnail_url: String
   type_code: card_type_code_enum
   updated_at: timestamptz
+  uuid: String
   vengeance: Int
   version: Int
   victory: Int
@@ -2292,8 +2055,10 @@ input all_card_stream_cursor_value_input {
   taboo_set_id: Int
   taboo_xp: Int
   tags: jsonb
+  thumbnail_url: String
   type_code: card_type_code_enum
   updated_at: timestamptz
+  uuid: String
   vengeance: Int
   version: Int
   victory: Int
@@ -3167,10 +2932,16 @@ enum all_card_update_column {
   tags
 
   """column name"""
+  thumbnail_url
+
+  """column name"""
   type_code
 
   """column name"""
   updated_at
+
+  """column name"""
+  uuid
 
   """column name"""
   vengeance
@@ -3281,7 +3052,8 @@ type all_card_updated_by_version_avg_fields {
 }
 
 """
-Boolean expression to filter rows from the table "all_card_updated_by_version". All fields are combined with a logical 'AND'.
+Boolean expression to filter rows from the table "all_card_updated_by_version".
+All fields are combined with a logical 'AND'.
 """
 input all_card_updated_by_version_bool_exp {
   _and: [all_card_updated_by_version_bool_exp!]
@@ -3697,7 +3469,8 @@ input all_card_updates {
   _delete_at_path: all_card_delete_at_path_input
 
   """
-  delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+  delete the array element with specified index (negative integers count from
+  the end). throws an error if top level container is not an array
   """
   _delete_elem: all_card_delete_elem_input
 
@@ -4356,7 +4129,8 @@ input arkhamdb_deck_delete_at_path_input {
 }
 
 """
-delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+delete the array element with specified index (negative integers count from the
+end). throws an error if top level container is not an array
 """
 input arkhamdb_deck_delete_elem_input {
   ignore_deck_limit_slots: Int
@@ -4684,7 +4458,8 @@ input arkhamdb_deck_updates {
   _delete_at_path: arkhamdb_deck_delete_at_path_input
 
   """
-  delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+  delete the array element with specified index (negative integers count from
+  the end). throws an error if top level container is not an array
   """
   _delete_elem: arkhamdb_deck_delete_elem_input
 
@@ -5049,6 +4824,21 @@ input bigint_comparison_exp {
   _lte: bigint
   _neq: bigint
   _nin: [bigint!]
+}
+
+"""
+Boolean expression to compare columns of type "Boolean". All fields are combined with logical 'AND'.
+"""
+input Boolean_comparison_exp {
+  _eq: Boolean
+  _gt: Boolean
+  _gte: Boolean
+  _in: [Boolean!]
+  _is_null: Boolean
+  _lt: Boolean
+  _lte: Boolean
+  _neq: Boolean
+  _nin: [Boolean!]
 }
 
 """
@@ -5847,6 +5637,8 @@ columns and relationships of "campaign_deck"
 """
 type campaign_deck {
   archived: Boolean
+  arkhambuild_id: String
+  arkhambuild_user: String
   arkhamdb_id: Int
   arkhamdb_user: Int
   base: Boolean
@@ -6063,6 +5855,8 @@ input campaign_deck_bool_exp {
   _not: campaign_deck_bool_exp
   _or: [campaign_deck_bool_exp!]
   archived: Boolean_comparison_exp
+  arkhambuild_id: String_comparison_exp
+  arkhambuild_user: String_comparison_exp
   arkhamdb_id: Int_comparison_exp
   arkhamdb_user: Int_comparison_exp
   base: Boolean_comparison_exp
@@ -6091,6 +5885,11 @@ unique or primary key constraints on table "campaign_deck"
 """
 enum campaign_deck_constraint {
   """
+  unique or primary key constraint on columns "arkhambuild_id", "campaign_id"
+  """
+  campaign_deck_arkhambuild_id_campaign_id_key
+
+  """
   unique or primary key constraint on columns "arkhamdb_id", "campaign_id"
   """
   deck_arkhamdb_id_campaign_id_key
@@ -6114,7 +5913,8 @@ input campaign_deck_delete_at_path_input {
 }
 
 """
-delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+delete the array element with specified index (negative integers count from the
+end). throws an error if top level container is not an array
 """
 input campaign_deck_delete_elem_input {
   content: Int
@@ -6143,6 +5943,8 @@ input type for inserting data into table "campaign_deck"
 """
 input campaign_deck_insert_input {
   archived: Boolean
+  arkhambuild_id: String
+  arkhambuild_user: String
   arkhamdb_id: Int
   arkhamdb_user: Int
   base: Boolean
@@ -6166,6 +5968,8 @@ input campaign_deck_insert_input {
 
 """aggregate max on columns"""
 type campaign_deck_max_fields {
+  arkhambuild_id: String
+  arkhambuild_user: String
   arkhamdb_id: Int
   arkhamdb_user: Int
   campaign_id: Int
@@ -6182,6 +5986,8 @@ type campaign_deck_max_fields {
 order by max() on columns of table "campaign_deck"
 """
 input campaign_deck_max_order_by {
+  arkhambuild_id: order_by
+  arkhambuild_user: order_by
   arkhamdb_id: order_by
   arkhamdb_user: order_by
   campaign_id: order_by
@@ -6196,6 +6002,8 @@ input campaign_deck_max_order_by {
 
 """aggregate min on columns"""
 type campaign_deck_min_fields {
+  arkhambuild_id: String
+  arkhambuild_user: String
   arkhamdb_id: Int
   arkhamdb_user: Int
   campaign_id: Int
@@ -6212,6 +6020,8 @@ type campaign_deck_min_fields {
 order by min() on columns of table "campaign_deck"
 """
 input campaign_deck_min_order_by {
+  arkhambuild_id: order_by
+  arkhambuild_user: order_by
   arkhamdb_id: order_by
   arkhamdb_user: order_by
   campaign_id: order_by
@@ -6257,6 +6067,8 @@ input campaign_deck_on_conflict {
 """Ordering options when selecting data from "campaign_deck"."""
 input campaign_deck_order_by {
   archived: order_by
+  arkhambuild_id: order_by
+  arkhambuild_user: order_by
   arkhamdb_id: order_by
   arkhamdb_user: order_by
   base: order_by
@@ -6294,6 +6106,12 @@ select columns of table "campaign_deck"
 enum campaign_deck_select_column {
   """column name"""
   archived
+
+  """column name"""
+  arkhambuild_id
+
+  """column name"""
+  arkhambuild_user
 
   """column name"""
   arkhamdb_id
@@ -6359,6 +6177,8 @@ input type for updating data in table "campaign_deck"
 """
 input campaign_deck_set_input {
   archived: Boolean
+  arkhambuild_id: String
+  arkhambuild_user: String
   arkhamdb_id: Int
   arkhamdb_user: Int
   base: Boolean
@@ -6447,6 +6267,8 @@ input campaign_deck_stream_cursor_input {
 """Initial value of the column from where the streaming should start"""
 input campaign_deck_stream_cursor_value_input {
   archived: Boolean
+  arkhambuild_id: String
+  arkhambuild_user: String
   arkhamdb_id: Int
   arkhamdb_user: Int
   base: Boolean
@@ -6487,6 +6309,12 @@ update columns of table "campaign_deck"
 enum campaign_deck_update_column {
   """column name"""
   archived
+
+  """column name"""
+  arkhambuild_id
+
+  """column name"""
+  arkhambuild_user
 
   """column name"""
   arkhamdb_id
@@ -6535,7 +6363,8 @@ input campaign_deck_updates {
   _delete_at_path: campaign_deck_delete_at_path_input
 
   """
-  delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+  delete the array element with specified index (negative integers count from
+  the end). throws an error if top level container is not an array
   """
   _delete_elem: campaign_deck_delete_elem_input
 
@@ -6630,7 +6459,8 @@ input campaign_delete_at_path_input {
 }
 
 """
-delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+delete the array element with specified index (negative integers count from the
+end). throws an error if top level container is not an array
 """
 input campaign_delete_elem_input {
   campaignNotes: Int
@@ -7956,7 +7786,8 @@ input campaign_updates {
   _delete_at_path: campaign_delete_at_path_input
 
   """
-  delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+  delete the array element with specified index (negative integers count from
+  the end). throws an error if top level container is not an array
   """
   _delete_elem: campaign_delete_elem_input
 
@@ -8714,7 +8545,8 @@ input card_delete_at_path_input {
 }
 
 """
-delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+delete the array element with specified index (negative integers count from the
+end). throws an error if top level container is not an array
 """
 input card_delete_elem_input {
   deck_options: Int
@@ -8771,9 +8603,11 @@ type card_encounter_set {
     where: all_card_bool_exp
   ): all_card_aggregate!
   code: String!
+  icon_url: String
   locale: String!
   name: String!
   official: Boolean!
+  uuid: String
 }
 
 """
@@ -8849,9 +8683,11 @@ input card_encounter_set_bool_exp {
   cards: all_card_bool_exp
   cards_aggregate: all_card_aggregate_bool_exp
   code: String_comparison_exp
+  icon_url: String_comparison_exp
   locale: String_comparison_exp
   name: String_comparison_exp
   official: Boolean_comparison_exp
+  uuid: String_comparison_exp
 }
 
 """
@@ -8870,16 +8706,20 @@ input type for inserting data into table "card_encounter_set"
 input card_encounter_set_insert_input {
   cards: all_card_arr_rel_insert_input
   code: String
+  icon_url: String
   locale: String
   name: String
   official: Boolean
+  uuid: String
 }
 
 """aggregate max on columns"""
 type card_encounter_set_max_fields {
   code: String
+  icon_url: String
   locale: String
   name: String
+  uuid: String
 }
 
 """
@@ -8887,15 +8727,19 @@ order by max() on columns of table "card_encounter_set"
 """
 input card_encounter_set_max_order_by {
   code: order_by
+  icon_url: order_by
   locale: order_by
   name: order_by
+  uuid: order_by
 }
 
 """aggregate min on columns"""
 type card_encounter_set_min_fields {
   code: String
+  icon_url: String
   locale: String
   name: String
+  uuid: String
 }
 
 """
@@ -8903,8 +8747,10 @@ order by min() on columns of table "card_encounter_set"
 """
 input card_encounter_set_min_order_by {
   code: order_by
+  icon_url: order_by
   locale: order_by
   name: order_by
+  uuid: order_by
 }
 
 """
@@ -8931,9 +8777,11 @@ input card_encounter_set_on_conflict {
 input card_encounter_set_order_by {
   cards_aggregate: all_card_aggregate_order_by
   code: order_by
+  icon_url: order_by
   locale: order_by
   name: order_by
   official: order_by
+  uuid: order_by
 }
 
 """primary key columns input for table: card_encounter_set"""
@@ -8950,6 +8798,9 @@ enum card_encounter_set_select_column {
   code
 
   """column name"""
+  icon_url
+
+  """column name"""
   locale
 
   """column name"""
@@ -8957,6 +8808,9 @@ enum card_encounter_set_select_column {
 
   """column name"""
   official
+
+  """column name"""
+  uuid
 }
 
 """
@@ -8980,9 +8834,11 @@ input type for updating data in table "card_encounter_set"
 """
 input card_encounter_set_set_input {
   code: String
+  icon_url: String
   locale: String
   name: String
   official: Boolean
+  uuid: String
 }
 
 """
@@ -8999,9 +8855,11 @@ input card_encounter_set_stream_cursor_input {
 """Initial value of the column from where the streaming should start"""
 input card_encounter_set_stream_cursor_value_input {
   code: String
+  icon_url: String
   locale: String
   name: String
   official: Boolean
+  uuid: String
 }
 
 """
@@ -9012,6 +8870,9 @@ enum card_encounter_set_update_column {
   code
 
   """column name"""
+  icon_url
+
+  """column name"""
   locale
 
   """column name"""
@@ -9019,6 +8880,9 @@ enum card_encounter_set_update_column {
 
   """column name"""
   official
+
+  """column name"""
+  uuid
 }
 
 input card_encounter_set_updates {
@@ -11126,7 +10990,8 @@ input card_updates {
   _delete_at_path: card_delete_at_path_input
 
   """
-  delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+  delete the array element with specified index (negative integers count from
+  the end). throws an error if top level container is not an array
   """
   _delete_elem: card_delete_elem_input
 
@@ -11393,7 +11258,8 @@ input chaos_bag_result_delete_at_path_input {
 }
 
 """
-delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+delete the array element with specified index (negative integers count from the
+end). throws an error if top level container is not an array
 """
 input chaos_bag_result_delete_elem_input {
   drawn: Int
@@ -11733,7 +11599,8 @@ input chaos_bag_result_updates {
   _delete_at_path: chaos_bag_result_delete_at_path_input
 
   """
-  delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+  delete the array element with specified index (negative integers count from
+  the end). throws an error if top level container is not an array
   """
   _delete_elem: chaos_bag_result_delete_elem_input
 
@@ -12124,7 +11991,8 @@ input conquest_card_delete_at_path_input {
 }
 
 """
-delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+delete the array element with specified index (negative integers count from the
+end). throws an error if top level container is not an array
 """
 input conquest_card_delete_elem_input {
   deck_rules: Int
@@ -13767,7 +13635,8 @@ input conquest_card_updates {
   _delete_at_path: conquest_card_delete_at_path_input
 
   """
-  delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+  delete the array element with specified index (negative integers count from
+  the end). throws an error if top level container is not an array
   """
   _delete_elem: conquest_card_delete_elem_input
 
@@ -15196,7 +15065,8 @@ input conquest_deck_delete_at_path_input {
 }
 
 """
-delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+delete the array element with specified index (negative integers count from the
+end). throws an error if top level container is not an array
 """
 input conquest_deck_delete_elem_input {
   meta: Int
@@ -15761,7 +15631,8 @@ input conquest_deck_updates {
   _delete_at_path: conquest_deck_delete_at_path_input
 
   """
-  delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+  delete the array element with specified index (negative integers count from
+  the end). throws an error if top level container is not an array
   """
   _delete_elem: conquest_deck_delete_elem_input
 
@@ -17926,6 +17797,35 @@ input conquest_users_updates {
   where: conquest_users_bool_exp!
 }
 
+input CreateCampaignInput {
+  campaignId: String!
+  guided: Boolean
+  linked: LinkedCampaignId
+}
+
+type CreateCampaignOutput {
+  campaignId: Int!
+  campaignIdA: Int
+  campaignIdB: Int
+}
+
+input CreateDeckInput {
+  description: String
+  ignoreDeckLimitSlots: jsonb!
+  investigator: String!
+  meta: jsonb
+  name: String!
+  problem: String
+  slots: jsonb!
+  tabooSetId: Int
+  tags: String
+}
+
+type CreateDeckOutput {
+  deck: arkhamdb_deck
+  deckId: String!
+}
+
 """ordering argument of a cursor"""
 enum cursor_ordering {
   """ascending ordering of the cursor"""
@@ -18513,6 +18413,45 @@ type cycle_var_samp_fields {
 type cycle_variance_fields {
   chapter: Float
   position: Float
+}
+
+type DeckId {
+  campaignId: Int!
+  id: Int!
+}
+
+input DeleteCampaignInput {
+  campaignId: String!
+  serverId: Int!
+}
+
+type DeleteCampaignOutput {
+  campaignId: Int!
+}
+
+input DeleteDeckInput {
+  deckId: Int!
+  deleteAllVersions: Boolean!
+}
+
+type DeleteDeckOutput {
+  success: Boolean!
+}
+
+enum EditAccessAction {
+  grant
+  revoke
+}
+
+input EditCampaignAccessInput {
+  action: EditAccessAction!
+  campaignId: String!
+  serverId: Int!
+  users: [String!]!
+}
+
+type EditCampaignAccessOutput {
+  campaignId: Int!
 }
 
 """
@@ -19441,6 +19380,20 @@ input friend_status_updates {
   where: friend_status_bool_exp!
 }
 
+enum FriendRequestAction {
+  request
+  revoke
+}
+
+input FriendRequestInput {
+  action: FriendRequestAction!
+  userId: String!
+}
+
+type FriendRequestOutput {
+  success: Boolean!
+}
+
 """
 columns and relationships of "full_card"
 """
@@ -19788,7 +19741,8 @@ input full_card_delete_at_path_input {
 }
 
 """
-delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+delete the array element with specified index (negative integers count from the
+end). throws an error if top level container is not an array
 """
 input full_card_delete_elem_input {
   deck_options: Int
@@ -21138,7 +21092,8 @@ input full_card_updates {
   _delete_at_path: full_card_delete_at_path_input
 
   """
-  delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+  delete the array element with specified index (negative integers count from
+  the end). throws an error if top level container is not an array
   """
   _delete_elem: full_card_delete_elem_input
 
@@ -21993,7 +21948,8 @@ input guide_input_delete_at_path_input {
 }
 
 """
-delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+delete the array element with specified index (negative integers count from the
+end). throws an error if top level container is not an array
 """
 input guide_input_delete_elem_input {
   payload: Int
@@ -22296,7 +22252,8 @@ input guide_input_updates {
   _delete_at_path: guide_input_delete_at_path_input
 
   """
-  delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+  delete the array element with specified index (negative integers count from
+  the end). throws an error if top level container is not an array
   """
   _delete_elem: guide_input_delete_elem_input
 
@@ -22358,6 +22315,21 @@ order by variance() on columns of table "guide_input"
 input guide_input_variance_order_by {
   campaign_id: order_by
   inserted_idx: order_by
+}
+
+"""
+Boolean expression to compare columns of type "Int". All fields are combined with logical 'AND'.
+"""
+input Int_comparison_exp {
+  _eq: Int
+  _gt: Int
+  _gte: Int
+  _in: [Int!]
+  _is_null: Boolean
+  _lt: Int
+  _lte: Int
+  _neq: Int
+  _nin: [Int!]
 }
 
 """
@@ -22567,7 +22539,8 @@ input investigator_data_delete_at_path_input {
 }
 
 """
-delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+delete the array element with specified index (negative integers count from the
+end). throws an error if top level container is not an array
 """
 input investigator_data_delete_elem_input {
   addedCards: Int
@@ -23025,7 +22998,8 @@ input investigator_data_updates {
   _delete_at_path: investigator_data_delete_at_path_input
 
   """
-  delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+  delete the array element with specified index (negative integers count from
+  the end). throws an error if top level container is not an array
   """
   _delete_elem: investigator_data_delete_elem_input
 
@@ -23469,6 +23443,11 @@ input latest_decks_variance_order_by {
   id: order_by
 }
 
+input LinkedCampaignId {
+  campaignIdA: String!
+  campaignIdB: String!
+}
+
 """
 columns and relationships of "local_decks"
 """
@@ -23790,6 +23769,29 @@ order by variance() on columns of table "local_decks"
 input local_decks_variance_order_by {
   campaign_id: order_by
   id: order_by
+}
+
+input LoginInput {
+  code: String!
+  redirectUri: String!
+  state: String!
+}
+
+type LoginOutput {
+  success: Boolean!
+}
+
+type LogoutOutput {
+  success: Boolean!
+}
+
+input MigrateLoginInput {
+  accessToken: String!
+  refreshToken: String!
+}
+
+type MigrateLoginOutput {
+  success: Boolean!
 }
 
 """mutation root"""
@@ -27821,7 +27823,8 @@ type mutation_root {
     _delete_at_path: all_card_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: all_card_delete_elem_input
 
@@ -27856,7 +27859,8 @@ type mutation_root {
     _delete_at_path: all_card_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: all_card_delete_elem_input
 
@@ -28027,7 +28031,8 @@ type mutation_root {
     _delete_at_path: arkhamdb_deck_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: arkhamdb_deck_delete_elem_input
 
@@ -28062,7 +28067,8 @@ type mutation_root {
     _delete_at_path: arkhamdb_deck_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: arkhamdb_deck_delete_elem_input
 
@@ -28125,7 +28131,8 @@ type mutation_root {
     _delete_at_path: campaign_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: campaign_delete_elem_input
 
@@ -28194,7 +28201,8 @@ type mutation_root {
     _delete_at_path: campaign_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: campaign_delete_elem_input
 
@@ -28227,7 +28235,8 @@ type mutation_root {
     _delete_at_path: campaign_deck_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: campaign_deck_delete_elem_input
 
@@ -28262,7 +28271,8 @@ type mutation_root {
     _delete_at_path: campaign_deck_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: campaign_deck_delete_elem_input
 
@@ -28395,7 +28405,8 @@ type mutation_root {
     _delete_at_path: card_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: card_delete_elem_input
 
@@ -28430,7 +28441,8 @@ type mutation_root {
     _delete_at_path: card_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: card_delete_elem_input
 
@@ -28679,7 +28691,8 @@ type mutation_root {
     _delete_at_path: chaos_bag_result_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: chaos_bag_result_delete_elem_input
 
@@ -28714,7 +28727,8 @@ type mutation_root {
     _delete_at_path: chaos_bag_result_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: chaos_bag_result_delete_elem_input
 
@@ -28783,7 +28797,8 @@ type mutation_root {
     _delete_at_path: conquest_card_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: conquest_card_delete_elem_input
 
@@ -28818,7 +28833,8 @@ type mutation_root {
     _delete_at_path: conquest_card_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: conquest_card_delete_elem_input
 
@@ -28983,7 +28999,8 @@ type mutation_root {
     _delete_at_path: conquest_deck_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: conquest_deck_delete_elem_input
 
@@ -29018,7 +29035,8 @@ type mutation_root {
     _delete_at_path: conquest_deck_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: conquest_deck_delete_elem_input
 
@@ -29643,7 +29661,8 @@ type mutation_root {
     _delete_at_path: full_card_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: full_card_delete_elem_input
 
@@ -29678,7 +29697,8 @@ type mutation_root {
     _delete_at_path: full_card_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: full_card_delete_elem_input
 
@@ -29809,7 +29829,8 @@ type mutation_root {
     _delete_at_path: guide_input_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: guide_input_delete_elem_input
 
@@ -29844,7 +29865,8 @@ type mutation_root {
     _delete_at_path: guide_input_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: guide_input_delete_elem_input
 
@@ -29885,7 +29907,8 @@ type mutation_root {
     _delete_at_path: investigator_data_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: investigator_data_delete_elem_input
 
@@ -29920,7 +29943,8 @@ type mutation_root {
     _delete_at_path: investigator_data_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: investigator_data_delete_elem_input
 
@@ -30145,7 +30169,8 @@ type mutation_root {
     _delete_at_path: pack_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: pack_delete_elem_input
 
@@ -30180,7 +30205,8 @@ type mutation_root {
     _delete_at_path: pack_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: pack_delete_elem_input
 
@@ -30361,7 +30387,8 @@ type mutation_root {
     _delete_at_path: rangers_campaign_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: rangers_campaign_delete_elem_input
 
@@ -30430,7 +30457,8 @@ type mutation_root {
     _delete_at_path: rangers_campaign_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: rangers_campaign_delete_elem_input
 
@@ -30471,7 +30499,8 @@ type mutation_root {
     _delete_at_path: rangers_card_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: rangers_card_delete_elem_input
 
@@ -30506,7 +30535,8 @@ type mutation_root {
     _delete_at_path: rangers_card_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: rangers_card_delete_elem_input
 
@@ -30609,7 +30639,8 @@ type mutation_root {
     _delete_at_path: rangers_deck_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: rangers_deck_delete_elem_input
 
@@ -30644,7 +30675,8 @@ type mutation_root {
     _delete_at_path: rangers_deck_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: rangers_deck_delete_elem_input
 
@@ -30983,7 +31015,8 @@ type mutation_root {
     _delete_at_path: rangers_search_deck_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: rangers_search_deck_delete_elem_input
 
@@ -31459,7 +31492,8 @@ type mutation_root {
     _delete_at_path: rangers_user_settings_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: rangers_user_settings_delete_elem_input
 
@@ -31491,7 +31525,8 @@ type mutation_root {
     _delete_at_path: rangers_user_settings_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: rangers_user_settings_delete_elem_input
 
@@ -31726,7 +31761,8 @@ type mutation_root {
     _delete_at_path: user_settings_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: user_settings_delete_elem_input
 
@@ -31758,7 +31794,8 @@ type mutation_root {
     _delete_at_path: user_settings_delete_at_path_input
 
     """
-    delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
     """
     _delete_elem: user_settings_delete_elem_input
 
@@ -33060,6 +33097,7 @@ type pack {
   """An object relationship"""
   cycle: cycle!
   cycle_code: String!
+  icon_url: String
   official: Boolean!
   position: Int!
   real_name: String!
@@ -33106,6 +33144,7 @@ type pack {
     where: pack_name_bool_exp
   ): pack_name_aggregate!
   type: String
+  uuid: String
 }
 
 """
@@ -33219,6 +33258,7 @@ input pack_bool_exp {
   code: String_comparison_exp
   cycle: cycle_bool_exp
   cycle_code: String_comparison_exp
+  icon_url: String_comparison_exp
   official: Boolean_comparison_exp
   position: Int_comparison_exp
   real_name: String_comparison_exp
@@ -33228,6 +33268,7 @@ input pack_bool_exp {
   translations: pack_name_bool_exp
   translations_aggregate: pack_name_aggregate_bool_exp
   type: String_comparison_exp
+  uuid: String_comparison_exp
 }
 
 """
@@ -33248,7 +33289,8 @@ input pack_delete_at_path_input {
 }
 
 """
-delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+delete the array element with specified index (negative integers count from the
+end). throws an error if top level container is not an array
 """
 input pack_delete_elem_input {
   reprint_packs: Int
@@ -33278,6 +33320,7 @@ input pack_insert_input {
   code: String
   cycle: cycle_obj_rel_insert_input
   cycle_code: String
+  icon_url: String
   official: Boolean
   position: Int
   real_name: String
@@ -33286,6 +33329,7 @@ input pack_insert_input {
   reprint_packs: jsonb
   translations: pack_name_arr_rel_insert_input
   type: String
+  uuid: String
 }
 
 """aggregate max on columns"""
@@ -33293,9 +33337,11 @@ type pack_max_fields {
   chapter: Int
   code: String
   cycle_code: String
+  icon_url: String
   position: Int
   real_name: String
   type: String
+  uuid: String
 }
 
 """
@@ -33305,9 +33351,11 @@ input pack_max_order_by {
   chapter: order_by
   code: order_by
   cycle_code: order_by
+  icon_url: order_by
   position: order_by
   real_name: order_by
   type: order_by
+  uuid: order_by
 }
 
 """aggregate min on columns"""
@@ -33315,9 +33363,11 @@ type pack_min_fields {
   chapter: Int
   code: String
   cycle_code: String
+  icon_url: String
   position: Int
   real_name: String
   type: String
+  uuid: String
 }
 
 """
@@ -33327,9 +33377,11 @@ input pack_min_order_by {
   chapter: order_by
   code: order_by
   cycle_code: order_by
+  icon_url: order_by
   position: order_by
   real_name: order_by
   type: order_by
+  uuid: order_by
 }
 
 """
@@ -33600,6 +33652,7 @@ input pack_order_by {
   code: order_by
   cycle: cycle_order_by
   cycle_code: order_by
+  icon_url: order_by
   official: order_by
   position: order_by
   real_name: order_by
@@ -33608,6 +33661,7 @@ input pack_order_by {
   reprint_packs: order_by
   translations_aggregate: pack_name_aggregate_order_by
   type: order_by
+  uuid: order_by
 }
 
 """primary key columns input for table: pack"""
@@ -33634,6 +33688,9 @@ enum pack_select_column {
   cycle_code
 
   """column name"""
+  icon_url
+
+  """column name"""
   official
 
   """column name"""
@@ -33653,6 +33710,9 @@ enum pack_select_column {
 
   """column name"""
   type
+
+  """column name"""
+  uuid
 }
 
 """
@@ -33690,6 +33750,7 @@ input pack_set_input {
   chapter: Int
   code: String
   cycle_code: String
+  icon_url: String
   official: Boolean
   position: Int
   real_name: String
@@ -33697,6 +33758,7 @@ input pack_set_input {
   reprint: Boolean
   reprint_packs: jsonb
   type: String
+  uuid: String
 }
 
 """aggregate stddev on columns"""
@@ -33757,6 +33819,7 @@ input pack_stream_cursor_value_input {
   chapter: Int
   code: String
   cycle_code: String
+  icon_url: String
   official: Boolean
   position: Int
   real_name: String
@@ -33764,6 +33827,7 @@ input pack_stream_cursor_value_input {
   reprint: Boolean
   reprint_packs: jsonb
   type: String
+  uuid: String
 }
 
 """aggregate sum on columns"""
@@ -33794,6 +33858,9 @@ enum pack_update_column {
   cycle_code
 
   """column name"""
+  icon_url
+
+  """column name"""
   official
 
   """column name"""
@@ -33813,6 +33880,9 @@ enum pack_update_column {
 
   """column name"""
   type
+
+  """column name"""
+  uuid
 }
 
 input pack_updates {
@@ -33825,7 +33895,8 @@ input pack_updates {
   _delete_at_path: pack_delete_at_path_input
 
   """
-  delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+  delete the array element with specified index (negative integers count from
+  the end). throws an error if top level container is not an array
   """
   _delete_elem: pack_delete_elem_input
 
@@ -40757,7 +40828,8 @@ input rangers_campaign_delete_at_path_input {
 }
 
 """
-delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+delete the array element with specified index (negative integers count from the
+end). throws an error if top level container is not an array
 """
 input rangers_campaign_delete_elem_input {
   calendar: Int
@@ -41145,7 +41217,8 @@ input rangers_campaign_updates {
   _delete_at_path: rangers_campaign_delete_at_path_input
 
   """
-  delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+  delete the array element with specified index (negative integers count from
+  the end). throws an error if top level container is not an array
   """
   _delete_elem: rangers_campaign_delete_elem_input
 
@@ -41396,7 +41469,8 @@ input rangers_card_delete_at_path_input {
 }
 
 """
-delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+delete the array element with specified index (negative integers count from the
+end). throws an error if top level container is not an array
 """
 input rangers_card_delete_elem_input {
   locations: Int
@@ -43475,7 +43549,8 @@ input rangers_card_updates {
   _delete_at_path: rangers_card_delete_at_path_input
 
   """
-  delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+  delete the array element with specified index (negative integers count from
+  the end). throws an error if top level container is not an array
   """
   _delete_elem: rangers_card_delete_elem_input
 
@@ -44595,7 +44670,8 @@ input rangers_deck_delete_at_path_input {
 }
 
 """
-delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+delete the array element with specified index (negative integers count from the
+end). throws an error if top level container is not an array
 """
 input rangers_deck_delete_elem_input {
   extra_slots: Int
@@ -45794,7 +45870,8 @@ input rangers_deck_updates {
   _delete_at_path: rangers_deck_delete_at_path_input
 
   """
-  delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+  delete the array element with specified index (negative integers count from
+  the end). throws an error if top level container is not an array
   """
   _delete_elem: rangers_deck_delete_elem_input
 
@@ -47753,7 +47830,8 @@ input rangers_search_deck_delete_at_path_input {
 }
 
 """
-delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+delete the array element with specified index (negative integers count from the
+end). throws an error if top level container is not an array
 """
 input rangers_search_deck_delete_elem_input {
   meta: Int
@@ -48141,7 +48219,8 @@ input rangers_search_deck_updates {
   _delete_at_path: rangers_search_deck_delete_at_path_input
 
   """
-  delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+  delete the array element with specified index (negative integers count from
+  the end). throws an error if top level container is not an array
   """
   _delete_elem: rangers_search_deck_delete_elem_input
 
@@ -50430,7 +50509,8 @@ type rangers_taboo_set_localized_aggregate_fields {
 }
 
 """
-Boolean expression to filter rows from the table "rangers.taboo_set_localized". All fields are combined with a logical 'AND'.
+Boolean expression to filter rows from the table "rangers.taboo_set_localized".
+All fields are combined with a logical 'AND'.
 """
 input rangers_taboo_set_localized_bool_exp {
   _and: [rangers_taboo_set_localized_bool_exp!]
@@ -52187,7 +52267,8 @@ input rangers_user_received_friend_requests_arr_rel_insert_input {
 }
 
 """
-Boolean expression to filter rows from the table "rangers.user_received_friend_requests". All fields are combined with a logical 'AND'.
+Boolean expression to filter rows from the table
+"rangers.user_received_friend_requests". All fields are combined with a logical 'AND'.
 """
 input rangers_user_received_friend_requests_bool_exp {
   _and: [rangers_user_received_friend_requests_bool_exp!]
@@ -52522,7 +52603,8 @@ input rangers_user_sent_friend_requests_arr_rel_insert_input {
 }
 
 """
-Boolean expression to filter rows from the table "rangers.user_sent_friend_requests". All fields are combined with a logical 'AND'.
+Boolean expression to filter rows from the table
+"rangers.user_sent_friend_requests". All fields are combined with a logical 'AND'.
 """
 input rangers_user_sent_friend_requests_bool_exp {
   _and: [rangers_user_sent_friend_requests_bool_exp!]
@@ -52714,7 +52796,8 @@ input rangers_user_settings_delete_at_path_input {
 }
 
 """
-delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+delete the array element with specified index (negative integers count from the
+end). throws an error if top level container is not an array
 """
 input rangers_user_settings_delete_elem_input {
   pack_collection: Int
@@ -52878,7 +52961,8 @@ input rangers_user_settings_updates {
   _delete_at_path: rangers_user_settings_delete_at_path_input
 
   """
-  delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+  delete the array element with specified index (negative integers count from
+  the end). throws an error if top level container is not an array
   """
   _delete_elem: rangers_user_settings_delete_elem_input
 
@@ -53281,6 +53365,87 @@ input rangers_users_updates {
 
   """filter the rows which have to be updated"""
   where: rangers_users_bool_exp!
+}
+
+input RefreshDecksInput {
+  force: Boolean!
+}
+
+type RefreshDecksOutput {
+  updated: Boolean!
+}
+
+"""
+Boolean expression to compare columns of type "String". All fields are combined with logical 'AND'.
+"""
+input String_array_comparison_exp {
+  """is the array contained in the given array value"""
+  _contained_in: [String!]
+
+  """does the array contain the given value"""
+  _contains: [String!]
+  _eq: [String!]
+  _gt: [String!]
+  _gte: [String!]
+  _in: [[String!]!]
+  _is_null: Boolean
+  _lt: [String!]
+  _lte: [String!]
+  _neq: [String!]
+  _nin: [[String!]!]
+}
+
+"""
+Boolean expression to compare columns of type "String". All fields are combined with logical 'AND'.
+"""
+input String_comparison_exp {
+  _eq: String
+  _gt: String
+  _gte: String
+
+  """does the column match the given case-insensitive pattern"""
+  _ilike: String
+  _in: [String!]
+
+  """
+  does the column match the given POSIX regular expression, case insensitive
+  """
+  _iregex: String
+  _is_null: Boolean
+
+  """does the column match the given pattern"""
+  _like: String
+  _lt: String
+  _lte: String
+  _neq: String
+
+  """does the column NOT match the given case-insensitive pattern"""
+  _nilike: String
+  _nin: [String!]
+
+  """
+  does the column NOT match the given POSIX regular expression, case insensitive
+  """
+  _niregex: String
+
+  """does the column NOT match the given pattern"""
+  _nlike: String
+
+  """
+  does the column NOT match the given POSIX regular expression, case sensitive
+  """
+  _nregex: String
+
+  """does the column NOT match the given SQL regular expression"""
+  _nsimilar: String
+
+  """
+  does the column match the given POSIX regular expression, case sensitive
+  """
+  _regex: String
+
+  """does the column match the given SQL regular expression"""
+  _similar: String
 }
 
 type subscription_root {
@@ -60983,6 +61148,38 @@ input timestamptz_comparison_exp {
   _nin: [timestamptz!]
 }
 
+input UpdateHandleInput {
+  handle: String!
+  userId: String
+}
+
+type UpdateHandleOutput {
+  success: Boolean!
+  user: users
+  userId: String!
+}
+
+input UpgradeDeckInput {
+  deckId: Int!
+  exiles: jsonb
+  xp: Int!
+}
+
+type UpgradeDeckOutput {
+  deckId: Int!
+  upgradedDeckId: Int!
+}
+
+input UploadLocalCampaignDeckInput {
+  arkhamBuildId: String
+  arkhamDbId: Int
+  localDeckId: String!
+}
+
+type UploadLocalCampaignDeckOutput {
+  deckIds: [DeckId!]!
+}
+
 """
 columns and relationships of "user_campaigns"
 """
@@ -61892,7 +62089,8 @@ input user_received_friend_requests_arr_rel_insert_input {
 }
 
 """
-Boolean expression to filter rows from the table "user_received_friend_requests". All fields are combined with a logical 'AND'.
+Boolean expression to filter rows from the table
+"user_received_friend_requests". All fields are combined with a logical 'AND'.
 """
 input user_received_friend_requests_bool_exp {
   _and: [user_received_friend_requests_bool_exp!]
@@ -62285,7 +62483,8 @@ input user_settings_delete_at_path_input {
 }
 
 """
-delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+delete the array element with specified index (negative integers count from the
+end). throws an error if top level container is not an array
 """
 input user_settings_delete_elem_input {
   in_collection: Int
@@ -62505,7 +62704,8 @@ input user_settings_updates {
   _delete_at_path: user_settings_delete_at_path_input
 
   """
-  delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array
+  delete the array element with specified index (negative integers count from
+  the end). throws an error if top level container is not an array
   """
   _delete_elem: user_settings_delete_elem_input
 
@@ -63050,6 +63250,21 @@ input users_updates {
 
   """filter the rows which have to be updated"""
   where: users_bool_exp!
+}
+
+type UserSearchResult {
+  handle: String!
+  id: String!
+}
+
+input UsersSearchInput {
+  continueToken: String
+  search: String!
+}
+
+type UsersSearchOutput {
+  hasMore: String!
+  users: [UserSearchResult!]!
 }
 
 scalar uuid

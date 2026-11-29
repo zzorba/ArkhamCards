@@ -1,3 +1,4 @@
+import { omit } from 'lodash';
 import {
   ChaosBag,
   ChaosTokenType,
@@ -6,6 +7,7 @@ import {
   SlotCodeType,
 } from '@app_constants';
 import { CardFilterData, FilterState } from '@lib/filters';
+import { ArkhamBuildFanMadeContent, ArkhamBuildHiddenSlots } from '@data/types/ArkhamBuildFanMadeContent';
 import Card, { InvestigatorChoice } from '@data/types/Card';
 import { LEAD_INVESTIGATOR_STEP_ID } from '@data/scenario/fixedSteps';
 import {
@@ -135,7 +137,19 @@ export interface ArkhamDbDeckId {
   serverId?: number;
   arkhamdb_user: number;
 }
-export type DeckId = LocalDeckId | ArkhamDbDeckId;
+export interface ArkhamBuildDeckId {
+  id: undefined;
+  local: false;
+  uuid: string;
+  serverId?: number;
+  arkhamdb_user: undefined;
+  arkhambuild_user: string;
+  arkhambuild_id: string;
+  // Set for ArkhamDB decks that arkham.build serves from the user's linked ArkhamDB account.
+  arkhambuild_source?: 'arkhamdb';
+  arkhamdb_owner?: number;
+}
+export type DeckId = LocalDeckId | ArkhamDbDeckId | ArkhamBuildDeckId;
 
 export interface ArkhamDbApiDeck {
   id: number;
@@ -183,6 +197,8 @@ interface BaseDeck {
   nextDeckId?: DeckId;
   previousDeckId?: DeckId;
   tags?: string;
+  // Definitions of fan-made cards (e.g. from arkham.build) this deck uses, so they work on any device.
+  fan_made_content?: ArkhamBuildFanMadeContent;
 }
 
 export interface ArkhamDbDeck extends BaseDeck {
@@ -192,9 +208,28 @@ export interface ArkhamDbDeck extends BaseDeck {
   user_id: number;
 }
 
+export interface ArkhamBuildDeck extends BaseDeck {
+  id: undefined;
+  local: undefined;
+  uuid: undefined;
+  arkhambuild_id: string;
+  arkhambuild_user: string;
+  user_id: undefined;
+  // Object valued meta key from arkham.build, kept out of DeckMeta and merged back in on write.
+  hidden_slots?: ArkhamBuildHiddenSlots;
+  // Set for ArkhamDB decks that arkham.build serves from the user's linked ArkhamDB account.
+  // arkhambuild_id is then the ArkhamDB deck id, and arkhamdb_owner the ArkhamDB user id.
+  arkhambuild_source?: 'arkhamdb';
+  arkhamdb_owner?: number;
+}
+
 export interface LocalDeck extends BaseDeck {
   local: true;
   uuid: string;
+}
+
+export function isArkhamBuildDeck(deck: Deck): deck is ArkhamBuildDeck {
+  return !deck.local && !!(deck as ArkhamBuildDeck).arkhambuild_id;
 }
 
 export function getDeckId(deck: Deck): DeckId {
@@ -206,6 +241,9 @@ export function getDeckId(deck: Deck): DeckId {
       uuid: deck.uuid,
     };
   }
+  if (isArkhamBuildDeck(deck)) {
+    return arkhamBuildDeckId(deck.arkhambuild_user, deck.arkhambuild_id, deck.arkhambuild_source, deck.arkhamdb_owner);
+  }
   return {
     id: deck.id,
     arkhamdb_user: deck.user_id,
@@ -214,7 +252,94 @@ export function getDeckId(deck: Deck): DeckId {
   };
 }
 
-export type Deck = ArkhamDbDeck | LocalDeck;
+/**
+ * The uuid of an ArkhamDB deck as served by arkham.build, kept apart from the uuid of
+ * the same deck fetched from ArkhamDB directly so both can be stored side by side.
+ */
+export function arkhamBuildArkhamDbUuid(arkhamDbId: number | string): string {
+  return `arkhamdb:${arkhamDbId}`;
+}
+
+export function arkhamBuildDeckId(
+  arkhambuild_user: string,
+  arkhambuild_id: string,
+  arkhambuild_source?: 'arkhamdb',
+  arkhamdb_owner?: number
+): ArkhamBuildDeckId {
+  if (arkhambuild_source === 'arkhamdb') {
+    return {
+      id: undefined,
+      arkhamdb_user: undefined,
+      arkhambuild_user,
+      arkhambuild_id,
+      arkhambuild_source,
+      arkhamdb_owner,
+      local: false,
+      uuid: arkhamBuildArkhamDbUuid(arkhambuild_id),
+    };
+  }
+  return {
+    id: undefined,
+    arkhamdb_user: undefined,
+    arkhambuild_user,
+    arkhambuild_id,
+    local: false,
+    uuid: arkhambuild_id,
+  };
+}
+
+export function isArkhamBuildDeckId(deckId: DeckId): deckId is ArkhamBuildDeckId {
+  return !deckId.local && !!(deckId as ArkhamBuildDeckId).arkhambuild_id;
+}
+
+export function isArkhamDbDeckId(deckId: DeckId): deckId is ArkhamDbDeckId {
+  return !deckId.local && !isArkhamBuildDeckId(deckId);
+}
+
+export function isArkhamBuildArkhamDbDeck(deck: Deck): deck is ArkhamBuildDeck {
+  return isArkhamBuildDeck(deck) && deck.arkhambuild_source === 'arkhamdb';
+}
+
+/**
+ * Campaigns refer to ArkhamDB decks by their ArkhamDB id, even when the deck itself
+ * came from arkham.build, so the same deck is never stored under two ids.
+ */
+export function campaignDeckId(deckId: DeckId): DeckId {
+  if (isArkhamBuildDeckId(deckId) && deckId.arkhambuild_source === 'arkhamdb') {
+    return {
+      id: parseInt(deckId.arkhambuild_id, 10),
+      arkhamdb_user: deckId.arkhamdb_owner || 0,
+      local: false,
+      uuid: deckId.arkhambuild_id,
+      serverId: deckId.serverId,
+    };
+  }
+  return deckId;
+}
+
+/**
+ * An ArkhamDB deck from arkham.build, in the ArkhamDB form the campaign server stores.
+ */
+export function arkhamBuildToArkhamDbDeck(deck: ArkhamBuildDeck): ArkhamDbDeck {
+  return {
+    ...omit(deck, ['arkhambuild_id', 'arkhambuild_user', 'arkhambuild_source', 'arkhamdb_owner', 'hidden_slots']),
+    id: parseInt(deck.arkhambuild_id, 10),
+    local: undefined,
+    uuid: undefined,
+    user_id: deck.arkhamdb_owner || 0,
+    previousDeckId: deck.previousDeckId ? campaignDeckId(deck.previousDeckId) : undefined,
+    nextDeckId: deck.nextDeckId ? campaignDeckId(deck.nextDeckId) : undefined,
+  };
+}
+
+/**
+ * The same deck as campaignDeckId, in the form the campaign server stores.
+ */
+export function campaignDeck(deck: Deck): Deck {
+  return isArkhamBuildArkhamDbDeck(deck) ? arkhamBuildToArkhamDbDeck(deck) : deck;
+}
+
+export type Deck = ArkhamDbDeck | ArkhamBuildDeck | LocalDeck;
 
 export interface LegacyDeck extends BaseDeck {
   id: number;
@@ -507,6 +632,7 @@ export const CROWN_OF_EGIL = 'zce';
 export const CALL_OF_THE_PLAGUEBEARER = 'zcp';
 export const CYCLOPEAN_FOUNDATIONS = 'zcf';
 export const HEART_OF_DARKNESS = 'zhod';
+export const CIRCUS_EX_MORTIS = 'zcx';
 
 export type CampaignCycleCode =
   | typeof CUSTOM
@@ -795,6 +921,7 @@ export type MiscLocalSetting =
   | 'justify'
   | 'hide_campaign_decks'
   | 'hide_arkhamdb_decks'
+  | 'hide_arkhambuild_decks'
   | 'android_one_ui_fix'
   | 'card_grid'
   | 'beta1'
@@ -932,7 +1059,7 @@ export const REPLACE_LOCAL_DECK = 'REPLACE_LOCAL_DECK';
 export interface ReplaceLocalDeckAction {
   type: typeof REPLACE_LOCAL_DECK;
   localId: DeckId;
-  deck: ArkhamDbDeck;
+  deck: ArkhamDbDeck | ArkhamBuildDeck;
 }
 export const UPDATE_DECK = 'UPDATE_DECK';
 export interface UpdateDeckAction {
@@ -1102,6 +1229,15 @@ export interface SetMyDecksAction {
   type: typeof SET_MY_DECKS;
   decks: ArkhamDbDeck[];
   lastModified: string;
+  timestamp: Date;
+}
+
+export const SET_ARKHAM_BUILD_DECKS = 'SET_ARKHAM_BUILD_DECKS';
+export interface SetArkhamBuildDecksAction {
+  type: typeof SET_ARKHAM_BUILD_DECKS;
+  decks: ArkhamBuildDeck[];
+  // When false, the decks have no ArkhamDB decks and the ones already stored are kept.
+  arkhamDbAvailable: boolean;
   timestamp: Date;
 }
 export const MY_DECKS_START_REFRESH = 'MY_DECKS_START_REFRESH';
@@ -1318,6 +1454,8 @@ interface ArkhamDbLoginWithArkhamCardsAction {
 export const ARKHAMDB_LOGOUT = 'ARKHAMDB_LOGOUT';
 interface ArkhamDbLogoutAction {
   type: typeof ARKHAMDB_LOGOUT;
+  // ArkhamDB deck ids that arkham.build still serves, so campaigns can keep them.
+  arkhamBuildArkhamDbIds?: number[];
 }
 
 export const CLEAR_FILTER = 'CLEAR_FILTER';
@@ -1681,11 +1819,13 @@ export type SignInActions =
 
 export type DecksActions =
   | ArkhamDbLogoutAction
+  | ArkhamBuildLogoutAction
   | RestoreComplexBackupAction
   | MyDecksStartRefreshAction
   | MyDecksCacheHitAction
   | MyDecksErrorAction
   | SetMyDecksAction
+  | SetArkhamBuildDecksAction
   | NewDeckAvailableAction
   | DeleteDeckAction
   | UpdateDeckAction
@@ -1800,6 +1940,40 @@ export type PatreonActions =
   | PatreonLoginStartedAction
   | PatreonLoginErrorAction
   | PatreonLogoutAction;
+
+export const ARKHAM_BUILD_LOGIN_STARTED = 'ARKHAM_BUILD_LOGIN_STARTED';
+interface ArkhamBuildLoginStartedAction {
+  type: typeof ARKHAM_BUILD_LOGIN_STARTED;
+}
+
+export const ARKHAM_BUILD_LOGIN = 'ARKHAM_BUILD_LOGIN';
+interface ArkhamBuildLoginAction {
+  type: typeof ARKHAM_BUILD_LOGIN;
+}
+
+export const ARKHAM_BUILD_SET_USER = 'ARKHAM_BUILD_SET_USER';
+interface ArkhamBuildSetUserAction {
+  type: typeof ARKHAM_BUILD_SET_USER;
+  user: string;
+}
+
+export const ARKHAM_BUILD_LOGIN_ERROR = 'ARKHAM_BUILD_LOGIN_ERROR';
+interface ArkhamBuildLoginErrorAction {
+  type: typeof ARKHAM_BUILD_LOGIN_ERROR;
+  error: Error | string;
+}
+
+export const ARKHAM_BUILD_LOGOUT = 'ARKHAM_BUILD_LOGOUT';
+interface ArkhamBuildLogoutAction {
+  type: typeof ARKHAM_BUILD_LOGOUT;
+}
+
+export type ArkhamBuildActions =
+  | ArkhamBuildLoginAction
+  | ArkhamBuildLoginStartedAction
+  | ArkhamBuildLoginErrorAction
+  | ArkhamBuildSetUserAction
+  | ArkhamBuildLogoutAction;
 
 export const TRACKED_QUERIES_ADD = 'TRACKED_QUERIES_ADD';
 export const TRACKED_QUERIES_REMOVE = 'TRACKED_QUERIES_REMOVE';

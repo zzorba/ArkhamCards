@@ -110,4 +110,5 @@ export const ARKHAM_GLYPHS: Record<string, number> = {
   'codex': 59649,
   'night': 59650,
   'day': 59651,
+  'moon': 59663,
 };

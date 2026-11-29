@@ -17,13 +17,14 @@ import { useSettingFlag } from '@components/core/hooks';
 import LatestDeckT from '@data/interfaces/LatestDeckT';
 import space, { s } from '@styles/space';
 import MiniDeckT from '@data/interfaces/MiniDeckT';
+import { isArkhamBuildDeckId, isArkhamDbDeckId } from '@actions/types';
 import ArkhamCardsAuthContext from '@lib/ArkhamCardsAuthContext';
 import withApolloGate from '@components/core/withApolloGate';
 
 
 function MyDecksView() {
   const { colors, fontScale, typography } = useContext(StyleContext);
-  const { arkhamDb } = useContext(ArkhamCardsAuthContext);
+  const { arkhamDb, arkhamBuild } = useContext(ArkhamCardsAuthContext);
   const navigation = useNavigation();
 
   const showNewDeckDialog = useMemo(() => {
@@ -48,7 +49,8 @@ function MyDecksView() {
   const deckNavClicked = useCallback((deck: LatestDeckT, investigator: Card | undefined) => {
     showDeckModal(navigation, colors, deck.id, deck.deck, deck.campaign?.id, investigator);
   }, [navigation, colors]);
-  const [localDecksOnly, toggleLocalDecksOnly] = useSettingFlag('hide_arkhamdb_decks');
+  const [hideArkhamDbDecks, toggleHideArkhamDbDecks] = useSettingFlag('hide_arkhamdb_decks');
+  const [hideArkhamBuildDecks, toggleHideArkhamBuildDecks] = useSettingFlag('hide_arkhambuild_decks');
   const [hideCampaignDecks, toggleHideCampaignDecks] = useSettingFlag('hide_campaign_decks');
 
   const [searchOptionControls, searchOptionsHeight] = useMemo(() => {
@@ -61,8 +63,19 @@ function MyDecksView() {
                 { t`Hide ArkhamDB decks` }
               </Text>
               <ArkhamSwitch
-                value={localDecksOnly}
-                onValueChange={toggleLocalDecksOnly}
+                value={hideArkhamDbDecks}
+                onValueChange={toggleHideArkhamDbDecks}
+              />
+            </View>
+          ) }
+          { !!arkhamBuild && (
+            <View style={styles.row}>
+              <Text style={[typography.small, styles.searchOption]}>
+                { t`Hide arkham.build decks` }
+              </Text>
+              <ArkhamSwitch
+                value={hideArkhamBuildDecks}
+                onValueChange={toggleHideArkhamBuildDecks}
               />
             </View>
           ) }
@@ -77,9 +90,9 @@ function MyDecksView() {
           </View>
         </View>
       ),
-      20 + 12 + s + (fontScale * 20 + 8) * (arkhamDb ? 2 : 1),
+      20 + 12 + s + (fontScale * 20 + 8) * (1 + (arkhamDb ? 1 : 0) + (arkhamBuild ? 1 : 0)),
     ];
-  }, [arkhamDb, localDecksOnly, typography, toggleLocalDecksOnly, toggleHideCampaignDecks, hideCampaignDecks, fontScale]);
+  }, [arkhamDb, arkhamBuild, hideArkhamDbDecks, hideArkhamBuildDecks, typography, toggleHideArkhamDbDecks, toggleHideArkhamBuildDecks, toggleHideCampaignDecks, hideCampaignDecks, fontScale]);
 
   const customFooter = useMemo(() => {
     return (
@@ -94,14 +107,17 @@ function MyDecksView() {
   }, [showNewDeckDialog]);
 
   const filterDeck = useCallback((deck: MiniDeckT) => {
-    if (localDecksOnly && !deck.id.local) {
+    if (hideArkhamDbDecks && isArkhamDbDeckId(deck.id)) {
+      return 'remote';
+    }
+    if (hideArkhamBuildDecks && isArkhamBuildDeckId(deck.id)) {
       return 'remote';
     }
     if (hideCampaignDecks && deck.campaign_id) {
       return 'campaign';
     }
     return undefined;
-  }, [localDecksOnly, hideCampaignDecks]);
+  }, [hideArkhamDbDecks, hideArkhamBuildDecks, hideCampaignDecks]);
 
   return (
     <MyDecksComponent

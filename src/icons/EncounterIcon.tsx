@@ -752,10 +752,13 @@ export default class EncounterIcon extends React.PureComponent<Props> {
       case 'the_boogeyman':
       case 'interstellar_predators':
       case 'hasturs_gaze':
+      case 'zdms':
         return this.darkMatterIcon(encounter_code, size, color);
       case 'dark_matter':
       case 'zdm':
         return this.darkMatterIcon('the_tatterdemalion', size, color);
+      case 'zsci':
+        return this.darkMatterIcon('zdms_kate_winthrop', size, color);
       case 'zez':
       case 'the_symphony_of_erich_zann':
       case 'the_symphony_of_erich_zahn':
@@ -1188,6 +1191,7 @@ export default class EncounterIcon extends React.PureComponent<Props> {
       case 'zoz_gillikin': return this.ozIcon('gillikin_country', size, color);
       case 'zoz':
       case 'the_colour_out_of_oz':
+      case 'zoz_prologue':
         return this.ozIcon('zoz', size, color);
       case 'zau_night_of_fire':
       case 'a_night_of_fire':
@@ -1226,6 +1230,7 @@ export default class EncounterIcon extends React.PureComponent<Props> {
         return this.arkhamIcon('tablet', size, color);
       case 'zcx':
       case 'zcem':
+      case 'zcxc':
         return this.circusExMortisIcon('zcx_circus_ex_mortis',size, color);
       case 'zcx_one_night_only':
       case 'zcx_primrose_path':

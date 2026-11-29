@@ -17,6 +17,7 @@ import {
   CHAOS_TOKEN_ORDER,
   ChaosBag,
   ChaosTokenType,
+  CAMPAIGN_SPECIFIC_TOKENS,
 } from '@app_constants';
 import COLORS from '@styles/colors';
 import StyleContext from '@styles/StyleContext';
@@ -296,13 +297,10 @@ function EditChaosBagDialog() {
     if (cycleCode === CUSTOM) {
       return CHAOS_TOKENS;
     }
-    if (cycleCode === EOE) {
-      return filter(CHAOS_TOKENS, x => x !== 'blood');
-    }
-    if (cycleCode === COB) {
-      return filter(CHAOS_TOKENS, x => x !== 'frost');
-    }
-    return filter(CHAOS_TOKENS, x => x !== 'blood' && x !== 'frost');
+    return filter(CHAOS_TOKENS, x => {
+      const specificCampaign = CAMPAIGN_SPECIFIC_TOKENS[x];
+      return !specificCampaign || specificCampaign === cycleCode
+    });
   }, [cycleCode]);
   return (
     <>

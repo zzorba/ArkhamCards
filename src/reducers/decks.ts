@@ -8,6 +8,10 @@ import {
   MY_DECKS_CACHE_HIT,
   MY_DECKS_ERROR,
   SET_MY_DECKS,
+  SET_ARKHAM_BUILD_DECKS,
+  ARKHAM_BUILD_LOGOUT,
+  isArkhamBuildDeck,
+  isArkhamBuildArkhamDbDeck,
   NEW_DECK_AVAILABLE,
   DELETE_DECK,
   UPDATE_DECK,
@@ -279,7 +283,8 @@ export default function(
       syncedDecks,
     };
   }
-  if (action.type === ARKHAMDB_LOGOUT || action.type === CLEAR_DECKS) {
+  if (action.type === CLEAR_DECKS) {
+    // Remote decks (ArkhamDB and arkham.build) come back on the next refresh.
     const all: DecksMap = {};
     forEach(state.all, (deck, id: string) => {
       if (deck && deck.local) {
@@ -288,7 +293,29 @@ export default function(
     });
     return {
       ...DEFAULT_DECK_STATE,
-      arkhamDbUser: action.type === ARKHAMDB_LOGOUT ? undefined : state.arkhamDbUser,
+      arkhamDbUser: state.arkhamDbUser,
+      all,
+    };
+  }
+  if (action.type === ARKHAMDB_LOGOUT || action.type === ARKHAM_BUILD_LOGOUT) {
+    // Only drop the decks that belong to the service being signed out of.
+    const keepArkhamBuild = action.type === ARKHAMDB_LOGOUT;
+    const all: DecksMap = {};
+    forEach(state.all, (deck, id: string) => {
+      if (deck && (deck.local || isArkhamBuildDeck(deck) === keepArkhamBuild)) {
+        all[id] = deck;
+      }
+    });
+    if (action.type === ARKHAMDB_LOGOUT) {
+      // Same reset as before arkham.build existed, apart from keeping its decks.
+      return {
+        ...DEFAULT_DECK_STATE,
+        arkhamDbUser: undefined,
+        all,
+      };
+    }
+    return {
+      ...state,
       all,
     };
   }
@@ -317,11 +344,12 @@ export default function(
   }
   if (action.type === SET_MY_DECKS) {
     const all: DecksMap = { ...state.all };
+    // Only track ArkhamDB remote decks for removal (not arkham.build decks)
     const remoteDecks: { [uuid: string]: boolean | undefined } = {};
     forEach(state.all, deck => {
       if (deck) {
         const deckId = getDeckId(deck);
-        if (!deckId.local) {
+        if (!deckId.local && !isArkhamBuildDeck(deck)) {
           remoteDecks[deckId.uuid] = true;
         }
       }
@@ -334,7 +362,7 @@ export default function(
         delete remoteDecks[deckId.uuid];
       }
     });
-    // Remove decks that are now missing.
+    // Remove ArkhamDB decks that are now missing.
     forEach(keys(remoteDecks), uuid => {
       if (all[uuid]) {
         delete all[uuid];
@@ -355,6 +383,46 @@ export default function(
       arkhamDbUser,
       dateUpdated: action.timestamp.getTime(),
       lastModified: action.lastModified,
+      refreshing: false,
+      error: null,
+    };
+  }
+  if (action.type === SET_ARKHAM_BUILD_DECKS) {
+    const all: DecksMap = { ...state.all };
+    // Track existing arkham.build decks for removal. If arkham.build could not reach
+    // ArkhamDB this time, keep the ArkhamDB decks it gave us before.
+    const abDecks: { [uuid: string]: boolean | undefined } = {};
+    forEach(state.all, deck => {
+      if (deck && isArkhamBuildDeck(deck) && (action.arkhamDbAvailable || !isArkhamBuildArkhamDbDeck(deck))) {
+        abDecks[getDeckId(deck).uuid] = true;
+      }
+    });
+    forEach(action.decks, deck => {
+      const deckId = getDeckId(deck);
+      all[deckId.uuid] = deck;
+      if (abDecks[deckId.uuid]) {
+        delete abDecks[deckId.uuid];
+      }
+    });
+    // Remove arkham.build decks that are now missing.
+    forEach(keys(abDecks), uuid => {
+      if (all[uuid]) {
+        delete all[uuid];
+      }
+    });
+    forEach(action.decks, deck => {
+      let scenarioCount = 0;
+      let currentDeck: Deck = deck;
+      while (currentDeck && currentDeck.previousDeckId) {
+        scenarioCount ++;
+        currentDeck = all[currentDeck.previousDeckId.uuid];
+      }
+      deck.scenarioCount = scenarioCount;
+    });
+    return {
+      ...state,
+      all,
+      dateUpdated: action.timestamp.getTime(),
       refreshing: false,
       error: null,
     };

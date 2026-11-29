@@ -5,7 +5,7 @@ import {
   ChaosTokenModifier,
   SimpleChaosTokenValue,
 } from '@data/scenario/types';
-import { AttachableDefinition, Pack } from '@actions/types';
+import { AttachableDefinition, COB, EOE, CIRCUS_EX_MORTIS, Pack } from '@actions/types';
 import { JOE_DIAMOND_CODE } from '@data/deck/specialCards';
 import { ListCard } from '@data/types/ListCard';
 
@@ -139,7 +139,8 @@ export type SpecialChaosTokenType =
   | 'elder_thing'
   | 'auto_fail'
   | 'elder_sign'
-  | 'blood';
+  | 'blood'
+  | 'moon';
 
 export type ChaosTokenType =
   | '+1'
@@ -156,6 +157,7 @@ export type ChaosTokenType =
 
 export function isSpecialToken(token: ChaosTokenType) {
   switch (token) {
+    case 'moon':
     case 'frost':
     case 'blood':
     case 'bless':
@@ -171,6 +173,12 @@ export function isSpecialToken(token: ChaosTokenType) {
       return false;
   }
 }
+
+export const CAMPAIGN_SPECIFIC_TOKENS: { [token: string]: string | undefined } = {
+  blood: COB,
+  frost: EOE,
+  moon: CIRCUS_EX_MORTIS,
+};
 
 export const POOL_CURRENT_PACKS = [];
 export const POOL_INVESTIGATOR_CYCLE = 'cycle:investigator';
@@ -216,6 +224,7 @@ export const CHAOS_TOKENS: ChaosTokenType[] = [
   '-8',
   'frost',
   'blood',
+  'moon',
   'skull',
   'cultist',
   'tablet',
@@ -247,8 +256,9 @@ export const CHAOS_TOKEN_ORDER: ChaosBag = {
   elder_sign: 15,
   frost: 16,
   blood: 17,
-  bless: 18,
-  curse: 19,
+  moon: 18,
+  bless: 19,
+  curse: 20,
 };
 
 export const SPECIAL_TOKENS: SpecialChaosTokenType[] = [
@@ -259,11 +269,14 @@ export const SPECIAL_TOKENS: SpecialChaosTokenType[] = [
   'auto_fail',
   'elder_sign',
   'frost',
+  'blood',
+  'moon',
   'bless',
   'curse',
 ];
 
 export const CHAOS_TOKEN_COLORS: { [skill: string]: string } = {
+  moon: '#1d4759',
   blood: '#C22026',
   frost: '#2F3649',
   tablet: '#003961',
@@ -280,6 +293,8 @@ export function chaosTokenName(token: ChaosTokenType) {
       return t`Bless`;
     case 'curse':
       return t`Curse`;
+    case 'moon':
+      return t`Moon`;
     case 'blood':
       return t`Blood`;
     case 'skull':
@@ -330,6 +345,8 @@ export function getChaosTokenValue(
       return { modifier: -2, reveal_another: 1 };
     case 'blood':
       return { modifier: -1, reveal_another: 1 };
+    case 'moon':
+      return { modifier: 0, reveal_another: 1 };
     case 'auto_fail':
       return { modifier: 'auto_fail' };
     case 'skull':
@@ -379,6 +396,7 @@ export const CHAOS_BAG_TOKEN_COUNTS: ChaosBag = {
   '-8': 1,
   frost: 8,
   blood: 12,
+  moon: 6,
   skull: 4,
   cultist: 4,
   tablet: 4,
@@ -679,7 +697,7 @@ export function getCardPoolSections(): {
     {
       type: 'core',
       section: t`Core set`,
-      packs: ['core', 'rcore', 'core_2026'],
+      packs: ['core', 'rcore', 'core_ch2'],
     },
     {
       type: 'limited',
@@ -867,6 +885,7 @@ export function expandPackCode(packCode: string): string[] {
     case POOL_CORE_CYCLE:
       return POOL_CORE_PACKS;
     case POOL_CORE_CH2_CYCLE:
+    case 'core_ch2':
       return POOL_CORE_CH2_PACKS;
     default: {
       const specialPack = SPECIAL_PACKS.find(sp => sp.code === packCode);

@@ -21,14 +21,19 @@ import {
 import deepEqual from 'deep-equal';
 import { ngettext, msgid, t } from 'ttag';
 import { useDispatch, useSelector } from 'react-redux';
+import useArkhamBuildCustomCards from '@data/hooks/useArkhamBuildCustomCards';
 
 import { useAppDispatch } from '@app/store';
 import {
+  arkhamBuildArkhamDbUuid,
+  arkhamBuildDeckId,
   CampaignId,
   Customizations,
   Deck,
   DeckId,
   EditDeckState,
+  isArkhamBuildDeck,
+  isArkhamDbDeckId,
   ParsedDeck,
   Slots,
 } from '@actions/types';
@@ -218,6 +223,8 @@ export interface ParsedDeckResults {
   dirty: RefObject<boolean>;
 }
 
+const EMPTY_CARD_CODES: string[] = [];
+
 function useParsedDeckHelper(
   id: DeckId | undefined,
   deck: LatestDeckT | undefined,
@@ -231,6 +238,8 @@ function useParsedDeckHelper(
     initialMode?: 'upgrade' | 'edit';
   } = {}
 ): ParsedDeckResults {
+  // Custom cards from arkham.build decks must be in the database before we look up cards.
+  const customCardCodes = useArkhamBuildCustomCards(deck?.deck);
   const dirtyRef = useRef<boolean>(true);
   const [deckEdits, deckEditsRef] = useDeckEdits(
     id,
@@ -276,12 +285,22 @@ function useParsedDeckHelper(
     ...keys(deck?.previousDeck?.ignoreDeckLimitSlots || {}),
     ...ravenQuillChoices,
   ]), [deckEdits?.side, deckEdits?.slots, deckEdits?.ignoreDeckLimitSlots, deck, ravenQuillChoices, extraDeckCodes, alternateBack, alternateFront]);
-  const [cards, cardsLoading, cardsMissing] = usePlayerCardsFunc(
-    () => allCardCodes,
-    [allCardCodes],
+  const [loadedCards, cardsLoading, cardsMissing] = usePlayerCardsFunc(
+    () => customCardCodes ? allCardCodes : EMPTY_CARD_CODES,
+    [allCardCodes, customCardCodes],
     false,
     tabooSetId,
   );
+  // Until the custom cards have been written and then fetched, treat cards as still loading.
+  const cards = useMemo(() => {
+    if (!customCardCodes || !loadedCards) {
+      return undefined;
+    }
+    if (find(customCardCodes, code => !loadedCards[code] && allCardCodes.indexOf(code) !== -1)) {
+      return undefined;
+    }
+    return loadedCards;
+  }, [customCardCodes, loadedCards, allCardCodes]);
   const visible = useComponentVisible();
   const initialized = useRef(false);
   const [parsedDeck, setParsedDeck] = useState<ParsedDeck | undefined>(
@@ -358,6 +377,28 @@ function useParsedDeckHelper(
     cardsMissing: !cardsLoading && cardsMissing,
     dirty: dirtyRef,
   };
+}
+
+/**
+ * A deck opened by its ArkhamDB id (e.g. from a campaign) uses the copy that arkham.build
+ * serves when we have one, so it is viewed and saved as that arkham.build deck.
+ */
+export function usePreferredDeckId(id: DeckId): DeckId {
+  const copyUuid = isArkhamDbDeckId(id) ? arkhamBuildArkhamDbUuid(id.id) : undefined;
+  const copyUser = useSelector((state: AppState) => {
+    const copy = copyUuid ? state.decks.all[copyUuid] : undefined;
+    return copy && isArkhamBuildDeck(copy) ? copy.arkhambuild_user : undefined;
+  });
+  const copyOwner = useSelector((state: AppState) => {
+    const copy = copyUuid ? state.decks.all[copyUuid] : undefined;
+    return copy && isArkhamBuildDeck(copy) ? copy.arkhamdb_owner : undefined;
+  });
+  return useMemo(() => {
+    if (!copyUser || !isArkhamDbDeckId(id)) {
+      return id;
+    }
+    return arkhamBuildDeckId(copyUser, `${id.id}`, 'arkhamdb', copyOwner);
+  }, [id, copyUser, copyOwner]);
 }
 
 export function useParsedDeckWithFetch(

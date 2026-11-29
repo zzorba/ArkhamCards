@@ -255,7 +255,8 @@ export type UpgradeDeckOutput = {
 };
 
 export type UploadLocalCampaignDeckInput = {
-  arkhamDbId: Scalars['Int']['input'];
+  arkhamBuildId?: InputMaybe<Scalars['String']['input']>;
+  arkhamDbId?: InputMaybe<Scalars['Int']['input']>;
   localDeckId: Scalars['String']['input'];
 };
 
@@ -391,6 +392,7 @@ export type All_Card = {
   taboo_set_id?: Maybe<Scalars['Int']['output']>;
   taboo_xp?: Maybe<Scalars['Int']['output']>;
   tags?: Maybe<Scalars['jsonb']['output']>;
+  thumbnail_url?: Maybe<Scalars['String']['output']>;
   /** An array relationship */
   translations: Array<All_Card_Text>;
   /** An aggregate relationship */
@@ -399,6 +401,7 @@ export type All_Card = {
   type: Card_Type_Code;
   type_code: Card_Type_Code_Enum;
   updated_at?: Maybe<Scalars['timestamptz']['output']>;
+  uuid?: Maybe<Scalars['String']['output']>;
   vengeance?: Maybe<Scalars['Int']['output']>;
   version: Scalars['Int']['output'];
   victory?: Maybe<Scalars['Int']['output']>;
@@ -779,11 +782,13 @@ export type All_Card_Bool_Exp = {
   taboo_set_id?: InputMaybe<Int_Comparison_Exp>;
   taboo_xp?: InputMaybe<Int_Comparison_Exp>;
   tags?: InputMaybe<Jsonb_Comparison_Exp>;
+  thumbnail_url?: InputMaybe<String_Comparison_Exp>;
   translations?: InputMaybe<All_Card_Text_Bool_Exp>;
   translations_aggregate?: InputMaybe<All_Card_Text_Aggregate_Bool_Exp>;
   type?: InputMaybe<Card_Type_Code_Bool_Exp>;
   type_code?: InputMaybe<Card_Type_Code_Enum_Comparison_Exp>;
   updated_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+  uuid?: InputMaybe<String_Comparison_Exp>;
   vengeance?: InputMaybe<Int_Comparison_Exp>;
   version?: InputMaybe<Int_Comparison_Exp>;
   victory?: InputMaybe<Int_Comparison_Exp>;
@@ -795,7 +800,9 @@ export enum All_Card_Constraint {
   /** unique or primary key constraint on columns "id" */
   AllCardIdKey = 'all_card_id_key',
   /** unique or primary key constraint on columns "id" */
-  AllCardPkey = 'all_card_pkey'
+  AllCardPkey = 'all_card_pkey',
+  /** unique or primary key constraint on columns "uuid" */
+  AllCardUuidKey = 'all_card_uuid_key'
 }
 
 /** delete the field or element with specified path (for JSON arrays, negative integers count from the end) */
@@ -968,10 +975,12 @@ export type All_Card_Insert_Input = {
   taboo_set_id?: InputMaybe<Scalars['Int']['input']>;
   taboo_xp?: InputMaybe<Scalars['Int']['input']>;
   tags?: InputMaybe<Scalars['jsonb']['input']>;
+  thumbnail_url?: InputMaybe<Scalars['String']['input']>;
   translations?: InputMaybe<All_Card_Text_Arr_Rel_Insert_Input>;
   type?: InputMaybe<Card_Type_Code_Obj_Rel_Insert_Input>;
   type_code?: InputMaybe<Card_Type_Code_Enum>;
   updated_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  uuid?: InputMaybe<Scalars['String']['input']>;
   vengeance?: InputMaybe<Scalars['Int']['input']>;
   version?: InputMaybe<Scalars['Int']['input']>;
   victory?: InputMaybe<Scalars['Int']['input']>;
@@ -1047,7 +1056,9 @@ export type All_Card_Max_Fields = {
   subtype_code?: Maybe<Scalars['String']['output']>;
   taboo_set_id?: Maybe<Scalars['Int']['output']>;
   taboo_xp?: Maybe<Scalars['Int']['output']>;
+  thumbnail_url?: Maybe<Scalars['String']['output']>;
   updated_at?: Maybe<Scalars['timestamptz']['output']>;
+  uuid?: Maybe<Scalars['String']['output']>;
   vengeance?: Maybe<Scalars['Int']['output']>;
   version?: Maybe<Scalars['Int']['output']>;
   victory?: Maybe<Scalars['Int']['output']>;
@@ -1122,7 +1133,9 @@ export type All_Card_Max_Order_By = {
   subtype_code?: InputMaybe<Order_By>;
   taboo_set_id?: InputMaybe<Order_By>;
   taboo_xp?: InputMaybe<Order_By>;
+  thumbnail_url?: InputMaybe<Order_By>;
   updated_at?: InputMaybe<Order_By>;
+  uuid?: InputMaybe<Order_By>;
   vengeance?: InputMaybe<Order_By>;
   version?: InputMaybe<Order_By>;
   victory?: InputMaybe<Order_By>;
@@ -1198,7 +1211,9 @@ export type All_Card_Min_Fields = {
   subtype_code?: Maybe<Scalars['String']['output']>;
   taboo_set_id?: Maybe<Scalars['Int']['output']>;
   taboo_xp?: Maybe<Scalars['Int']['output']>;
+  thumbnail_url?: Maybe<Scalars['String']['output']>;
   updated_at?: Maybe<Scalars['timestamptz']['output']>;
+  uuid?: Maybe<Scalars['String']['output']>;
   vengeance?: Maybe<Scalars['Int']['output']>;
   version?: Maybe<Scalars['Int']['output']>;
   victory?: Maybe<Scalars['Int']['output']>;
@@ -1273,7 +1288,9 @@ export type All_Card_Min_Order_By = {
   subtype_code?: InputMaybe<Order_By>;
   taboo_set_id?: InputMaybe<Order_By>;
   taboo_xp?: InputMaybe<Order_By>;
+  thumbnail_url?: InputMaybe<Order_By>;
   updated_at?: InputMaybe<Order_By>;
+  uuid?: InputMaybe<Order_By>;
   vengeance?: InputMaybe<Order_By>;
   version?: InputMaybe<Order_By>;
   victory?: InputMaybe<Order_By>;
@@ -1403,10 +1420,12 @@ export type All_Card_Order_By = {
   taboo_set_id?: InputMaybe<Order_By>;
   taboo_xp?: InputMaybe<Order_By>;
   tags?: InputMaybe<Order_By>;
+  thumbnail_url?: InputMaybe<Order_By>;
   translations_aggregate?: InputMaybe<All_Card_Text_Aggregate_Order_By>;
   type?: InputMaybe<Card_Type_Code_Order_By>;
   type_code?: InputMaybe<Order_By>;
   updated_at?: InputMaybe<Order_By>;
+  uuid?: InputMaybe<Order_By>;
   vengeance?: InputMaybe<Order_By>;
   version?: InputMaybe<Order_By>;
   victory?: InputMaybe<Order_By>;
@@ -1620,9 +1639,13 @@ export enum All_Card_Select_Column {
   /** column name */
   Tags = 'tags',
   /** column name */
+  ThumbnailUrl = 'thumbnail_url',
+  /** column name */
   TypeCode = 'type_code',
   /** column name */
   UpdatedAt = 'updated_at',
+  /** column name */
+  Uuid = 'uuid',
   /** column name */
   Vengeance = 'vengeance',
   /** column name */
@@ -1804,8 +1827,10 @@ export type All_Card_Set_Input = {
   taboo_set_id?: InputMaybe<Scalars['Int']['input']>;
   taboo_xp?: InputMaybe<Scalars['Int']['input']>;
   tags?: InputMaybe<Scalars['jsonb']['input']>;
+  thumbnail_url?: InputMaybe<Scalars['String']['input']>;
   type_code?: InputMaybe<Card_Type_Code_Enum>;
   updated_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  uuid?: InputMaybe<Scalars['String']['input']>;
   vengeance?: InputMaybe<Scalars['Int']['input']>;
   version?: InputMaybe<Scalars['Int']['input']>;
   victory?: InputMaybe<Scalars['Int']['input']>;
@@ -2104,8 +2129,10 @@ export type All_Card_Stream_Cursor_Value_Input = {
   taboo_set_id?: InputMaybe<Scalars['Int']['input']>;
   taboo_xp?: InputMaybe<Scalars['Int']['input']>;
   tags?: InputMaybe<Scalars['jsonb']['input']>;
+  thumbnail_url?: InputMaybe<Scalars['String']['input']>;
   type_code?: InputMaybe<Card_Type_Code_Enum>;
   updated_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  uuid?: InputMaybe<Scalars['String']['input']>;
   vengeance?: InputMaybe<Scalars['Int']['input']>;
   version?: InputMaybe<Scalars['Int']['input']>;
   victory?: InputMaybe<Scalars['Int']['input']>;
@@ -2816,9 +2843,13 @@ export enum All_Card_Update_Column {
   /** column name */
   Tags = 'tags',
   /** column name */
+  ThumbnailUrl = 'thumbnail_url',
+  /** column name */
   TypeCode = 'type_code',
   /** column name */
   UpdatedAt = 'updated_at',
+  /** column name */
+  Uuid = 'uuid',
   /** column name */
   Vengeance = 'vengeance',
   /** column name */
@@ -5217,6 +5248,8 @@ export enum Campaign_Constraint {
 export type Campaign_Deck = {
   __typename?: 'campaign_deck';
   archived?: Maybe<Scalars['Boolean']['output']>;
+  arkhambuild_id?: Maybe<Scalars['String']['output']>;
+  arkhambuild_user?: Maybe<Scalars['String']['output']>;
   arkhamdb_id?: Maybe<Scalars['Int']['output']>;
   arkhamdb_user?: Maybe<Scalars['Int']['output']>;
   base?: Maybe<Scalars['Boolean']['output']>;
@@ -5404,6 +5437,8 @@ export type Campaign_Deck_Bool_Exp = {
   _not?: InputMaybe<Campaign_Deck_Bool_Exp>;
   _or?: InputMaybe<Array<Campaign_Deck_Bool_Exp>>;
   archived?: InputMaybe<Boolean_Comparison_Exp>;
+  arkhambuild_id?: InputMaybe<String_Comparison_Exp>;
+  arkhambuild_user?: InputMaybe<String_Comparison_Exp>;
   arkhamdb_id?: InputMaybe<Int_Comparison_Exp>;
   arkhamdb_user?: InputMaybe<Int_Comparison_Exp>;
   base?: InputMaybe<Boolean_Comparison_Exp>;
@@ -5429,6 +5464,8 @@ export type Campaign_Deck_Bool_Exp = {
 
 /** unique or primary key constraints on table "campaign_deck" */
 export enum Campaign_Deck_Constraint {
+  /** unique or primary key constraint on columns "arkhambuild_id", "campaign_id" */
+  CampaignDeckArkhambuildIdCampaignIdKey = 'campaign_deck_arkhambuild_id_campaign_id_key',
   /** unique or primary key constraint on columns "arkhamdb_id", "campaign_id" */
   DeckArkhamdbIdCampaignIdKey = 'deck_arkhamdb_id_campaign_id_key',
   /** unique or primary key constraint on columns "local_uuid", "campaign_id" */
@@ -5464,6 +5501,8 @@ export type Campaign_Deck_Inc_Input = {
 /** input type for inserting data into table "campaign_deck" */
 export type Campaign_Deck_Insert_Input = {
   archived?: InputMaybe<Scalars['Boolean']['input']>;
+  arkhambuild_id?: InputMaybe<Scalars['String']['input']>;
+  arkhambuild_user?: InputMaybe<Scalars['String']['input']>;
   arkhamdb_id?: InputMaybe<Scalars['Int']['input']>;
   arkhamdb_user?: InputMaybe<Scalars['Int']['input']>;
   base?: InputMaybe<Scalars['Boolean']['input']>;
@@ -5488,6 +5527,8 @@ export type Campaign_Deck_Insert_Input = {
 /** aggregate max on columns */
 export type Campaign_Deck_Max_Fields = {
   __typename?: 'campaign_deck_max_fields';
+  arkhambuild_id?: Maybe<Scalars['String']['output']>;
+  arkhambuild_user?: Maybe<Scalars['String']['output']>;
   arkhamdb_id?: Maybe<Scalars['Int']['output']>;
   arkhamdb_user?: Maybe<Scalars['Int']['output']>;
   campaign_id?: Maybe<Scalars['Int']['output']>;
@@ -5502,6 +5543,8 @@ export type Campaign_Deck_Max_Fields = {
 
 /** order by max() on columns of table "campaign_deck" */
 export type Campaign_Deck_Max_Order_By = {
+  arkhambuild_id?: InputMaybe<Order_By>;
+  arkhambuild_user?: InputMaybe<Order_By>;
   arkhamdb_id?: InputMaybe<Order_By>;
   arkhamdb_user?: InputMaybe<Order_By>;
   campaign_id?: InputMaybe<Order_By>;
@@ -5517,6 +5560,8 @@ export type Campaign_Deck_Max_Order_By = {
 /** aggregate min on columns */
 export type Campaign_Deck_Min_Fields = {
   __typename?: 'campaign_deck_min_fields';
+  arkhambuild_id?: Maybe<Scalars['String']['output']>;
+  arkhambuild_user?: Maybe<Scalars['String']['output']>;
   arkhamdb_id?: Maybe<Scalars['Int']['output']>;
   arkhamdb_user?: Maybe<Scalars['Int']['output']>;
   campaign_id?: Maybe<Scalars['Int']['output']>;
@@ -5531,6 +5576,8 @@ export type Campaign_Deck_Min_Fields = {
 
 /** order by min() on columns of table "campaign_deck" */
 export type Campaign_Deck_Min_Order_By = {
+  arkhambuild_id?: InputMaybe<Order_By>;
+  arkhambuild_user?: InputMaybe<Order_By>;
   arkhamdb_id?: InputMaybe<Order_By>;
   arkhamdb_user?: InputMaybe<Order_By>;
   campaign_id?: InputMaybe<Order_By>;
@@ -5569,6 +5616,8 @@ export type Campaign_Deck_On_Conflict = {
 /** Ordering options when selecting data from "campaign_deck". */
 export type Campaign_Deck_Order_By = {
   archived?: InputMaybe<Order_By>;
+  arkhambuild_id?: InputMaybe<Order_By>;
+  arkhambuild_user?: InputMaybe<Order_By>;
   arkhamdb_id?: InputMaybe<Order_By>;
   arkhamdb_user?: InputMaybe<Order_By>;
   base?: InputMaybe<Order_By>;
@@ -5604,6 +5653,10 @@ export type Campaign_Deck_Prepend_Input = {
 export enum Campaign_Deck_Select_Column {
   /** column name */
   Archived = 'archived',
+  /** column name */
+  ArkhambuildId = 'arkhambuild_id',
+  /** column name */
+  ArkhambuildUser = 'arkhambuild_user',
   /** column name */
   ArkhamdbId = 'arkhamdb_id',
   /** column name */
@@ -5649,6 +5702,8 @@ export enum Campaign_Deck_Select_Column_Campaign_Deck_Aggregate_Bool_Exp_Bool_Or
 /** input type for updating data in table "campaign_deck" */
 export type Campaign_Deck_Set_Input = {
   archived?: InputMaybe<Scalars['Boolean']['input']>;
+  arkhambuild_id?: InputMaybe<Scalars['String']['input']>;
+  arkhambuild_user?: InputMaybe<Scalars['String']['input']>;
   arkhamdb_id?: InputMaybe<Scalars['Int']['input']>;
   arkhamdb_user?: InputMaybe<Scalars['Int']['input']>;
   base?: InputMaybe<Scalars['Boolean']['input']>;
@@ -5731,6 +5786,8 @@ export type Campaign_Deck_Stream_Cursor_Input = {
 /** Initial value of the column from where the streaming should start */
 export type Campaign_Deck_Stream_Cursor_Value_Input = {
   archived?: InputMaybe<Scalars['Boolean']['input']>;
+  arkhambuild_id?: InputMaybe<Scalars['String']['input']>;
+  arkhambuild_user?: InputMaybe<Scalars['String']['input']>;
   arkhamdb_id?: InputMaybe<Scalars['Int']['input']>;
   arkhamdb_user?: InputMaybe<Scalars['Int']['input']>;
   base?: InputMaybe<Scalars['Boolean']['input']>;
@@ -5768,6 +5825,10 @@ export type Campaign_Deck_Sum_Order_By = {
 export enum Campaign_Deck_Update_Column {
   /** column name */
   Archived = 'archived',
+  /** column name */
+  ArkhambuildId = 'arkhambuild_id',
+  /** column name */
+  ArkhambuildUser = 'arkhambuild_user',
   /** column name */
   ArkhamdbId = 'arkhamdb_id',
   /** column name */
@@ -7752,9 +7813,11 @@ export type Card_Encounter_Set = {
   /** An aggregate relationship */
   cards_aggregate: All_Card_Aggregate;
   code: Scalars['String']['output'];
+  icon_url?: Maybe<Scalars['String']['output']>;
   locale: Scalars['String']['output'];
   name: Scalars['String']['output'];
   official: Scalars['Boolean']['output'];
+  uuid?: Maybe<Scalars['String']['output']>;
 };
 
 
@@ -7848,9 +7911,11 @@ export type Card_Encounter_Set_Bool_Exp = {
   cards?: InputMaybe<All_Card_Bool_Exp>;
   cards_aggregate?: InputMaybe<All_Card_Aggregate_Bool_Exp>;
   code?: InputMaybe<String_Comparison_Exp>;
+  icon_url?: InputMaybe<String_Comparison_Exp>;
   locale?: InputMaybe<String_Comparison_Exp>;
   name?: InputMaybe<String_Comparison_Exp>;
   official?: InputMaybe<Boolean_Comparison_Exp>;
+  uuid?: InputMaybe<String_Comparison_Exp>;
 };
 
 /** unique or primary key constraints on table "card_encounter_set" */
@@ -7863,39 +7928,49 @@ export enum Card_Encounter_Set_Constraint {
 export type Card_Encounter_Set_Insert_Input = {
   cards?: InputMaybe<All_Card_Arr_Rel_Insert_Input>;
   code?: InputMaybe<Scalars['String']['input']>;
+  icon_url?: InputMaybe<Scalars['String']['input']>;
   locale?: InputMaybe<Scalars['String']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
   official?: InputMaybe<Scalars['Boolean']['input']>;
+  uuid?: InputMaybe<Scalars['String']['input']>;
 };
 
 /** aggregate max on columns */
 export type Card_Encounter_Set_Max_Fields = {
   __typename?: 'card_encounter_set_max_fields';
   code?: Maybe<Scalars['String']['output']>;
+  icon_url?: Maybe<Scalars['String']['output']>;
   locale?: Maybe<Scalars['String']['output']>;
   name?: Maybe<Scalars['String']['output']>;
+  uuid?: Maybe<Scalars['String']['output']>;
 };
 
 /** order by max() on columns of table "card_encounter_set" */
 export type Card_Encounter_Set_Max_Order_By = {
   code?: InputMaybe<Order_By>;
+  icon_url?: InputMaybe<Order_By>;
   locale?: InputMaybe<Order_By>;
   name?: InputMaybe<Order_By>;
+  uuid?: InputMaybe<Order_By>;
 };
 
 /** aggregate min on columns */
 export type Card_Encounter_Set_Min_Fields = {
   __typename?: 'card_encounter_set_min_fields';
   code?: Maybe<Scalars['String']['output']>;
+  icon_url?: Maybe<Scalars['String']['output']>;
   locale?: Maybe<Scalars['String']['output']>;
   name?: Maybe<Scalars['String']['output']>;
+  uuid?: Maybe<Scalars['String']['output']>;
 };
 
 /** order by min() on columns of table "card_encounter_set" */
 export type Card_Encounter_Set_Min_Order_By = {
   code?: InputMaybe<Order_By>;
+  icon_url?: InputMaybe<Order_By>;
   locale?: InputMaybe<Order_By>;
   name?: InputMaybe<Order_By>;
+  uuid?: InputMaybe<Order_By>;
 };
 
 /** response of any mutation on the table "card_encounter_set" */
@@ -7918,9 +7993,11 @@ export type Card_Encounter_Set_On_Conflict = {
 export type Card_Encounter_Set_Order_By = {
   cards_aggregate?: InputMaybe<All_Card_Aggregate_Order_By>;
   code?: InputMaybe<Order_By>;
+  icon_url?: InputMaybe<Order_By>;
   locale?: InputMaybe<Order_By>;
   name?: InputMaybe<Order_By>;
   official?: InputMaybe<Order_By>;
+  uuid?: InputMaybe<Order_By>;
 };
 
 /** primary key columns input for table: card_encounter_set */
@@ -7934,11 +8011,15 @@ export enum Card_Encounter_Set_Select_Column {
   /** column name */
   Code = 'code',
   /** column name */
+  IconUrl = 'icon_url',
+  /** column name */
   Locale = 'locale',
   /** column name */
   Name = 'name',
   /** column name */
-  Official = 'official'
+  Official = 'official',
+  /** column name */
+  Uuid = 'uuid'
 }
 
 /** select "card_encounter_set_aggregate_bool_exp_bool_and_arguments_columns" columns of table "card_encounter_set" */
@@ -7956,9 +8037,11 @@ export enum Card_Encounter_Set_Select_Column_Card_Encounter_Set_Aggregate_Bool_E
 /** input type for updating data in table "card_encounter_set" */
 export type Card_Encounter_Set_Set_Input = {
   code?: InputMaybe<Scalars['String']['input']>;
+  icon_url?: InputMaybe<Scalars['String']['input']>;
   locale?: InputMaybe<Scalars['String']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
   official?: InputMaybe<Scalars['Boolean']['input']>;
+  uuid?: InputMaybe<Scalars['String']['input']>;
 };
 
 /** Streaming cursor of the table "card_encounter_set" */
@@ -7972,9 +8055,11 @@ export type Card_Encounter_Set_Stream_Cursor_Input = {
 /** Initial value of the column from where the streaming should start */
 export type Card_Encounter_Set_Stream_Cursor_Value_Input = {
   code?: InputMaybe<Scalars['String']['input']>;
+  icon_url?: InputMaybe<Scalars['String']['input']>;
   locale?: InputMaybe<Scalars['String']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
   official?: InputMaybe<Scalars['Boolean']['input']>;
+  uuid?: InputMaybe<Scalars['String']['input']>;
 };
 
 /** update columns of table "card_encounter_set" */
@@ -7982,11 +8067,15 @@ export enum Card_Encounter_Set_Update_Column {
   /** column name */
   Code = 'code',
   /** column name */
+  IconUrl = 'icon_url',
+  /** column name */
   Locale = 'locale',
   /** column name */
   Name = 'name',
   /** column name */
-  Official = 'official'
+  Official = 'official',
+  /** column name */
+  Uuid = 'uuid'
 }
 
 export type Card_Encounter_Set_Updates = {
@@ -15890,6 +15979,7 @@ export enum Cursor_Ordering {
 /** columns and relationships of "cycle" */
 export type Cycle = {
   __typename?: 'cycle';
+  chapter?: Maybe<Scalars['Int']['output']>;
   code: Scalars['String']['output'];
   official: Scalars['Boolean']['output'];
   /** An array relationship */
@@ -15977,6 +16067,7 @@ export type Cycle_Aggregate_FieldsCountArgs = {
 /** aggregate avg on columns */
 export type Cycle_Avg_Fields = {
   __typename?: 'cycle_avg_fields';
+  chapter?: Maybe<Scalars['Float']['output']>;
   position?: Maybe<Scalars['Float']['output']>;
 };
 
@@ -15985,6 +16076,7 @@ export type Cycle_Bool_Exp = {
   _and?: InputMaybe<Array<Cycle_Bool_Exp>>;
   _not?: InputMaybe<Cycle_Bool_Exp>;
   _or?: InputMaybe<Array<Cycle_Bool_Exp>>;
+  chapter?: InputMaybe<Int_Comparison_Exp>;
   code?: InputMaybe<String_Comparison_Exp>;
   official?: InputMaybe<Boolean_Comparison_Exp>;
   packs?: InputMaybe<Pack_Bool_Exp>;
@@ -16003,11 +16095,13 @@ export enum Cycle_Constraint {
 
 /** input type for incrementing numeric columns in table "cycle" */
 export type Cycle_Inc_Input = {
+  chapter?: InputMaybe<Scalars['Int']['input']>;
   position?: InputMaybe<Scalars['Int']['input']>;
 };
 
 /** input type for inserting data into table "cycle" */
 export type Cycle_Insert_Input = {
+  chapter?: InputMaybe<Scalars['Int']['input']>;
   code?: InputMaybe<Scalars['String']['input']>;
   official?: InputMaybe<Scalars['Boolean']['input']>;
   packs?: InputMaybe<Pack_Arr_Rel_Insert_Input>;
@@ -16019,6 +16113,7 @@ export type Cycle_Insert_Input = {
 /** aggregate max on columns */
 export type Cycle_Max_Fields = {
   __typename?: 'cycle_max_fields';
+  chapter?: Maybe<Scalars['Int']['output']>;
   code?: Maybe<Scalars['String']['output']>;
   position?: Maybe<Scalars['Int']['output']>;
   real_name?: Maybe<Scalars['String']['output']>;
@@ -16027,6 +16122,7 @@ export type Cycle_Max_Fields = {
 /** aggregate min on columns */
 export type Cycle_Min_Fields = {
   __typename?: 'cycle_min_fields';
+  chapter?: Maybe<Scalars['Int']['output']>;
   code?: Maybe<Scalars['String']['output']>;
   position?: Maybe<Scalars['Int']['output']>;
   real_name?: Maybe<Scalars['String']['output']>;
@@ -16257,6 +16353,7 @@ export type Cycle_On_Conflict = {
 
 /** Ordering options when selecting data from "cycle". */
 export type Cycle_Order_By = {
+  chapter?: InputMaybe<Order_By>;
   code?: InputMaybe<Order_By>;
   official?: InputMaybe<Order_By>;
   packs_aggregate?: InputMaybe<Pack_Aggregate_Order_By>;
@@ -16273,6 +16370,8 @@ export type Cycle_Pk_Columns_Input = {
 /** select columns of table "cycle" */
 export enum Cycle_Select_Column {
   /** column name */
+  Chapter = 'chapter',
+  /** column name */
   Code = 'code',
   /** column name */
   Official = 'official',
@@ -16284,6 +16383,7 @@ export enum Cycle_Select_Column {
 
 /** input type for updating data in table "cycle" */
 export type Cycle_Set_Input = {
+  chapter?: InputMaybe<Scalars['Int']['input']>;
   code?: InputMaybe<Scalars['String']['input']>;
   official?: InputMaybe<Scalars['Boolean']['input']>;
   position?: InputMaybe<Scalars['Int']['input']>;
@@ -16293,18 +16393,21 @@ export type Cycle_Set_Input = {
 /** aggregate stddev on columns */
 export type Cycle_Stddev_Fields = {
   __typename?: 'cycle_stddev_fields';
+  chapter?: Maybe<Scalars['Float']['output']>;
   position?: Maybe<Scalars['Float']['output']>;
 };
 
 /** aggregate stddev_pop on columns */
 export type Cycle_Stddev_Pop_Fields = {
   __typename?: 'cycle_stddev_pop_fields';
+  chapter?: Maybe<Scalars['Float']['output']>;
   position?: Maybe<Scalars['Float']['output']>;
 };
 
 /** aggregate stddev_samp on columns */
 export type Cycle_Stddev_Samp_Fields = {
   __typename?: 'cycle_stddev_samp_fields';
+  chapter?: Maybe<Scalars['Float']['output']>;
   position?: Maybe<Scalars['Float']['output']>;
 };
 
@@ -16318,6 +16421,7 @@ export type Cycle_Stream_Cursor_Input = {
 
 /** Initial value of the column from where the streaming should start */
 export type Cycle_Stream_Cursor_Value_Input = {
+  chapter?: InputMaybe<Scalars['Int']['input']>;
   code?: InputMaybe<Scalars['String']['input']>;
   official?: InputMaybe<Scalars['Boolean']['input']>;
   position?: InputMaybe<Scalars['Int']['input']>;
@@ -16327,11 +16431,14 @@ export type Cycle_Stream_Cursor_Value_Input = {
 /** aggregate sum on columns */
 export type Cycle_Sum_Fields = {
   __typename?: 'cycle_sum_fields';
+  chapter?: Maybe<Scalars['Int']['output']>;
   position?: Maybe<Scalars['Int']['output']>;
 };
 
 /** update columns of table "cycle" */
 export enum Cycle_Update_Column {
+  /** column name */
+  Chapter = 'chapter',
   /** column name */
   Code = 'code',
   /** column name */
@@ -16354,18 +16461,21 @@ export type Cycle_Updates = {
 /** aggregate var_pop on columns */
 export type Cycle_Var_Pop_Fields = {
   __typename?: 'cycle_var_pop_fields';
+  chapter?: Maybe<Scalars['Float']['output']>;
   position?: Maybe<Scalars['Float']['output']>;
 };
 
 /** aggregate var_samp on columns */
 export type Cycle_Var_Samp_Fields = {
   __typename?: 'cycle_var_samp_fields';
+  chapter?: Maybe<Scalars['Float']['output']>;
   position?: Maybe<Scalars['Float']['output']>;
 };
 
 /** aggregate variance on columns */
 export type Cycle_Variance_Fields = {
   __typename?: 'cycle_variance_fields';
+  chapter?: Maybe<Scalars['Float']['output']>;
   position?: Maybe<Scalars['Float']['output']>;
 };
 
@@ -29024,6 +29134,7 @@ export type Pack = {
   /** An object relationship */
   cycle: Cycle;
   cycle_code: Scalars['String']['output'];
+  icon_url?: Maybe<Scalars['String']['output']>;
   official: Scalars['Boolean']['output'];
   position: Scalars['Int']['output'];
   real_name: Scalars['String']['output'];
@@ -29035,6 +29146,7 @@ export type Pack = {
   /** An aggregate relationship */
   translations_aggregate: Pack_Name_Aggregate;
   type?: Maybe<Scalars['String']['output']>;
+  uuid?: Maybe<Scalars['String']['output']>;
 };
 
 
@@ -29191,6 +29303,7 @@ export type Pack_Bool_Exp = {
   code?: InputMaybe<String_Comparison_Exp>;
   cycle?: InputMaybe<Cycle_Bool_Exp>;
   cycle_code?: InputMaybe<String_Comparison_Exp>;
+  icon_url?: InputMaybe<String_Comparison_Exp>;
   official?: InputMaybe<Boolean_Comparison_Exp>;
   position?: InputMaybe<Int_Comparison_Exp>;
   real_name?: InputMaybe<String_Comparison_Exp>;
@@ -29200,6 +29313,7 @@ export type Pack_Bool_Exp = {
   translations?: InputMaybe<Pack_Name_Bool_Exp>;
   translations_aggregate?: InputMaybe<Pack_Name_Aggregate_Bool_Exp>;
   type?: InputMaybe<String_Comparison_Exp>;
+  uuid?: InputMaybe<String_Comparison_Exp>;
 };
 
 /** unique or primary key constraints on table "pack" */
@@ -29236,6 +29350,7 @@ export type Pack_Insert_Input = {
   code?: InputMaybe<Scalars['String']['input']>;
   cycle?: InputMaybe<Cycle_Obj_Rel_Insert_Input>;
   cycle_code?: InputMaybe<Scalars['String']['input']>;
+  icon_url?: InputMaybe<Scalars['String']['input']>;
   official?: InputMaybe<Scalars['Boolean']['input']>;
   position?: InputMaybe<Scalars['Int']['input']>;
   real_name?: InputMaybe<Scalars['String']['input']>;
@@ -29244,6 +29359,7 @@ export type Pack_Insert_Input = {
   reprint_packs?: InputMaybe<Scalars['jsonb']['input']>;
   translations?: InputMaybe<Pack_Name_Arr_Rel_Insert_Input>;
   type?: InputMaybe<Scalars['String']['input']>;
+  uuid?: InputMaybe<Scalars['String']['input']>;
 };
 
 /** aggregate max on columns */
@@ -29252,9 +29368,11 @@ export type Pack_Max_Fields = {
   chapter?: Maybe<Scalars['Int']['output']>;
   code?: Maybe<Scalars['String']['output']>;
   cycle_code?: Maybe<Scalars['String']['output']>;
+  icon_url?: Maybe<Scalars['String']['output']>;
   position?: Maybe<Scalars['Int']['output']>;
   real_name?: Maybe<Scalars['String']['output']>;
   type?: Maybe<Scalars['String']['output']>;
+  uuid?: Maybe<Scalars['String']['output']>;
 };
 
 /** order by max() on columns of table "pack" */
@@ -29262,9 +29380,11 @@ export type Pack_Max_Order_By = {
   chapter?: InputMaybe<Order_By>;
   code?: InputMaybe<Order_By>;
   cycle_code?: InputMaybe<Order_By>;
+  icon_url?: InputMaybe<Order_By>;
   position?: InputMaybe<Order_By>;
   real_name?: InputMaybe<Order_By>;
   type?: InputMaybe<Order_By>;
+  uuid?: InputMaybe<Order_By>;
 };
 
 /** aggregate min on columns */
@@ -29273,9 +29393,11 @@ export type Pack_Min_Fields = {
   chapter?: Maybe<Scalars['Int']['output']>;
   code?: Maybe<Scalars['String']['output']>;
   cycle_code?: Maybe<Scalars['String']['output']>;
+  icon_url?: Maybe<Scalars['String']['output']>;
   position?: Maybe<Scalars['Int']['output']>;
   real_name?: Maybe<Scalars['String']['output']>;
   type?: Maybe<Scalars['String']['output']>;
+  uuid?: Maybe<Scalars['String']['output']>;
 };
 
 /** order by min() on columns of table "pack" */
@@ -29283,9 +29405,11 @@ export type Pack_Min_Order_By = {
   chapter?: InputMaybe<Order_By>;
   code?: InputMaybe<Order_By>;
   cycle_code?: InputMaybe<Order_By>;
+  icon_url?: InputMaybe<Order_By>;
   position?: InputMaybe<Order_By>;
   real_name?: InputMaybe<Order_By>;
   type?: InputMaybe<Order_By>;
+  uuid?: InputMaybe<Order_By>;
 };
 
 /** response of any mutation on the table "pack" */
@@ -29518,6 +29642,7 @@ export type Pack_Order_By = {
   code?: InputMaybe<Order_By>;
   cycle?: InputMaybe<Cycle_Order_By>;
   cycle_code?: InputMaybe<Order_By>;
+  icon_url?: InputMaybe<Order_By>;
   official?: InputMaybe<Order_By>;
   position?: InputMaybe<Order_By>;
   real_name?: InputMaybe<Order_By>;
@@ -29526,6 +29651,7 @@ export type Pack_Order_By = {
   reprint_packs?: InputMaybe<Order_By>;
   translations_aggregate?: InputMaybe<Pack_Name_Aggregate_Order_By>;
   type?: InputMaybe<Order_By>;
+  uuid?: InputMaybe<Order_By>;
 };
 
 /** primary key columns input for table: pack */
@@ -29547,6 +29673,8 @@ export enum Pack_Select_Column {
   /** column name */
   CycleCode = 'cycle_code',
   /** column name */
+  IconUrl = 'icon_url',
+  /** column name */
   Official = 'official',
   /** column name */
   Position = 'position',
@@ -29559,7 +29687,9 @@ export enum Pack_Select_Column {
   /** column name */
   ReprintPacks = 'reprint_packs',
   /** column name */
-  Type = 'type'
+  Type = 'type',
+  /** column name */
+  Uuid = 'uuid'
 }
 
 /** select "pack_aggregate_bool_exp_bool_and_arguments_columns" columns of table "pack" */
@@ -29587,6 +29717,7 @@ export type Pack_Set_Input = {
   chapter?: InputMaybe<Scalars['Int']['input']>;
   code?: InputMaybe<Scalars['String']['input']>;
   cycle_code?: InputMaybe<Scalars['String']['input']>;
+  icon_url?: InputMaybe<Scalars['String']['input']>;
   official?: InputMaybe<Scalars['Boolean']['input']>;
   position?: InputMaybe<Scalars['Int']['input']>;
   real_name?: InputMaybe<Scalars['String']['input']>;
@@ -29594,6 +29725,7 @@ export type Pack_Set_Input = {
   reprint?: InputMaybe<Scalars['Boolean']['input']>;
   reprint_packs?: InputMaybe<Scalars['jsonb']['input']>;
   type?: InputMaybe<Scalars['String']['input']>;
+  uuid?: InputMaybe<Scalars['String']['input']>;
 };
 
 /** aggregate stddev on columns */
@@ -29648,6 +29780,7 @@ export type Pack_Stream_Cursor_Value_Input = {
   chapter?: InputMaybe<Scalars['Int']['input']>;
   code?: InputMaybe<Scalars['String']['input']>;
   cycle_code?: InputMaybe<Scalars['String']['input']>;
+  icon_url?: InputMaybe<Scalars['String']['input']>;
   official?: InputMaybe<Scalars['Boolean']['input']>;
   position?: InputMaybe<Scalars['Int']['input']>;
   real_name?: InputMaybe<Scalars['String']['input']>;
@@ -29655,6 +29788,7 @@ export type Pack_Stream_Cursor_Value_Input = {
   reprint?: InputMaybe<Scalars['Boolean']['input']>;
   reprint_packs?: InputMaybe<Scalars['jsonb']['input']>;
   type?: InputMaybe<Scalars['String']['input']>;
+  uuid?: InputMaybe<Scalars['String']['input']>;
 };
 
 /** aggregate sum on columns */
@@ -29679,6 +29813,8 @@ export enum Pack_Update_Column {
   /** column name */
   CycleCode = 'cycle_code',
   /** column name */
+  IconUrl = 'icon_url',
+  /** column name */
   Official = 'official',
   /** column name */
   Position = 'position',
@@ -29691,7 +29827,9 @@ export enum Pack_Update_Column {
   /** column name */
   ReprintPacks = 'reprint_packs',
   /** column name */
-  Type = 'type'
+  Type = 'type',
+  /** column name */
+  Uuid = 'uuid'
 }
 
 export type Pack_Updates = {
@@ -52645,7 +52783,7 @@ export type GetPlayerCardsQueryVariables = Exact<{
 }>;
 
 
-export type GetPlayerCardsQuery = { __typename?: 'query_root', all_card: Array<{ __typename?: 'all_card', id: string, code: string, cost?: number | null, clues?: number | null, doom?: number | null, stage?: number | null, illustrator?: string | null, double_sided?: boolean | null, deck_limit?: number | null, encounter_code?: string | null, encounter_position?: number | null, exceptional?: boolean | null, exile?: boolean | null, faction_code: string, health?: number | null, health_per_investigator?: boolean | null, investigator_id?: string | null, is_unique?: boolean | null, myriad?: boolean | null, pack_code: string, pack_position: number, permanent?: boolean | null, position: number, quantity: number, real_flavor?: string | null, real_name: string, real_pack_name: string, real_slot?: string | null, real_subname?: string | null, real_text?: string | null, real_traits?: string | null, real_back_name?: string | null, real_back_traits?: string | null, real_back_subname?: string | null, real_back_text?: string | null, real_back_flavor?: string | null, real_encounter_set_name?: string | null, sanity?: number | null, skill_agility?: number | null, skill_combat?: number | null, skill_intellect?: number | null, skill_willpower?: number | null, skill_wild?: number | null, subtype_code?: string | null, type_code: Card_Type_Code_Enum, victory?: number | null, shroud?: number | null, back_link_id?: string | null, enemy_horror?: number | null, enemy_damage?: number | null, enemy_evade?: number | null, enemy_fight?: number | null, hidden?: boolean | null, deck_options?: any | null, simple_deck_requirements?: any | null, side_deck_options?: any | null, simple_side_deck_requirements?: any | null, restrictions?: any | null, imageurl?: string | null, backimageurl?: string | null, faction2_code?: string | null, faction3_code?: string | null, xp?: number | null, version: number, alternate_required_code?: string | null, clues_fixed?: boolean | null, errata_date?: string | null, alternate_of_code?: string | null, duplicate_of_code?: string | null, reprint_of_code?: string | null, spoiler?: boolean | null, vengeance?: number | null, customization_options?: any | null, taboo_set_id?: number | null, taboo_xp?: number | null, real_customization_text?: string | null, real_customization_change?: string | null, real_taboo_text_change?: string | null, real_taboo_original_text?: string | null, real_taboo_original_back_text?: string | null, preview?: boolean | null, official: boolean, taboo_placeholder?: boolean | null, gender?: Gender_Enum | null, alt_art_investigator?: boolean | null, tags?: any | null, translations: Array<{ __typename?: 'all_card_text', flavor?: string | null, name: string, slot?: string | null, subname?: string | null, text?: string | null, traits?: string | null, back_flavor?: string | null, back_text?: string | null, back_name?: string | null, back_subname?: string | null, back_traits?: string | null, customization_change?: string | null, customization_text?: string | null, taboo_text_change?: string | null, taboo_original_text?: string | null, taboo_original_back_text?: string | null }>, linked_card?: { __typename?: 'all_card', id: string, code: string, cost?: number | null, clues?: number | null, doom?: number | null, stage?: number | null, illustrator?: string | null, double_sided?: boolean | null, deck_limit?: number | null, encounter_code?: string | null, encounter_position?: number | null, exceptional?: boolean | null, exile?: boolean | null, faction_code: string, health?: number | null, health_per_investigator?: boolean | null, investigator_id?: string | null, is_unique?: boolean | null, myriad?: boolean | null, pack_code: string, pack_position: number, permanent?: boolean | null, position: number, quantity: number, real_flavor?: string | null, real_name: string, real_pack_name: string, real_slot?: string | null, real_subname?: string | null, real_text?: string | null, real_traits?: string | null, real_back_name?: string | null, real_back_traits?: string | null, real_back_subname?: string | null, real_back_text?: string | null, real_back_flavor?: string | null, real_encounter_set_name?: string | null, sanity?: number | null, skill_agility?: number | null, skill_combat?: number | null, skill_intellect?: number | null, skill_willpower?: number | null, skill_wild?: number | null, subtype_code?: string | null, type_code: Card_Type_Code_Enum, victory?: number | null, shroud?: number | null, back_link_id?: string | null, enemy_horror?: number | null, enemy_damage?: number | null, enemy_evade?: number | null, enemy_fight?: number | null, hidden?: boolean | null, deck_options?: any | null, simple_deck_requirements?: any | null, side_deck_options?: any | null, simple_side_deck_requirements?: any | null, restrictions?: any | null, imageurl?: string | null, backimageurl?: string | null, faction2_code?: string | null, faction3_code?: string | null, xp?: number | null, version: number, alternate_required_code?: string | null, clues_fixed?: boolean | null, errata_date?: string | null, alternate_of_code?: string | null, duplicate_of_code?: string | null, reprint_of_code?: string | null, spoiler?: boolean | null, vengeance?: number | null, customization_options?: any | null, taboo_set_id?: number | null, taboo_xp?: number | null, real_customization_text?: string | null, real_customization_change?: string | null, real_taboo_text_change?: string | null, real_taboo_original_text?: string | null, real_taboo_original_back_text?: string | null, preview?: boolean | null, official: boolean, taboo_placeholder?: boolean | null, gender?: Gender_Enum | null, alt_art_investigator?: boolean | null, tags?: any | null, translations: Array<{ __typename?: 'all_card_text', flavor?: string | null, name: string, slot?: string | null, subname?: string | null, text?: string | null, traits?: string | null, back_flavor?: string | null, back_text?: string | null, back_name?: string | null, back_subname?: string | null, back_traits?: string | null, customization_change?: string | null, customization_text?: string | null, taboo_text_change?: string | null, taboo_original_text?: string | null, taboo_original_back_text?: string | null }> } | null }>, all_card_updated: Array<{ __typename?: 'all_card_updated_by_version', translation_updated_at: any, cards_updated_at: any, card_count: number }>, taboo_set: Array<{ __typename?: 'taboo_set', id: number, name?: string | null, code: string, active: boolean, date: string, card_count: number, current: boolean }> };
+export type GetPlayerCardsQuery = { __typename?: 'query_root', all_card: Array<{ __typename?: 'all_card', id: string, code: string, cost?: number | null, clues?: number | null, doom?: number | null, stage?: number | null, illustrator?: string | null, double_sided?: boolean | null, deck_limit?: number | null, encounter_code?: string | null, encounter_position?: number | null, exceptional?: boolean | null, exile?: boolean | null, faction_code: string, health?: number | null, health_per_investigator?: boolean | null, investigator_id?: string | null, is_unique?: boolean | null, myriad?: boolean | null, pack_code: string, pack_position: number, permanent?: boolean | null, position: number, quantity: number, real_flavor?: string | null, real_name: string, real_pack_name: string, real_slot?: string | null, real_subname?: string | null, real_text?: string | null, real_traits?: string | null, real_back_name?: string | null, real_back_traits?: string | null, real_back_subname?: string | null, real_back_text?: string | null, real_back_flavor?: string | null, real_encounter_set_name?: string | null, sanity?: number | null, skill_agility?: number | null, skill_combat?: number | null, skill_intellect?: number | null, skill_willpower?: number | null, skill_wild?: number | null, subtype_code?: string | null, type_code: Card_Type_Code_Enum, victory?: number | null, shroud?: number | null, back_link_id?: string | null, enemy_horror?: number | null, enemy_damage?: number | null, enemy_evade?: number | null, enemy_fight?: number | null, hidden?: boolean | null, deck_options?: any | null, simple_deck_requirements?: any | null, side_deck_options?: any | null, simple_side_deck_requirements?: any | null, restrictions?: any | null, imageurl?: string | null, backimageurl?: string | null, thumbnail_url?: string | null, uuid?: string | null, faction2_code?: string | null, faction3_code?: string | null, xp?: number | null, version: number, alternate_required_code?: string | null, clues_fixed?: boolean | null, errata_date?: string | null, alternate_of_code?: string | null, duplicate_of_code?: string | null, reprint_of_code?: string | null, spoiler?: boolean | null, vengeance?: number | null, customization_options?: any | null, taboo_set_id?: number | null, taboo_xp?: number | null, real_customization_text?: string | null, real_customization_change?: string | null, real_taboo_text_change?: string | null, real_taboo_original_text?: string | null, real_taboo_original_back_text?: string | null, preview?: boolean | null, official: boolean, taboo_placeholder?: boolean | null, gender?: Gender_Enum | null, alt_art_investigator?: boolean | null, tags?: any | null, translations: Array<{ __typename?: 'all_card_text', flavor?: string | null, name: string, slot?: string | null, subname?: string | null, text?: string | null, traits?: string | null, back_flavor?: string | null, back_text?: string | null, back_name?: string | null, back_subname?: string | null, back_traits?: string | null, customization_change?: string | null, customization_text?: string | null, taboo_text_change?: string | null, taboo_original_text?: string | null, taboo_original_back_text?: string | null }>, linked_card?: { __typename?: 'all_card', id: string, code: string, cost?: number | null, clues?: number | null, doom?: number | null, stage?: number | null, illustrator?: string | null, double_sided?: boolean | null, deck_limit?: number | null, encounter_code?: string | null, encounter_position?: number | null, exceptional?: boolean | null, exile?: boolean | null, faction_code: string, health?: number | null, health_per_investigator?: boolean | null, investigator_id?: string | null, is_unique?: boolean | null, myriad?: boolean | null, pack_code: string, pack_position: number, permanent?: boolean | null, position: number, quantity: number, real_flavor?: string | null, real_name: string, real_pack_name: string, real_slot?: string | null, real_subname?: string | null, real_text?: string | null, real_traits?: string | null, real_back_name?: string | null, real_back_traits?: string | null, real_back_subname?: string | null, real_back_text?: string | null, real_back_flavor?: string | null, real_encounter_set_name?: string | null, sanity?: number | null, skill_agility?: number | null, skill_combat?: number | null, skill_intellect?: number | null, skill_willpower?: number | null, skill_wild?: number | null, subtype_code?: string | null, type_code: Card_Type_Code_Enum, victory?: number | null, shroud?: number | null, back_link_id?: string | null, enemy_horror?: number | null, enemy_damage?: number | null, enemy_evade?: number | null, enemy_fight?: number | null, hidden?: boolean | null, deck_options?: any | null, simple_deck_requirements?: any | null, side_deck_options?: any | null, simple_side_deck_requirements?: any | null, restrictions?: any | null, imageurl?: string | null, backimageurl?: string | null, thumbnail_url?: string | null, uuid?: string | null, faction2_code?: string | null, faction3_code?: string | null, xp?: number | null, version: number, alternate_required_code?: string | null, clues_fixed?: boolean | null, errata_date?: string | null, alternate_of_code?: string | null, duplicate_of_code?: string | null, reprint_of_code?: string | null, spoiler?: boolean | null, vengeance?: number | null, customization_options?: any | null, taboo_set_id?: number | null, taboo_xp?: number | null, real_customization_text?: string | null, real_customization_change?: string | null, real_taboo_text_change?: string | null, real_taboo_original_text?: string | null, real_taboo_original_back_text?: string | null, preview?: boolean | null, official: boolean, taboo_placeholder?: boolean | null, gender?: Gender_Enum | null, alt_art_investigator?: boolean | null, tags?: any | null, translations: Array<{ __typename?: 'all_card_text', flavor?: string | null, name: string, slot?: string | null, subname?: string | null, text?: string | null, traits?: string | null, back_flavor?: string | null, back_text?: string | null, back_name?: string | null, back_subname?: string | null, back_traits?: string | null, customization_change?: string | null, customization_text?: string | null, taboo_text_change?: string | null, taboo_original_text?: string | null, taboo_original_back_text?: string | null }> } | null }>, all_card_updated: Array<{ __typename?: 'all_card_updated_by_version', translation_updated_at: any, cards_updated_at: any, card_count: number }>, taboo_set: Array<{ __typename?: 'taboo_set', id: number, name?: string | null, code: string, active: boolean, date: string, card_count: number, current: boolean }> };
 
 export type GetEncounterCardsQueryVariables = Exact<{
   locale: Scalars['String']['input'];
@@ -52653,7 +52791,7 @@ export type GetEncounterCardsQueryVariables = Exact<{
 }>;
 
 
-export type GetEncounterCardsQuery = { __typename?: 'query_root', all_card: Array<{ __typename?: 'all_card', id: string, code: string, cost?: number | null, clues?: number | null, doom?: number | null, stage?: number | null, illustrator?: string | null, double_sided?: boolean | null, deck_limit?: number | null, encounter_code?: string | null, encounter_position?: number | null, exceptional?: boolean | null, exile?: boolean | null, faction_code: string, health?: number | null, health_per_investigator?: boolean | null, investigator_id?: string | null, is_unique?: boolean | null, myriad?: boolean | null, pack_code: string, pack_position: number, permanent?: boolean | null, position: number, quantity: number, real_flavor?: string | null, real_name: string, real_pack_name: string, real_slot?: string | null, real_subname?: string | null, real_text?: string | null, real_traits?: string | null, real_back_name?: string | null, real_back_traits?: string | null, real_back_subname?: string | null, real_back_text?: string | null, real_back_flavor?: string | null, real_encounter_set_name?: string | null, sanity?: number | null, skill_agility?: number | null, skill_combat?: number | null, skill_intellect?: number | null, skill_willpower?: number | null, skill_wild?: number | null, subtype_code?: string | null, type_code: Card_Type_Code_Enum, victory?: number | null, shroud?: number | null, back_link_id?: string | null, enemy_horror?: number | null, enemy_damage?: number | null, enemy_evade?: number | null, enemy_fight?: number | null, hidden?: boolean | null, deck_options?: any | null, simple_deck_requirements?: any | null, side_deck_options?: any | null, simple_side_deck_requirements?: any | null, restrictions?: any | null, imageurl?: string | null, backimageurl?: string | null, faction2_code?: string | null, faction3_code?: string | null, xp?: number | null, version: number, alternate_required_code?: string | null, clues_fixed?: boolean | null, errata_date?: string | null, alternate_of_code?: string | null, duplicate_of_code?: string | null, reprint_of_code?: string | null, spoiler?: boolean | null, vengeance?: number | null, customization_options?: any | null, taboo_set_id?: number | null, taboo_xp?: number | null, real_customization_text?: string | null, real_customization_change?: string | null, real_taboo_text_change?: string | null, real_taboo_original_text?: string | null, real_taboo_original_back_text?: string | null, preview?: boolean | null, official: boolean, taboo_placeholder?: boolean | null, gender?: Gender_Enum | null, alt_art_investigator?: boolean | null, tags?: any | null, translations: Array<{ __typename?: 'all_card_text', flavor?: string | null, name: string, slot?: string | null, subname?: string | null, text?: string | null, traits?: string | null, back_flavor?: string | null, back_text?: string | null, back_name?: string | null, back_subname?: string | null, back_traits?: string | null, customization_change?: string | null, customization_text?: string | null, taboo_text_change?: string | null, taboo_original_text?: string | null, taboo_original_back_text?: string | null }>, linked_card?: { __typename?: 'all_card', id: string, code: string, cost?: number | null, clues?: number | null, doom?: number | null, stage?: number | null, illustrator?: string | null, double_sided?: boolean | null, deck_limit?: number | null, encounter_code?: string | null, encounter_position?: number | null, exceptional?: boolean | null, exile?: boolean | null, faction_code: string, health?: number | null, health_per_investigator?: boolean | null, investigator_id?: string | null, is_unique?: boolean | null, myriad?: boolean | null, pack_code: string, pack_position: number, permanent?: boolean | null, position: number, quantity: number, real_flavor?: string | null, real_name: string, real_pack_name: string, real_slot?: string | null, real_subname?: string | null, real_text?: string | null, real_traits?: string | null, real_back_name?: string | null, real_back_traits?: string | null, real_back_subname?: string | null, real_back_text?: string | null, real_back_flavor?: string | null, real_encounter_set_name?: string | null, sanity?: number | null, skill_agility?: number | null, skill_combat?: number | null, skill_intellect?: number | null, skill_willpower?: number | null, skill_wild?: number | null, subtype_code?: string | null, type_code: Card_Type_Code_Enum, victory?: number | null, shroud?: number | null, back_link_id?: string | null, enemy_horror?: number | null, enemy_damage?: number | null, enemy_evade?: number | null, enemy_fight?: number | null, hidden?: boolean | null, deck_options?: any | null, simple_deck_requirements?: any | null, side_deck_options?: any | null, simple_side_deck_requirements?: any | null, restrictions?: any | null, imageurl?: string | null, backimageurl?: string | null, faction2_code?: string | null, faction3_code?: string | null, xp?: number | null, version: number, alternate_required_code?: string | null, clues_fixed?: boolean | null, errata_date?: string | null, alternate_of_code?: string | null, duplicate_of_code?: string | null, reprint_of_code?: string | null, spoiler?: boolean | null, vengeance?: number | null, customization_options?: any | null, taboo_set_id?: number | null, taboo_xp?: number | null, real_customization_text?: string | null, real_customization_change?: string | null, real_taboo_text_change?: string | null, real_taboo_original_text?: string | null, real_taboo_original_back_text?: string | null, preview?: boolean | null, official: boolean, taboo_placeholder?: boolean | null, gender?: Gender_Enum | null, alt_art_investigator?: boolean | null, tags?: any | null, translations: Array<{ __typename?: 'all_card_text', flavor?: string | null, name: string, slot?: string | null, subname?: string | null, text?: string | null, traits?: string | null, back_flavor?: string | null, back_text?: string | null, back_name?: string | null, back_subname?: string | null, back_traits?: string | null, customization_change?: string | null, customization_text?: string | null, taboo_text_change?: string | null, taboo_original_text?: string | null, taboo_original_back_text?: string | null }> } | null }>, all_card_updated: Array<{ __typename?: 'all_card_updated_by_version', translation_updated_at: any, cards_updated_at: any, card_count: number }> };
+export type GetEncounterCardsQuery = { __typename?: 'query_root', all_card: Array<{ __typename?: 'all_card', id: string, code: string, cost?: number | null, clues?: number | null, doom?: number | null, stage?: number | null, illustrator?: string | null, double_sided?: boolean | null, deck_limit?: number | null, encounter_code?: string | null, encounter_position?: number | null, exceptional?: boolean | null, exile?: boolean | null, faction_code: string, health?: number | null, health_per_investigator?: boolean | null, investigator_id?: string | null, is_unique?: boolean | null, myriad?: boolean | null, pack_code: string, pack_position: number, permanent?: boolean | null, position: number, quantity: number, real_flavor?: string | null, real_name: string, real_pack_name: string, real_slot?: string | null, real_subname?: string | null, real_text?: string | null, real_traits?: string | null, real_back_name?: string | null, real_back_traits?: string | null, real_back_subname?: string | null, real_back_text?: string | null, real_back_flavor?: string | null, real_encounter_set_name?: string | null, sanity?: number | null, skill_agility?: number | null, skill_combat?: number | null, skill_intellect?: number | null, skill_willpower?: number | null, skill_wild?: number | null, subtype_code?: string | null, type_code: Card_Type_Code_Enum, victory?: number | null, shroud?: number | null, back_link_id?: string | null, enemy_horror?: number | null, enemy_damage?: number | null, enemy_evade?: number | null, enemy_fight?: number | null, hidden?: boolean | null, deck_options?: any | null, simple_deck_requirements?: any | null, side_deck_options?: any | null, simple_side_deck_requirements?: any | null, restrictions?: any | null, imageurl?: string | null, backimageurl?: string | null, thumbnail_url?: string | null, uuid?: string | null, faction2_code?: string | null, faction3_code?: string | null, xp?: number | null, version: number, alternate_required_code?: string | null, clues_fixed?: boolean | null, errata_date?: string | null, alternate_of_code?: string | null, duplicate_of_code?: string | null, reprint_of_code?: string | null, spoiler?: boolean | null, vengeance?: number | null, customization_options?: any | null, taboo_set_id?: number | null, taboo_xp?: number | null, real_customization_text?: string | null, real_customization_change?: string | null, real_taboo_text_change?: string | null, real_taboo_original_text?: string | null, real_taboo_original_back_text?: string | null, preview?: boolean | null, official: boolean, taboo_placeholder?: boolean | null, gender?: Gender_Enum | null, alt_art_investigator?: boolean | null, tags?: any | null, translations: Array<{ __typename?: 'all_card_text', flavor?: string | null, name: string, slot?: string | null, subname?: string | null, text?: string | null, traits?: string | null, back_flavor?: string | null, back_text?: string | null, back_name?: string | null, back_subname?: string | null, back_traits?: string | null, customization_change?: string | null, customization_text?: string | null, taboo_text_change?: string | null, taboo_original_text?: string | null, taboo_original_back_text?: string | null }>, linked_card?: { __typename?: 'all_card', id: string, code: string, cost?: number | null, clues?: number | null, doom?: number | null, stage?: number | null, illustrator?: string | null, double_sided?: boolean | null, deck_limit?: number | null, encounter_code?: string | null, encounter_position?: number | null, exceptional?: boolean | null, exile?: boolean | null, faction_code: string, health?: number | null, health_per_investigator?: boolean | null, investigator_id?: string | null, is_unique?: boolean | null, myriad?: boolean | null, pack_code: string, pack_position: number, permanent?: boolean | null, position: number, quantity: number, real_flavor?: string | null, real_name: string, real_pack_name: string, real_slot?: string | null, real_subname?: string | null, real_text?: string | null, real_traits?: string | null, real_back_name?: string | null, real_back_traits?: string | null, real_back_subname?: string | null, real_back_text?: string | null, real_back_flavor?: string | null, real_encounter_set_name?: string | null, sanity?: number | null, skill_agility?: number | null, skill_combat?: number | null, skill_intellect?: number | null, skill_willpower?: number | null, skill_wild?: number | null, subtype_code?: string | null, type_code: Card_Type_Code_Enum, victory?: number | null, shroud?: number | null, back_link_id?: string | null, enemy_horror?: number | null, enemy_damage?: number | null, enemy_evade?: number | null, enemy_fight?: number | null, hidden?: boolean | null, deck_options?: any | null, simple_deck_requirements?: any | null, side_deck_options?: any | null, simple_side_deck_requirements?: any | null, restrictions?: any | null, imageurl?: string | null, backimageurl?: string | null, thumbnail_url?: string | null, uuid?: string | null, faction2_code?: string | null, faction3_code?: string | null, xp?: number | null, version: number, alternate_required_code?: string | null, clues_fixed?: boolean | null, errata_date?: string | null, alternate_of_code?: string | null, duplicate_of_code?: string | null, reprint_of_code?: string | null, spoiler?: boolean | null, vengeance?: number | null, customization_options?: any | null, taboo_set_id?: number | null, taboo_xp?: number | null, real_customization_text?: string | null, real_customization_change?: string | null, real_taboo_text_change?: string | null, real_taboo_original_text?: string | null, real_taboo_original_back_text?: string | null, preview?: boolean | null, official: boolean, taboo_placeholder?: boolean | null, gender?: Gender_Enum | null, alt_art_investigator?: boolean | null, tags?: any | null, translations: Array<{ __typename?: 'all_card_text', flavor?: string | null, name: string, slot?: string | null, subname?: string | null, text?: string | null, traits?: string | null, back_flavor?: string | null, back_text?: string | null, back_name?: string | null, back_subname?: string | null, back_traits?: string | null, customization_change?: string | null, customization_text?: string | null, taboo_text_change?: string | null, taboo_original_text?: string | null, taboo_original_back_text?: string | null }> } | null }>, all_card_updated: Array<{ __typename?: 'all_card_updated_by_version', translation_updated_at: any, cards_updated_at: any, card_count: number }> };
 
 export type GetCardFaqQueryVariables = Exact<{
   code: Scalars['String']['input'];
@@ -52662,6 +52800,14 @@ export type GetCardFaqQueryVariables = Exact<{
 
 
 export type GetCardFaqQuery = { __typename?: 'query_root', faq_by_pk?: { __typename?: 'faq', code: string, text: string, faq_texts: Array<{ __typename?: 'faq_text', code: string, locale: string, text: string }> } | null };
+
+export type GetCustomContentInfoQueryVariables = Exact<{
+  packs: Array<Scalars['String']['input']> | Scalars['String']['input'];
+  encounterSets: Array<Scalars['String']['input']> | Scalars['String']['input'];
+}>;
+
+
+export type GetCustomContentInfoQuery = { __typename?: 'query_root', pack: Array<{ __typename?: 'pack', code: string, icon_url?: string | null, uuid?: string | null }>, card_encounter_set: Array<{ __typename?: 'card_encounter_set', code: string, icon_url?: string | null, uuid?: string | null }> };
 
 export type UploadChaosBagResultsMutationVariables = Exact<{
   id: Scalars['Int']['input'];
@@ -52775,7 +52921,8 @@ export type CreateCampaignMutation = { __typename?: 'mutation_root', createCampa
 
 export type UploadLocalCampaignDeckMutationVariables = Exact<{
   localDeckId: Scalars['String']['input'];
-  arkhamDbId: Scalars['Int']['input'];
+  arkhamDbId?: InputMaybe<Scalars['Int']['input']>;
+  arkhamBuildId?: InputMaybe<Scalars['String']['input']>;
 }>;
 
 
@@ -52801,12 +52948,14 @@ export type UploadNewCampaignMutationVariables = Exact<{
 }>;
 
 
-export type UploadNewCampaignMutation = { __typename?: 'mutation_root', insert_guide_input?: { __typename?: 'guide_input_mutation_response', affected_rows: number, returning: Array<{ __typename?: 'guide_input', id: string, campaign_id: number, scenario?: string | null, step?: string | null, payload?: any | null, created_at: any, inserted_idx?: number | null }> } | null, insert_guide_achievement?: { __typename?: 'guide_achievement_mutation_response', affected_rows: number } | null, insert_investigator_data?: { __typename?: 'investigator_data_mutation_response', affected_rows: number } | null, insert_campaign_investigator?: { __typename?: 'campaign_investigator_mutation_response', affected_rows: number } | null, update_campaign_by_pk?: { __typename?: 'campaign', id: number, updated_at: any, uuid: string, name?: string | null, deleted?: boolean | null, cycleCode?: string | null, standaloneId?: any | null, difficulty?: string | null, campaignNotes?: any | null, chaosBag?: any | null, showInterludes?: boolean | null, scenarioResults?: any | null, weaknessSet?: any | null, guided?: boolean | null, guide_version?: number | null, tarot_reading?: any | null, archived?: boolean | null, owner_id: string, link_a_campaign?: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null, standaloneId?: any | null, difficulty?: string | null, scenarioResults?: any | null, guided?: boolean | null, archived?: boolean | null, owner_id: string, updated_at: any, latest_decks: Array<{ __typename?: 'latest_decks', deck?: { __typename?: 'campaign_deck', investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null }>, investigators: Array<{ __typename?: 'campaign_investigator', id?: string | null, investigator: string, printing?: string | null }>, investigator_data: Array<{ __typename?: 'investigator_data', id?: string | null, campaign_id: number, investigator: string, mental?: number | null, physical?: number | null, insane?: boolean | null, killed?: boolean | null, storyAssets?: any | null }> } | null, link_b_campaign?: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null, standaloneId?: any | null, difficulty?: string | null, scenarioResults?: any | null, guided?: boolean | null, archived?: boolean | null, owner_id: string, updated_at: any, latest_decks: Array<{ __typename?: 'latest_decks', deck?: { __typename?: 'campaign_deck', investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null }>, investigators: Array<{ __typename?: 'campaign_investigator', id?: string | null, investigator: string, printing?: string | null }>, investigator_data: Array<{ __typename?: 'investigator_data', id?: string | null, campaign_id: number, investigator: string, mental?: number | null, physical?: number | null, insane?: boolean | null, killed?: boolean | null, storyAssets?: any | null }> } | null, campaign_guide?: { __typename?: 'campaign_guide', id?: number | null, uuid?: string | null, updated_at?: any | null, guide_inputs: Array<{ __typename?: 'guide_input', id: string, campaign_id: number, step?: string | null, scenario?: string | null, type: string, payload?: any | null }>, guide_achievements: Array<{ __typename?: 'guide_achievement', id: string, campaign_id: number, type: string, value?: number | null, bool_value?: boolean | null }> } | null, investigators: Array<{ __typename?: 'campaign_investigator', id?: string | null, investigator: string, printing?: string | null }>, investigator_data: Array<{ __typename?: 'investigator_data', spentXp?: number | null, addedCards?: any | null, ignoreStoryAssets?: any | null, removedCards?: any | null, cardCounts?: any | null, specialXp?: any | null, availableXp?: number | null, id?: string | null, campaign_id: number, investigator: string, mental?: number | null, physical?: number | null, insane?: boolean | null, killed?: boolean | null, storyAssets?: any | null }>, latest_decks: Array<{ __typename?: 'latest_decks', deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null } | null }>, linked_campaign?: { __typename?: 'campaign', id: number, uuid: string } | null } | null };
+export type UploadNewCampaignMutation = { __typename?: 'mutation_root', insert_guide_input?: { __typename?: 'guide_input_mutation_response', affected_rows: number, returning: Array<{ __typename?: 'guide_input', id: string, campaign_id: number, scenario?: string | null, step?: string | null, payload?: any | null, created_at: any, inserted_idx?: number | null }> } | null, insert_guide_achievement?: { __typename?: 'guide_achievement_mutation_response', affected_rows: number } | null, insert_investigator_data?: { __typename?: 'investigator_data_mutation_response', affected_rows: number } | null, insert_campaign_investigator?: { __typename?: 'campaign_investigator_mutation_response', affected_rows: number } | null, update_campaign_by_pk?: { __typename?: 'campaign', id: number, updated_at: any, uuid: string, name?: string | null, deleted?: boolean | null, cycleCode?: string | null, standaloneId?: any | null, difficulty?: string | null, campaignNotes?: any | null, chaosBag?: any | null, showInterludes?: boolean | null, scenarioResults?: any | null, weaknessSet?: any | null, guided?: boolean | null, guide_version?: number | null, tarot_reading?: any | null, archived?: boolean | null, owner_id: string, link_a_campaign?: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null, standaloneId?: any | null, difficulty?: string | null, scenarioResults?: any | null, guided?: boolean | null, archived?: boolean | null, owner_id: string, updated_at: any, latest_decks: Array<{ __typename?: 'latest_decks', deck?: { __typename?: 'campaign_deck', investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null }>, investigators: Array<{ __typename?: 'campaign_investigator', id?: string | null, investigator: string, printing?: string | null }>, investigator_data: Array<{ __typename?: 'investigator_data', id?: string | null, campaign_id: number, investigator: string, mental?: number | null, physical?: number | null, insane?: boolean | null, killed?: boolean | null, storyAssets?: any | null }> } | null, link_b_campaign?: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null, standaloneId?: any | null, difficulty?: string | null, scenarioResults?: any | null, guided?: boolean | null, archived?: boolean | null, owner_id: string, updated_at: any, latest_decks: Array<{ __typename?: 'latest_decks', deck?: { __typename?: 'campaign_deck', investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null }>, investigators: Array<{ __typename?: 'campaign_investigator', id?: string | null, investigator: string, printing?: string | null }>, investigator_data: Array<{ __typename?: 'investigator_data', id?: string | null, campaign_id: number, investigator: string, mental?: number | null, physical?: number | null, insane?: boolean | null, killed?: boolean | null, storyAssets?: any | null }> } | null, campaign_guide?: { __typename?: 'campaign_guide', id?: number | null, uuid?: string | null, updated_at?: any | null, guide_inputs: Array<{ __typename?: 'guide_input', id: string, campaign_id: number, step?: string | null, scenario?: string | null, type: string, payload?: any | null }>, guide_achievements: Array<{ __typename?: 'guide_achievement', id: string, campaign_id: number, type: string, value?: number | null, bool_value?: boolean | null }> } | null, investigators: Array<{ __typename?: 'campaign_investigator', id?: string | null, investigator: string, printing?: string | null }>, investigator_data: Array<{ __typename?: 'investigator_data', spentXp?: number | null, addedCards?: any | null, ignoreStoryAssets?: any | null, removedCards?: any | null, cardCounts?: any | null, specialXp?: any | null, availableXp?: number | null, id?: string | null, campaign_id: number, investigator: string, mental?: number | null, physical?: number | null, insane?: boolean | null, killed?: boolean | null, storyAssets?: any | null }>, latest_decks: Array<{ __typename?: 'latest_decks', deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null } | null }>, linked_campaign?: { __typename?: 'campaign', id: number, uuid: string } | null } | null };
 
 export type InsertNewDeckMutationVariables = Exact<{
   arkhamdb_id?: InputMaybe<Scalars['Int']['input']>;
+  arkhambuild_id?: InputMaybe<Scalars['String']['input']>;
   local_uuid?: InputMaybe<Scalars['String']['input']>;
   arkhamdb_user?: InputMaybe<Scalars['Int']['input']>;
+  arkhambuild_user?: InputMaybe<Scalars['String']['input']>;
   campaign_id: Scalars['Int']['input'];
   investigator: Scalars['String']['input'];
   content: Scalars['jsonb']['input'];
@@ -52815,7 +52964,7 @@ export type InsertNewDeckMutationVariables = Exact<{
 }>;
 
 
-export type InsertNewDeckMutation = { __typename?: 'mutation_root', insert_campaign_deck_one?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null } | null };
+export type InsertNewDeckMutation = { __typename?: 'mutation_root', insert_campaign_deck_one?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null } | null };
 
 export type InsertNextLocalDeckMutationVariables = Exact<{
   previous_local_uuid?: InputMaybe<Scalars['String']['input']>;
@@ -52828,7 +52977,7 @@ export type InsertNextLocalDeckMutationVariables = Exact<{
 }>;
 
 
-export type InsertNextLocalDeckMutation = { __typename?: 'mutation_root', insert_campaign_deck_one?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number, previous_deck?: { __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null } | null };
+export type InsertNextLocalDeckMutation = { __typename?: 'mutation_root', insert_campaign_deck_one?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, previous_deck?: { __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null } | null };
 
 export type InsertNextArkhamDbDeckMutationVariables = Exact<{
   previous_arkhamdb_id: Scalars['Int']['input'];
@@ -52842,7 +52991,56 @@ export type InsertNextArkhamDbDeckMutationVariables = Exact<{
 }>;
 
 
-export type InsertNextArkhamDbDeckMutation = { __typename?: 'mutation_root', insert_campaign_deck_one?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number, previous_deck?: { __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null } | null };
+export type InsertNextArkhamDbDeckMutation = { __typename?: 'mutation_root', insert_campaign_deck_one?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, previous_deck?: { __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null } | null };
+
+export type InsertNextArkhamBuildDeckMutationVariables = Exact<{
+  previous_arkhambuild_id: Scalars['String']['input'];
+  arkhambuild_id: Scalars['String']['input'];
+  arkhambuild_user?: InputMaybe<Scalars['String']['input']>;
+  campaign_id: Scalars['Int']['input'];
+  investigator: Scalars['String']['input'];
+  content: Scalars['jsonb']['input'];
+  content_hash: Scalars['String']['input'];
+  userId: Scalars['String']['input'];
+}>;
+
+
+export type InsertNextArkhamBuildDeckMutation = { __typename?: 'mutation_root', insert_campaign_deck_one?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, previous_deck?: { __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null } | null };
+
+export type UpdateArkhamBuildDeckMutationVariables = Exact<{
+  arkhambuild_id: Scalars['String']['input'];
+  campaign_id: Scalars['Int']['input'];
+  content: Scalars['jsonb']['input'];
+  content_hash: Scalars['String']['input'];
+  arkhambuild_user?: InputMaybe<Scalars['String']['input']>;
+}>;
+
+
+export type UpdateArkhamBuildDeckMutation = { __typename?: 'mutation_root', update_campaign_deck?: { __typename?: 'campaign_deck_mutation_response', affected_rows: number, returning: Array<{ __typename?: 'campaign_deck', content?: any | null, content_hash?: string | null, arkhambuild_user?: string | null, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number }> } | null };
+
+export type DeleteAllArkhamBuildDecksMutationVariables = Exact<{
+  arkhambuild_id: Scalars['String']['input'];
+  campaign_id: Scalars['Int']['input'];
+}>;
+
+
+export type DeleteAllArkhamBuildDecksMutation = { __typename?: 'mutation_root', delete_campaign_deck?: { __typename?: 'campaign_deck_mutation_response', affected_rows: number, returning: Array<{ __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number }> } | null };
+
+export type DeleteArkhamBuildDeckMutationVariables = Exact<{
+  arkhambuild_id: Scalars['String']['input'];
+  campaign_id: Scalars['Int']['input'];
+}>;
+
+
+export type DeleteArkhamBuildDeckMutation = { __typename?: 'mutation_root', update_campaign_deck?: { __typename?: 'campaign_deck_mutation_response', returning: Array<{ __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null }> } | null, delete_campaign_deck?: { __typename?: 'campaign_deck_mutation_response', affected_rows: number, returning: Array<{ __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null } | null }> } | null };
+
+export type GetLatestArkhamBuildDeckQueryVariables = Exact<{
+  campaign_id: Scalars['Int']['input'];
+  arkhambuild_id: Scalars['String']['input'];
+}>;
+
+
+export type GetLatestArkhamBuildDeckQuery = { __typename?: 'query_root', campaign_deck: Array<{ __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null }> };
 
 export type UpdateArkhamDbDeckMutationVariables = Exact<{
   arkhamdb_id: Scalars['Int']['input'];
@@ -52853,7 +53051,7 @@ export type UpdateArkhamDbDeckMutationVariables = Exact<{
 }>;
 
 
-export type UpdateArkhamDbDeckMutation = { __typename?: 'mutation_root', update_campaign_deck?: { __typename?: 'campaign_deck_mutation_response', affected_rows: number, returning: Array<{ __typename?: 'campaign_deck', content?: any | null, content_hash?: string | null, arkhamdb_user?: number | null, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number }> } | null };
+export type UpdateArkhamDbDeckMutation = { __typename?: 'mutation_root', update_campaign_deck?: { __typename?: 'campaign_deck_mutation_response', affected_rows: number, returning: Array<{ __typename?: 'campaign_deck', content?: any | null, content_hash?: string | null, arkhamdb_user?: number | null, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number }> } | null };
 
 export type UpdateLocalDeckMutationVariables = Exact<{
   local_uuid: Scalars['String']['input'];
@@ -52863,7 +53061,7 @@ export type UpdateLocalDeckMutationVariables = Exact<{
 }>;
 
 
-export type UpdateLocalDeckMutation = { __typename?: 'mutation_root', update_campaign_deck?: { __typename?: 'campaign_deck_mutation_response', affected_rows: number, returning: Array<{ __typename?: 'campaign_deck', content?: any | null, content_hash?: string | null, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number }> } | null };
+export type UpdateLocalDeckMutation = { __typename?: 'mutation_root', update_campaign_deck?: { __typename?: 'campaign_deck_mutation_response', affected_rows: number, returning: Array<{ __typename?: 'campaign_deck', content?: any | null, content_hash?: string | null, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number }> } | null };
 
 export type DeleteAllLocalDecksMutationVariables = Exact<{
   local_uuid: Scalars['String']['input'];
@@ -52871,7 +53069,7 @@ export type DeleteAllLocalDecksMutationVariables = Exact<{
 }>;
 
 
-export type DeleteAllLocalDecksMutation = { __typename?: 'mutation_root', delete_campaign_deck?: { __typename?: 'campaign_deck_mutation_response', affected_rows: number, returning: Array<{ __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number }> } | null };
+export type DeleteAllLocalDecksMutation = { __typename?: 'mutation_root', delete_campaign_deck?: { __typename?: 'campaign_deck_mutation_response', affected_rows: number, returning: Array<{ __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number }> } | null };
 
 export type DeleteAllArkhamDbDecksMutationVariables = Exact<{
   arkhamdb_id: Scalars['Int']['input'];
@@ -52879,7 +53077,7 @@ export type DeleteAllArkhamDbDecksMutationVariables = Exact<{
 }>;
 
 
-export type DeleteAllArkhamDbDecksMutation = { __typename?: 'mutation_root', delete_campaign_deck?: { __typename?: 'campaign_deck_mutation_response', affected_rows: number, returning: Array<{ __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number }> } | null };
+export type DeleteAllArkhamDbDecksMutation = { __typename?: 'mutation_root', delete_campaign_deck?: { __typename?: 'campaign_deck_mutation_response', affected_rows: number, returning: Array<{ __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number }> } | null };
 
 export type DeleteLocalDeckMutationVariables = Exact<{
   local_uuid: Scalars['String']['input'];
@@ -52887,7 +53085,7 @@ export type DeleteLocalDeckMutationVariables = Exact<{
 }>;
 
 
-export type DeleteLocalDeckMutation = { __typename?: 'mutation_root', update_campaign_deck?: { __typename?: 'campaign_deck_mutation_response', returning: Array<{ __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null }> } | null, delete_campaign_deck?: { __typename?: 'campaign_deck_mutation_response', affected_rows: number, returning: Array<{ __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null } | null }> } | null };
+export type DeleteLocalDeckMutation = { __typename?: 'mutation_root', update_campaign_deck?: { __typename?: 'campaign_deck_mutation_response', returning: Array<{ __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null }> } | null, delete_campaign_deck?: { __typename?: 'campaign_deck_mutation_response', affected_rows: number, returning: Array<{ __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null } | null }> } | null };
 
 export type DeleteArkhamDbDeckMutationVariables = Exact<{
   arkhamdb_id: Scalars['Int']['input'];
@@ -52895,14 +53093,14 @@ export type DeleteArkhamDbDeckMutationVariables = Exact<{
 }>;
 
 
-export type DeleteArkhamDbDeckMutation = { __typename?: 'mutation_root', update_campaign_deck?: { __typename?: 'campaign_deck_mutation_response', returning: Array<{ __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null }> } | null, delete_campaign_deck?: { __typename?: 'campaign_deck_mutation_response', affected_rows: number, returning: Array<{ __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null } | null }> } | null };
+export type DeleteArkhamDbDeckMutation = { __typename?: 'mutation_root', update_campaign_deck?: { __typename?: 'campaign_deck_mutation_response', returning: Array<{ __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null }> } | null, delete_campaign_deck?: { __typename?: 'campaign_deck_mutation_response', affected_rows: number, returning: Array<{ __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null } | null }> } | null };
 
 export type GetMyDecksQueryVariables = Exact<{
   userId: Scalars['String']['input'];
 }>;
 
 
-export type GetMyDecksQuery = { __typename?: 'query_root', users_by_pk?: { __typename?: 'users', id: string, decks: Array<{ __typename?: 'latest_decks', deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null } | null }>, all_decks: Array<{ __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number, campaign: { __typename?: 'campaign', id: number, uuid: string }, next_deck?: { __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null, previous_deck?: { __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null }> } | null };
+export type GetMyDecksQuery = { __typename?: 'query_root', users_by_pk?: { __typename?: 'users', id: string, decks: Array<{ __typename?: 'latest_decks', deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null } | null }>, all_decks: Array<{ __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, campaign: { __typename?: 'campaign', id: number, uuid: string }, next_deck?: { __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null, previous_deck?: { __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null }> } | null };
 
 export type GetLatestLocalDeckQueryVariables = Exact<{
   campaign_id: Scalars['Int']['input'];
@@ -52910,7 +53108,7 @@ export type GetLatestLocalDeckQueryVariables = Exact<{
 }>;
 
 
-export type GetLatestLocalDeckQuery = { __typename?: 'query_root', campaign_deck: Array<{ __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null }> };
+export type GetLatestLocalDeckQuery = { __typename?: 'query_root', campaign_deck: Array<{ __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null }> };
 
 export type GetLatestArkhamDbDeckQueryVariables = Exact<{
   campaign_id: Scalars['Int']['input'];
@@ -52918,14 +53116,14 @@ export type GetLatestArkhamDbDeckQueryVariables = Exact<{
 }>;
 
 
-export type GetLatestArkhamDbDeckQuery = { __typename?: 'query_root', campaign_deck: Array<{ __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null }> };
+export type GetLatestArkhamDbDeckQuery = { __typename?: 'query_root', campaign_deck: Array<{ __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null }> };
 
 export type GetLatestDeckQueryVariables = Exact<{
   deckId: Scalars['Int']['input'];
 }>;
 
 
-export type GetLatestDeckQuery = { __typename?: 'query_root', campaign_deck_by_pk?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null } | null };
+export type GetLatestDeckQuery = { __typename?: 'query_root', campaign_deck_by_pk?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null } | null };
 
 export type GetDeckHistoryQueryVariables = Exact<{
   campaign_id: Scalars['Int']['input'];
@@ -52933,7 +53131,7 @@ export type GetDeckHistoryQueryVariables = Exact<{
 }>;
 
 
-export type GetDeckHistoryQuery = { __typename?: 'query_root', campaign_deck: Array<{ __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, next_deck?: { __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null, previous_deck?: { __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null }> };
+export type GetDeckHistoryQuery = { __typename?: 'query_root', campaign_deck: Array<{ __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, next_deck?: { __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null, previous_deck?: { __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null }> };
 
 export type TabooSetFragment = { __typename?: 'taboo_set', id: number, name?: string | null, code: string, active: boolean, date: string, card_count: number, current: boolean };
 
@@ -52943,7 +53141,7 @@ export type PackFragment = { __typename?: 'pack', code: string, cycle_code: stri
 
 export type CycleFragment = { __typename?: 'cycle', code: string, real_name: string, position: number, official: boolean };
 
-export type SingleCardFragment = { __typename?: 'all_card', id: string, code: string, cost?: number | null, clues?: number | null, doom?: number | null, stage?: number | null, illustrator?: string | null, double_sided?: boolean | null, deck_limit?: number | null, encounter_code?: string | null, encounter_position?: number | null, exceptional?: boolean | null, exile?: boolean | null, faction_code: string, health?: number | null, health_per_investigator?: boolean | null, investigator_id?: string | null, is_unique?: boolean | null, myriad?: boolean | null, pack_code: string, pack_position: number, permanent?: boolean | null, position: number, quantity: number, real_flavor?: string | null, real_name: string, real_pack_name: string, real_slot?: string | null, real_subname?: string | null, real_text?: string | null, real_traits?: string | null, real_back_name?: string | null, real_back_traits?: string | null, real_back_subname?: string | null, real_back_text?: string | null, real_back_flavor?: string | null, real_encounter_set_name?: string | null, sanity?: number | null, skill_agility?: number | null, skill_combat?: number | null, skill_intellect?: number | null, skill_willpower?: number | null, skill_wild?: number | null, subtype_code?: string | null, type_code: Card_Type_Code_Enum, victory?: number | null, shroud?: number | null, back_link_id?: string | null, enemy_horror?: number | null, enemy_damage?: number | null, enemy_evade?: number | null, enemy_fight?: number | null, hidden?: boolean | null, deck_options?: any | null, simple_deck_requirements?: any | null, side_deck_options?: any | null, simple_side_deck_requirements?: any | null, restrictions?: any | null, imageurl?: string | null, backimageurl?: string | null, faction2_code?: string | null, faction3_code?: string | null, xp?: number | null, version: number, alternate_required_code?: string | null, clues_fixed?: boolean | null, errata_date?: string | null, alternate_of_code?: string | null, duplicate_of_code?: string | null, reprint_of_code?: string | null, spoiler?: boolean | null, vengeance?: number | null, customization_options?: any | null, taboo_set_id?: number | null, taboo_xp?: number | null, real_customization_text?: string | null, real_customization_change?: string | null, real_taboo_text_change?: string | null, real_taboo_original_text?: string | null, real_taboo_original_back_text?: string | null, preview?: boolean | null, official: boolean, taboo_placeholder?: boolean | null, gender?: Gender_Enum | null, alt_art_investigator?: boolean | null, tags?: any | null };
+export type SingleCardFragment = { __typename?: 'all_card', id: string, code: string, cost?: number | null, clues?: number | null, doom?: number | null, stage?: number | null, illustrator?: string | null, double_sided?: boolean | null, deck_limit?: number | null, encounter_code?: string | null, encounter_position?: number | null, exceptional?: boolean | null, exile?: boolean | null, faction_code: string, health?: number | null, health_per_investigator?: boolean | null, investigator_id?: string | null, is_unique?: boolean | null, myriad?: boolean | null, pack_code: string, pack_position: number, permanent?: boolean | null, position: number, quantity: number, real_flavor?: string | null, real_name: string, real_pack_name: string, real_slot?: string | null, real_subname?: string | null, real_text?: string | null, real_traits?: string | null, real_back_name?: string | null, real_back_traits?: string | null, real_back_subname?: string | null, real_back_text?: string | null, real_back_flavor?: string | null, real_encounter_set_name?: string | null, sanity?: number | null, skill_agility?: number | null, skill_combat?: number | null, skill_intellect?: number | null, skill_willpower?: number | null, skill_wild?: number | null, subtype_code?: string | null, type_code: Card_Type_Code_Enum, victory?: number | null, shroud?: number | null, back_link_id?: string | null, enemy_horror?: number | null, enemy_damage?: number | null, enemy_evade?: number | null, enemy_fight?: number | null, hidden?: boolean | null, deck_options?: any | null, simple_deck_requirements?: any | null, side_deck_options?: any | null, simple_side_deck_requirements?: any | null, restrictions?: any | null, imageurl?: string | null, backimageurl?: string | null, thumbnail_url?: string | null, uuid?: string | null, faction2_code?: string | null, faction3_code?: string | null, xp?: number | null, version: number, alternate_required_code?: string | null, clues_fixed?: boolean | null, errata_date?: string | null, alternate_of_code?: string | null, duplicate_of_code?: string | null, reprint_of_code?: string | null, spoiler?: boolean | null, vengeance?: number | null, customization_options?: any | null, taboo_set_id?: number | null, taboo_xp?: number | null, real_customization_text?: string | null, real_customization_change?: string | null, real_taboo_text_change?: string | null, real_taboo_original_text?: string | null, real_taboo_original_back_text?: string | null, preview?: boolean | null, official: boolean, taboo_placeholder?: boolean | null, gender?: Gender_Enum | null, alt_art_investigator?: boolean | null, tags?: any | null };
 
 export type CoreCardTextFragment = { __typename?: 'all_card_text', flavor?: string | null, name: string, slot?: string | null, subname?: string | null, text?: string | null, traits?: string | null, back_flavor?: string | null, back_text?: string | null, back_name?: string | null, back_subname?: string | null, back_traits?: string | null, customization_change?: string | null, customization_text?: string | null, taboo_text_change?: string | null, taboo_original_text?: string | null, taboo_original_back_text?: string | null };
 
@@ -52953,19 +53151,19 @@ export type GuideInputFragment = { __typename?: 'guide_input', id: string, campa
 
 export type GuideAchievementFragment = { __typename?: 'guide_achievement', id: string, campaign_id: number, type: string, value?: number | null, bool_value?: boolean | null };
 
-export type IdDeckFragment = { __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number };
+export type IdDeckFragment = { __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number };
 
 export type FullChaosBagResultFragment = { __typename?: 'chaos_bag_result', id: number, bless: number, curse: number, drawn: any, sealed: any, totalDrawn?: number | null, tarot?: Chaos_Bag_Tarot_Mode_Enum | null, difficulty?: Campaign_Difficulty_Enum | null, history: any };
 
-export type MiniDeckFragment = { __typename?: 'campaign_deck', investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number };
+export type MiniDeckFragment = { __typename?: 'campaign_deck', investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number };
 
-export type BasicDeckFragment = { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number };
+export type BasicDeckFragment = { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number };
 
-export type AllDeckFragment = { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number, campaign: { __typename?: 'campaign', id: number, uuid: string }, next_deck?: { __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null, previous_deck?: { __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null };
+export type AllDeckFragment = { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, campaign: { __typename?: 'campaign', id: number, uuid: string }, next_deck?: { __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null, previous_deck?: { __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null };
 
-export type HistoryDeckFragment = { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, next_deck?: { __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null, previous_deck?: { __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null };
+export type HistoryDeckFragment = { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, next_deck?: { __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null, previous_deck?: { __typename?: 'campaign_deck', id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null };
 
-export type LatestDeckFragment = { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null };
+export type LatestDeckFragment = { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null };
 
 export type MiniInvestigatorDataFragment = { __typename?: 'investigator_data', id?: string | null, campaign_id: number, investigator: string, mental?: number | null, physical?: number | null, insane?: boolean | null, killed?: boolean | null, storyAssets?: any | null };
 
@@ -52973,9 +53171,9 @@ export type FullGuideInvestigatorDataFragment = { __typename?: 'investigator_dat
 
 export type FullInvestigatorDataFragment = { __typename?: 'investigator_data', spentXp?: number | null, addedCards?: any | null, ignoreStoryAssets?: any | null, removedCards?: any | null, cardCounts?: any | null, specialXp?: any | null, availableXp?: number | null, id?: string | null, campaign_id: number, investigator: string, mental?: number | null, physical?: number | null, insane?: boolean | null, killed?: boolean | null, storyAssets?: any | null };
 
-export type MiniCampaignFragment = { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null, standaloneId?: any | null, difficulty?: string | null, scenarioResults?: any | null, guided?: boolean | null, archived?: boolean | null, owner_id: string, updated_at: any, latest_decks: Array<{ __typename?: 'latest_decks', deck?: { __typename?: 'campaign_deck', investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null }>, investigators: Array<{ __typename?: 'campaign_investigator', id?: string | null, investigator: string, printing?: string | null }>, investigator_data: Array<{ __typename?: 'investigator_data', id?: string | null, campaign_id: number, investigator: string, mental?: number | null, physical?: number | null, insane?: boolean | null, killed?: boolean | null, storyAssets?: any | null }> };
+export type MiniCampaignFragment = { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null, standaloneId?: any | null, difficulty?: string | null, scenarioResults?: any | null, guided?: boolean | null, archived?: boolean | null, owner_id: string, updated_at: any, latest_decks: Array<{ __typename?: 'latest_decks', deck?: { __typename?: 'campaign_deck', investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null }>, investigators: Array<{ __typename?: 'campaign_investigator', id?: string | null, investigator: string, printing?: string | null }>, investigator_data: Array<{ __typename?: 'investigator_data', id?: string | null, campaign_id: number, investigator: string, mental?: number | null, physical?: number | null, insane?: boolean | null, killed?: boolean | null, storyAssets?: any | null }> };
 
-export type FullCampaignFragment = { __typename?: 'campaign', id: number, updated_at: any, uuid: string, name?: string | null, deleted?: boolean | null, cycleCode?: string | null, standaloneId?: any | null, difficulty?: string | null, campaignNotes?: any | null, chaosBag?: any | null, showInterludes?: boolean | null, scenarioResults?: any | null, weaknessSet?: any | null, guided?: boolean | null, guide_version?: number | null, tarot_reading?: any | null, archived?: boolean | null, owner_id: string, investigators: Array<{ __typename?: 'campaign_investigator', id?: string | null, investigator: string, printing?: string | null }>, investigator_data: Array<{ __typename?: 'investigator_data', spentXp?: number | null, addedCards?: any | null, ignoreStoryAssets?: any | null, removedCards?: any | null, cardCounts?: any | null, specialXp?: any | null, availableXp?: number | null, id?: string | null, campaign_id: number, investigator: string, mental?: number | null, physical?: number | null, insane?: boolean | null, killed?: boolean | null, storyAssets?: any | null }>, latest_decks: Array<{ __typename?: 'latest_decks', deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null } | null }>, link_a_campaign?: { __typename?: 'campaign', id: number, uuid: string } | null, link_b_campaign?: { __typename?: 'campaign', id: number, uuid: string } | null, linked_campaign?: { __typename?: 'campaign', id: number, uuid: string } | null };
+export type FullCampaignFragment = { __typename?: 'campaign', id: number, updated_at: any, uuid: string, name?: string | null, deleted?: boolean | null, cycleCode?: string | null, standaloneId?: any | null, difficulty?: string | null, campaignNotes?: any | null, chaosBag?: any | null, showInterludes?: boolean | null, scenarioResults?: any | null, weaknessSet?: any | null, guided?: boolean | null, guide_version?: number | null, tarot_reading?: any | null, archived?: boolean | null, owner_id: string, investigators: Array<{ __typename?: 'campaign_investigator', id?: string | null, investigator: string, printing?: string | null }>, investigator_data: Array<{ __typename?: 'investigator_data', spentXp?: number | null, addedCards?: any | null, ignoreStoryAssets?: any | null, removedCards?: any | null, cardCounts?: any | null, specialXp?: any | null, availableXp?: number | null, id?: string | null, campaign_id: number, investigator: string, mental?: number | null, physical?: number | null, insane?: boolean | null, killed?: boolean | null, storyAssets?: any | null }>, latest_decks: Array<{ __typename?: 'latest_decks', deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null } | null }>, link_a_campaign?: { __typename?: 'campaign', id: number, uuid: string } | null, link_b_campaign?: { __typename?: 'campaign', id: number, uuid: string } | null, linked_campaign?: { __typename?: 'campaign', id: number, uuid: string } | null };
 
 export type FullCampaignGuideStateFragment = { __typename?: 'campaign_guide', id?: number | null, uuid?: string | null, updated_at?: any | null, guide_inputs: Array<{ __typename?: 'guide_input', id: string, campaign_id: number, step?: string | null, scenario?: string | null, type: string, payload?: any | null }>, guide_achievements: Array<{ __typename?: 'guide_achievement', id: string, campaign_id: number, type: string, value?: number | null, bool_value?: boolean | null }> };
 
@@ -52984,14 +53182,14 @@ export type GetMyCampaignsQueryVariables = Exact<{
 }>;
 
 
-export type GetMyCampaignsQuery = { __typename?: 'query_root', users_by_pk?: { __typename?: 'users', id: string, campaigns: Array<{ __typename?: 'user_campaigns', campaign?: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null, standaloneId?: any | null, difficulty?: string | null, scenarioResults?: any | null, guided?: boolean | null, archived?: boolean | null, owner_id: string, updated_at: any, link_a_campaign?: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null, standaloneId?: any | null, difficulty?: string | null, scenarioResults?: any | null, guided?: boolean | null, archived?: boolean | null, owner_id: string, updated_at: any, latest_decks: Array<{ __typename?: 'latest_decks', deck?: { __typename?: 'campaign_deck', investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null }>, investigators: Array<{ __typename?: 'campaign_investigator', id?: string | null, investigator: string, printing?: string | null }>, investigator_data: Array<{ __typename?: 'investigator_data', id?: string | null, campaign_id: number, investigator: string, mental?: number | null, physical?: number | null, insane?: boolean | null, killed?: boolean | null, storyAssets?: any | null }> } | null, link_b_campaign?: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null, standaloneId?: any | null, difficulty?: string | null, scenarioResults?: any | null, guided?: boolean | null, archived?: boolean | null, owner_id: string, updated_at: any, latest_decks: Array<{ __typename?: 'latest_decks', deck?: { __typename?: 'campaign_deck', investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null }>, investigators: Array<{ __typename?: 'campaign_investigator', id?: string | null, investigator: string, printing?: string | null }>, investigator_data: Array<{ __typename?: 'investigator_data', id?: string | null, campaign_id: number, investigator: string, mental?: number | null, physical?: number | null, insane?: boolean | null, killed?: boolean | null, storyAssets?: any | null }> } | null, latest_decks: Array<{ __typename?: 'latest_decks', deck?: { __typename?: 'campaign_deck', investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null }>, investigators: Array<{ __typename?: 'campaign_investigator', id?: string | null, investigator: string, printing?: string | null }>, investigator_data: Array<{ __typename?: 'investigator_data', id?: string | null, campaign_id: number, investigator: string, mental?: number | null, physical?: number | null, insane?: boolean | null, killed?: boolean | null, storyAssets?: any | null }> } | null }> } | null };
+export type GetMyCampaignsQuery = { __typename?: 'query_root', users_by_pk?: { __typename?: 'users', id: string, campaigns: Array<{ __typename?: 'user_campaigns', campaign?: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null, standaloneId?: any | null, difficulty?: string | null, scenarioResults?: any | null, guided?: boolean | null, archived?: boolean | null, owner_id: string, updated_at: any, link_a_campaign?: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null, standaloneId?: any | null, difficulty?: string | null, scenarioResults?: any | null, guided?: boolean | null, archived?: boolean | null, owner_id: string, updated_at: any, latest_decks: Array<{ __typename?: 'latest_decks', deck?: { __typename?: 'campaign_deck', investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null }>, investigators: Array<{ __typename?: 'campaign_investigator', id?: string | null, investigator: string, printing?: string | null }>, investigator_data: Array<{ __typename?: 'investigator_data', id?: string | null, campaign_id: number, investigator: string, mental?: number | null, physical?: number | null, insane?: boolean | null, killed?: boolean | null, storyAssets?: any | null }> } | null, link_b_campaign?: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null, standaloneId?: any | null, difficulty?: string | null, scenarioResults?: any | null, guided?: boolean | null, archived?: boolean | null, owner_id: string, updated_at: any, latest_decks: Array<{ __typename?: 'latest_decks', deck?: { __typename?: 'campaign_deck', investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null }>, investigators: Array<{ __typename?: 'campaign_investigator', id?: string | null, investigator: string, printing?: string | null }>, investigator_data: Array<{ __typename?: 'investigator_data', id?: string | null, campaign_id: number, investigator: string, mental?: number | null, physical?: number | null, insane?: boolean | null, killed?: boolean | null, storyAssets?: any | null }> } | null, latest_decks: Array<{ __typename?: 'latest_decks', deck?: { __typename?: 'campaign_deck', investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null }>, investigators: Array<{ __typename?: 'campaign_investigator', id?: string | null, investigator: string, printing?: string | null }>, investigator_data: Array<{ __typename?: 'investigator_data', id?: string | null, campaign_id: number, investigator: string, mental?: number | null, physical?: number | null, insane?: boolean | null, killed?: boolean | null, storyAssets?: any | null }> } | null }> } | null };
 
 export type GetCampaignQueryVariables = Exact<{
   campaign_id: Scalars['Int']['input'];
 }>;
 
 
-export type GetCampaignQuery = { __typename?: 'query_root', campaign_by_pk?: { __typename?: 'campaign', id: number, updated_at: any, uuid: string, name?: string | null, deleted?: boolean | null, cycleCode?: string | null, standaloneId?: any | null, difficulty?: string | null, campaignNotes?: any | null, chaosBag?: any | null, showInterludes?: boolean | null, scenarioResults?: any | null, weaknessSet?: any | null, guided?: boolean | null, guide_version?: number | null, tarot_reading?: any | null, archived?: boolean | null, owner_id: string, investigators: Array<{ __typename?: 'campaign_investigator', id?: string | null, investigator: string, printing?: string | null }>, investigator_data: Array<{ __typename?: 'investigator_data', spentXp?: number | null, addedCards?: any | null, ignoreStoryAssets?: any | null, removedCards?: any | null, cardCounts?: any | null, specialXp?: any | null, availableXp?: number | null, id?: string | null, campaign_id: number, investigator: string, mental?: number | null, physical?: number | null, insane?: boolean | null, killed?: boolean | null, storyAssets?: any | null }>, latest_decks: Array<{ __typename?: 'latest_decks', deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null } | null }>, link_a_campaign?: { __typename?: 'campaign', id: number, uuid: string } | null, link_b_campaign?: { __typename?: 'campaign', id: number, uuid: string } | null, linked_campaign?: { __typename?: 'campaign', id: number, uuid: string } | null } | null };
+export type GetCampaignQuery = { __typename?: 'query_root', campaign_by_pk?: { __typename?: 'campaign', id: number, updated_at: any, uuid: string, name?: string | null, deleted?: boolean | null, cycleCode?: string | null, standaloneId?: any | null, difficulty?: string | null, campaignNotes?: any | null, chaosBag?: any | null, showInterludes?: boolean | null, scenarioResults?: any | null, weaknessSet?: any | null, guided?: boolean | null, guide_version?: number | null, tarot_reading?: any | null, archived?: boolean | null, owner_id: string, investigators: Array<{ __typename?: 'campaign_investigator', id?: string | null, investigator: string, printing?: string | null }>, investigator_data: Array<{ __typename?: 'investigator_data', spentXp?: number | null, addedCards?: any | null, ignoreStoryAssets?: any | null, removedCards?: any | null, cardCounts?: any | null, specialXp?: any | null, availableXp?: number | null, id?: string | null, campaign_id: number, investigator: string, mental?: number | null, physical?: number | null, insane?: boolean | null, killed?: boolean | null, storyAssets?: any | null }>, latest_decks: Array<{ __typename?: 'latest_decks', deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null } | null }>, link_a_campaign?: { __typename?: 'campaign', id: number, uuid: string } | null, link_b_campaign?: { __typename?: 'campaign', id: number, uuid: string } | null, linked_campaign?: { __typename?: 'campaign', id: number, uuid: string } | null } | null };
 
 export type GetCampaignGuideQueryVariables = Exact<{
   campaign_id: Scalars['Int']['input'];
@@ -53019,7 +53217,7 @@ export type CampaignSubscriptionVariables = Exact<{
 }>;
 
 
-export type CampaignSubscription = { __typename?: 'subscription_root', campaign_by_pk?: { __typename?: 'campaign', id: number, updated_at: any, uuid: string, name?: string | null, deleted?: boolean | null, cycleCode?: string | null, standaloneId?: any | null, difficulty?: string | null, campaignNotes?: any | null, chaosBag?: any | null, showInterludes?: boolean | null, scenarioResults?: any | null, weaknessSet?: any | null, guided?: boolean | null, guide_version?: number | null, tarot_reading?: any | null, archived?: boolean | null, owner_id: string, investigators: Array<{ __typename?: 'campaign_investigator', id?: string | null, investigator: string, printing?: string | null }>, investigator_data: Array<{ __typename?: 'investigator_data', spentXp?: number | null, addedCards?: any | null, ignoreStoryAssets?: any | null, removedCards?: any | null, cardCounts?: any | null, specialXp?: any | null, availableXp?: number | null, id?: string | null, campaign_id: number, investigator: string, mental?: number | null, physical?: number | null, insane?: boolean | null, killed?: boolean | null, storyAssets?: any | null }>, latest_decks: Array<{ __typename?: 'latest_decks', deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, local_uuid?: string | null, campaign_id: number } | null } | null }>, link_a_campaign?: { __typename?: 'campaign', id: number, uuid: string } | null, link_b_campaign?: { __typename?: 'campaign', id: number, uuid: string } | null, linked_campaign?: { __typename?: 'campaign', id: number, uuid: string } | null } | null };
+export type CampaignSubscription = { __typename?: 'subscription_root', campaign_by_pk?: { __typename?: 'campaign', id: number, updated_at: any, uuid: string, name?: string | null, deleted?: boolean | null, cycleCode?: string | null, standaloneId?: any | null, difficulty?: string | null, campaignNotes?: any | null, chaosBag?: any | null, showInterludes?: boolean | null, scenarioResults?: any | null, weaknessSet?: any | null, guided?: boolean | null, guide_version?: number | null, tarot_reading?: any | null, archived?: boolean | null, owner_id: string, investigators: Array<{ __typename?: 'campaign_investigator', id?: string | null, investigator: string, printing?: string | null }>, investigator_data: Array<{ __typename?: 'investigator_data', spentXp?: number | null, addedCards?: any | null, ignoreStoryAssets?: any | null, removedCards?: any | null, cardCounts?: any | null, specialXp?: any | null, availableXp?: number | null, id?: string | null, campaign_id: number, investigator: string, mental?: number | null, physical?: number | null, insane?: boolean | null, killed?: boolean | null, storyAssets?: any | null }>, latest_decks: Array<{ __typename?: 'latest_decks', deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number, owner: { __typename?: 'users', id: string, handle?: string | null }, campaign: { __typename?: 'campaign', id: number, uuid: string, name?: string | null, cycleCode?: string | null }, investigator_data?: { __typename?: 'investigator_data', id?: string | null, killed?: boolean | null, insane?: boolean | null, physical?: number | null, mental?: number | null } | null, previous_deck?: { __typename?: 'campaign_deck', arkhamdb_user?: number | null, arkhambuild_user?: string | null, content?: any | null, content_hash?: string | null, investigator: string, id: number, owner_id: string, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, campaign_id: number } | null } | null }>, link_a_campaign?: { __typename?: 'campaign', id: number, uuid: string } | null, link_b_campaign?: { __typename?: 'campaign', id: number, uuid: string } | null, linked_campaign?: { __typename?: 'campaign', id: number, uuid: string } | null } | null };
 
 export type CampaignAccessSubscriptionVariables = Exact<{
   campaign_id: Scalars['Int']['input'];
@@ -53215,7 +53413,7 @@ export type DeleteInvestigatorDecksMutationVariables = Exact<{
 }>;
 
 
-export type DeleteInvestigatorDecksMutation = { __typename?: 'mutation_root', delete_campaign_deck?: { __typename?: 'campaign_deck_mutation_response', returning: Array<{ __typename?: 'campaign_deck', id: number, campaign_id: number, arkhamdb_id?: number | null, local_uuid?: string | null, investigator: string, owner_id: string }> } | null };
+export type DeleteInvestigatorDecksMutation = { __typename?: 'mutation_root', delete_campaign_deck?: { __typename?: 'campaign_deck_mutation_response', returning: Array<{ __typename?: 'campaign_deck', id: number, campaign_id: number, arkhamdb_id?: number | null, arkhambuild_id?: string | null, local_uuid?: string | null, investigator: string, owner_id: string }> } | null };
 
 export type SetBinaryAchievementMutationVariables = Exact<{
   campaign_id: Scalars['Int']['input'];
@@ -53499,6 +53697,8 @@ export const SingleCardFragmentDoc = gql`
   restrictions
   imageurl
   backimageurl
+  thumbnail_url
+  uuid
   faction2_code
   faction3_code
   xp
@@ -53566,6 +53766,7 @@ export const IdDeckFragmentDoc = gql`
   id
   owner_id
   arkhamdb_id
+  arkhambuild_id
   local_uuid
   campaign_id
 }
@@ -53580,6 +53781,7 @@ export const BasicDeckFragmentDoc = gql`
     fragment BasicDeck on campaign_deck {
   ...MiniDeck
   arkhamdb_user
+  arkhambuild_user
   content
   content_hash
 }
@@ -54373,6 +54575,54 @@ export type GetCardFaqQueryHookResult = ReturnType<typeof useGetCardFaqQuery>;
 export type GetCardFaqLazyQueryHookResult = ReturnType<typeof useGetCardFaqLazyQuery>;
 export type GetCardFaqSuspenseQueryHookResult = ReturnType<typeof useGetCardFaqSuspenseQuery>;
 export type GetCardFaqQueryResult = Apollo.QueryResult<GetCardFaqQuery, GetCardFaqQueryVariables>;
+export const GetCustomContentInfoDocument = gql`
+    query getCustomContentInfo($packs: [String!]!, $encounterSets: [String!]!) {
+  pack(where: {code: {_in: $packs}}) {
+    code
+    icon_url
+    uuid
+  }
+  card_encounter_set(where: {code: {_in: $encounterSets}, locale: {_eq: "en"}}) {
+    code
+    icon_url
+    uuid
+  }
+}
+    `;
+
+/**
+ * __useGetCustomContentInfoQuery__
+ *
+ * To run a query within a React component, call `useGetCustomContentInfoQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetCustomContentInfoQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetCustomContentInfoQuery({
+ *   variables: {
+ *      packs: // value for 'packs'
+ *      encounterSets: // value for 'encounterSets'
+ *   },
+ * });
+ */
+export function useGetCustomContentInfoQuery(baseOptions: Apollo.QueryHookOptions<GetCustomContentInfoQuery, GetCustomContentInfoQueryVariables> & ({ variables: GetCustomContentInfoQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetCustomContentInfoQuery, GetCustomContentInfoQueryVariables>(GetCustomContentInfoDocument, options);
+      }
+export function useGetCustomContentInfoLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetCustomContentInfoQuery, GetCustomContentInfoQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetCustomContentInfoQuery, GetCustomContentInfoQueryVariables>(GetCustomContentInfoDocument, options);
+        }
+export function useGetCustomContentInfoSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<GetCustomContentInfoQuery, GetCustomContentInfoQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetCustomContentInfoQuery, GetCustomContentInfoQueryVariables>(GetCustomContentInfoDocument, options);
+        }
+export type GetCustomContentInfoQueryHookResult = ReturnType<typeof useGetCustomContentInfoQuery>;
+export type GetCustomContentInfoLazyQueryHookResult = ReturnType<typeof useGetCustomContentInfoLazyQuery>;
+export type GetCustomContentInfoSuspenseQueryHookResult = ReturnType<typeof useGetCustomContentInfoSuspenseQuery>;
+export type GetCustomContentInfoQueryResult = Apollo.QueryResult<GetCustomContentInfoQuery, GetCustomContentInfoQueryVariables>;
 export const UploadChaosBagResultsDocument = gql`
     mutation uploadChaosBagResults($id: Int!, $bless: Int!, $curse: Int!, $drawn: jsonb!, $sealed: jsonb!, $totalDrawn: Int!, $tarot: chaos_bag_tarot_mode_enum, $difficulty: campaign_difficulty_enum) {
   update_chaos_bag_result_by_pk(
@@ -54875,9 +55125,9 @@ export type CreateCampaignMutationHookResult = ReturnType<typeof useCreateCampai
 export type CreateCampaignMutationResult = Apollo.MutationResult<CreateCampaignMutation>;
 export type CreateCampaignMutationOptions = Apollo.BaseMutationOptions<CreateCampaignMutation, CreateCampaignMutationVariables>;
 export const UploadLocalCampaignDeckDocument = gql`
-    mutation uploadLocalCampaignDeck($localDeckId: String!, $arkhamDbId: Int!) {
+    mutation uploadLocalCampaignDeck($localDeckId: String!, $arkhamDbId: Int, $arkhamBuildId: String) {
   uploadLocalCampaignDeck(
-    args: {localDeckId: $localDeckId, arkhamDbId: $arkhamDbId}
+    args: {localDeckId: $localDeckId, arkhamDbId: $arkhamDbId, arkhamBuildId: $arkhamBuildId}
   ) {
     deckIds {
       id
@@ -54903,6 +55153,7 @@ export type UploadLocalCampaignDeckMutationFn = Apollo.MutationFunction<UploadLo
  *   variables: {
  *      localDeckId: // value for 'localDeckId'
  *      arkhamDbId: // value for 'arkhamDbId'
+ *      arkhamBuildId: // value for 'arkhamBuildId'
  *   },
  * });
  */
@@ -54997,10 +55248,10 @@ export type UploadNewCampaignMutationHookResult = ReturnType<typeof useUploadNew
 export type UploadNewCampaignMutationResult = Apollo.MutationResult<UploadNewCampaignMutation>;
 export type UploadNewCampaignMutationOptions = Apollo.BaseMutationOptions<UploadNewCampaignMutation, UploadNewCampaignMutationVariables>;
 export const InsertNewDeckDocument = gql`
-    mutation insertNewDeck($arkhamdb_id: Int, $local_uuid: String, $arkhamdb_user: Int, $campaign_id: Int!, $investigator: String!, $content: jsonb!, $content_hash: String!, $userId: String!) {
+    mutation insertNewDeck($arkhamdb_id: Int, $arkhambuild_id: String, $local_uuid: String, $arkhamdb_user: Int, $arkhambuild_user: String, $campaign_id: Int!, $investigator: String!, $content: jsonb!, $content_hash: String!, $userId: String!) {
   insert_campaign_deck_one(
-    object: {arkhamdb_id: $arkhamdb_id, arkhamdb_user: $arkhamdb_user, local_uuid: $local_uuid, campaign_id: $campaign_id, investigator: $investigator, content: $content, content_hash: $content_hash, owner_id: $userId, base: true}
-    on_conflict: {constraint: deck_local_uuid_campaign_id_key, update_columns: [content, content_hash, arkhamdb_id, arkhamdb_user]}
+    object: {arkhamdb_id: $arkhamdb_id, arkhamdb_user: $arkhamdb_user, arkhambuild_id: $arkhambuild_id, arkhambuild_user: $arkhambuild_user, local_uuid: $local_uuid, campaign_id: $campaign_id, investigator: $investigator, content: $content, content_hash: $content_hash, owner_id: $userId, base: true}
+    on_conflict: {constraint: deck_local_uuid_campaign_id_key, update_columns: [content, content_hash, arkhamdb_id, arkhamdb_user, arkhambuild_id, arkhambuild_user]}
   ) {
     ...LatestDeck
   }
@@ -55022,8 +55273,10 @@ export type InsertNewDeckMutationFn = Apollo.MutationFunction<InsertNewDeckMutat
  * const [insertNewDeckMutation, { data, loading, error }] = useInsertNewDeckMutation({
  *   variables: {
  *      arkhamdb_id: // value for 'arkhamdb_id'
+ *      arkhambuild_id: // value for 'arkhambuild_id'
  *      local_uuid: // value for 'local_uuid'
  *      arkhamdb_user: // value for 'arkhamdb_user'
+ *      arkhambuild_user: // value for 'arkhambuild_user'
  *      campaign_id: // value for 'campaign_id'
  *      investigator: // value for 'investigator'
  *      content: // value for 'content'
@@ -55130,6 +55383,231 @@ export function useInsertNextArkhamDbDeckMutation(baseOptions?: Apollo.MutationH
 export type InsertNextArkhamDbDeckMutationHookResult = ReturnType<typeof useInsertNextArkhamDbDeckMutation>;
 export type InsertNextArkhamDbDeckMutationResult = Apollo.MutationResult<InsertNextArkhamDbDeckMutation>;
 export type InsertNextArkhamDbDeckMutationOptions = Apollo.BaseMutationOptions<InsertNextArkhamDbDeckMutation, InsertNextArkhamDbDeckMutationVariables>;
+export const InsertNextArkhamBuildDeckDocument = gql`
+    mutation insertNextArkhamBuildDeck($previous_arkhambuild_id: String!, $arkhambuild_id: String!, $arkhambuild_user: String, $campaign_id: Int!, $investigator: String!, $content: jsonb!, $content_hash: String!, $userId: String!) {
+  insert_campaign_deck_one(
+    object: {arkhambuild_id: $arkhambuild_id, arkhambuild_user: $arkhambuild_user, arkhamdb_id: null, local_uuid: null, investigator: $investigator, campaign_id: $campaign_id, owner_id: $userId, content: $content, content_hash: $content_hash, previous_decks: {data: {arkhambuild_id: $previous_arkhambuild_id, arkhamdb_id: null, local_uuid: null, campaign_id: $campaign_id, investigator: $investigator, owner_id: $userId}, on_conflict: {constraint: campaign_deck_arkhambuild_id_campaign_id_key, update_columns: [next_deck_id]}}}
+  ) {
+    ...BasicDeck
+    previous_deck {
+      ...IdDeck
+    }
+  }
+}
+    ${BasicDeckFragmentDoc}
+${IdDeckFragmentDoc}`;
+export type InsertNextArkhamBuildDeckMutationFn = Apollo.MutationFunction<InsertNextArkhamBuildDeckMutation, InsertNextArkhamBuildDeckMutationVariables>;
+
+/**
+ * __useInsertNextArkhamBuildDeckMutation__
+ *
+ * To run a mutation, you first call `useInsertNextArkhamBuildDeckMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useInsertNextArkhamBuildDeckMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [insertNextArkhamBuildDeckMutation, { data, loading, error }] = useInsertNextArkhamBuildDeckMutation({
+ *   variables: {
+ *      previous_arkhambuild_id: // value for 'previous_arkhambuild_id'
+ *      arkhambuild_id: // value for 'arkhambuild_id'
+ *      arkhambuild_user: // value for 'arkhambuild_user'
+ *      campaign_id: // value for 'campaign_id'
+ *      investigator: // value for 'investigator'
+ *      content: // value for 'content'
+ *      content_hash: // value for 'content_hash'
+ *      userId: // value for 'userId'
+ *   },
+ * });
+ */
+export function useInsertNextArkhamBuildDeckMutation(baseOptions?: Apollo.MutationHookOptions<InsertNextArkhamBuildDeckMutation, InsertNextArkhamBuildDeckMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<InsertNextArkhamBuildDeckMutation, InsertNextArkhamBuildDeckMutationVariables>(InsertNextArkhamBuildDeckDocument, options);
+      }
+export type InsertNextArkhamBuildDeckMutationHookResult = ReturnType<typeof useInsertNextArkhamBuildDeckMutation>;
+export type InsertNextArkhamBuildDeckMutationResult = Apollo.MutationResult<InsertNextArkhamBuildDeckMutation>;
+export type InsertNextArkhamBuildDeckMutationOptions = Apollo.BaseMutationOptions<InsertNextArkhamBuildDeckMutation, InsertNextArkhamBuildDeckMutationVariables>;
+export const UpdateArkhamBuildDeckDocument = gql`
+    mutation updateArkhamBuildDeck($arkhambuild_id: String!, $campaign_id: Int!, $content: jsonb!, $content_hash: String!, $arkhambuild_user: String) {
+  update_campaign_deck(
+    where: {arkhambuild_id: {_eq: $arkhambuild_id}, campaign_id: {_eq: $campaign_id}}
+    _set: {content: $content, content_hash: $content_hash, arkhambuild_user: $arkhambuild_user}
+  ) {
+    affected_rows
+    returning {
+      ...IdDeck
+      content
+      content_hash
+      arkhambuild_user
+    }
+  }
+}
+    ${IdDeckFragmentDoc}`;
+export type UpdateArkhamBuildDeckMutationFn = Apollo.MutationFunction<UpdateArkhamBuildDeckMutation, UpdateArkhamBuildDeckMutationVariables>;
+
+/**
+ * __useUpdateArkhamBuildDeckMutation__
+ *
+ * To run a mutation, you first call `useUpdateArkhamBuildDeckMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateArkhamBuildDeckMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateArkhamBuildDeckMutation, { data, loading, error }] = useUpdateArkhamBuildDeckMutation({
+ *   variables: {
+ *      arkhambuild_id: // value for 'arkhambuild_id'
+ *      campaign_id: // value for 'campaign_id'
+ *      content: // value for 'content'
+ *      content_hash: // value for 'content_hash'
+ *      arkhambuild_user: // value for 'arkhambuild_user'
+ *   },
+ * });
+ */
+export function useUpdateArkhamBuildDeckMutation(baseOptions?: Apollo.MutationHookOptions<UpdateArkhamBuildDeckMutation, UpdateArkhamBuildDeckMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UpdateArkhamBuildDeckMutation, UpdateArkhamBuildDeckMutationVariables>(UpdateArkhamBuildDeckDocument, options);
+      }
+export type UpdateArkhamBuildDeckMutationHookResult = ReturnType<typeof useUpdateArkhamBuildDeckMutation>;
+export type UpdateArkhamBuildDeckMutationResult = Apollo.MutationResult<UpdateArkhamBuildDeckMutation>;
+export type UpdateArkhamBuildDeckMutationOptions = Apollo.BaseMutationOptions<UpdateArkhamBuildDeckMutation, UpdateArkhamBuildDeckMutationVariables>;
+export const DeleteAllArkhamBuildDecksDocument = gql`
+    mutation deleteAllArkhamBuildDecks($arkhambuild_id: String!, $campaign_id: Int!) {
+  delete_campaign_deck(
+    where: {campaign_id: {_eq: $campaign_id}, other_decks: {arkhambuild_id: {_eq: $arkhambuild_id}}}
+  ) {
+    affected_rows
+    returning {
+      ...IdDeck
+    }
+  }
+}
+    ${IdDeckFragmentDoc}`;
+export type DeleteAllArkhamBuildDecksMutationFn = Apollo.MutationFunction<DeleteAllArkhamBuildDecksMutation, DeleteAllArkhamBuildDecksMutationVariables>;
+
+/**
+ * __useDeleteAllArkhamBuildDecksMutation__
+ *
+ * To run a mutation, you first call `useDeleteAllArkhamBuildDecksMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useDeleteAllArkhamBuildDecksMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [deleteAllArkhamBuildDecksMutation, { data, loading, error }] = useDeleteAllArkhamBuildDecksMutation({
+ *   variables: {
+ *      arkhambuild_id: // value for 'arkhambuild_id'
+ *      campaign_id: // value for 'campaign_id'
+ *   },
+ * });
+ */
+export function useDeleteAllArkhamBuildDecksMutation(baseOptions?: Apollo.MutationHookOptions<DeleteAllArkhamBuildDecksMutation, DeleteAllArkhamBuildDecksMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DeleteAllArkhamBuildDecksMutation, DeleteAllArkhamBuildDecksMutationVariables>(DeleteAllArkhamBuildDecksDocument, options);
+      }
+export type DeleteAllArkhamBuildDecksMutationHookResult = ReturnType<typeof useDeleteAllArkhamBuildDecksMutation>;
+export type DeleteAllArkhamBuildDecksMutationResult = Apollo.MutationResult<DeleteAllArkhamBuildDecksMutation>;
+export type DeleteAllArkhamBuildDecksMutationOptions = Apollo.BaseMutationOptions<DeleteAllArkhamBuildDecksMutation, DeleteAllArkhamBuildDecksMutationVariables>;
+export const DeleteArkhamBuildDeckDocument = gql`
+    mutation deleteArkhamBuildDeck($arkhambuild_id: String!, $campaign_id: Int!) {
+  update_campaign_deck(
+    where: {next_deck: {arkhambuild_id: {_eq: $arkhambuild_id}, campaign_id: {_eq: $campaign_id}}}
+    _delete_key: {content: "nextDeckId"}
+  ) {
+    returning {
+      ...LatestDeck
+    }
+  }
+  delete_campaign_deck(
+    where: {arkhambuild_id: {_eq: $arkhambuild_id}, campaign_id: {_eq: $campaign_id}}
+  ) {
+    affected_rows
+    returning {
+      ...IdDeck
+      previous_deck {
+        ...LatestDeck
+      }
+    }
+  }
+}
+    ${LatestDeckFragmentDoc}
+${IdDeckFragmentDoc}`;
+export type DeleteArkhamBuildDeckMutationFn = Apollo.MutationFunction<DeleteArkhamBuildDeckMutation, DeleteArkhamBuildDeckMutationVariables>;
+
+/**
+ * __useDeleteArkhamBuildDeckMutation__
+ *
+ * To run a mutation, you first call `useDeleteArkhamBuildDeckMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useDeleteArkhamBuildDeckMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [deleteArkhamBuildDeckMutation, { data, loading, error }] = useDeleteArkhamBuildDeckMutation({
+ *   variables: {
+ *      arkhambuild_id: // value for 'arkhambuild_id'
+ *      campaign_id: // value for 'campaign_id'
+ *   },
+ * });
+ */
+export function useDeleteArkhamBuildDeckMutation(baseOptions?: Apollo.MutationHookOptions<DeleteArkhamBuildDeckMutation, DeleteArkhamBuildDeckMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DeleteArkhamBuildDeckMutation, DeleteArkhamBuildDeckMutationVariables>(DeleteArkhamBuildDeckDocument, options);
+      }
+export type DeleteArkhamBuildDeckMutationHookResult = ReturnType<typeof useDeleteArkhamBuildDeckMutation>;
+export type DeleteArkhamBuildDeckMutationResult = Apollo.MutationResult<DeleteArkhamBuildDeckMutation>;
+export type DeleteArkhamBuildDeckMutationOptions = Apollo.BaseMutationOptions<DeleteArkhamBuildDeckMutation, DeleteArkhamBuildDeckMutationVariables>;
+export const GetLatestArkhamBuildDeckDocument = gql`
+    query getLatestArkhamBuildDeck($campaign_id: Int!, $arkhambuild_id: String!) {
+  campaign_deck(
+    where: {campaign_id: {_eq: $campaign_id}, arkhambuild_id: {_eq: $arkhambuild_id}}
+  ) {
+    ...LatestDeck
+  }
+}
+    ${LatestDeckFragmentDoc}`;
+
+/**
+ * __useGetLatestArkhamBuildDeckQuery__
+ *
+ * To run a query within a React component, call `useGetLatestArkhamBuildDeckQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetLatestArkhamBuildDeckQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetLatestArkhamBuildDeckQuery({
+ *   variables: {
+ *      campaign_id: // value for 'campaign_id'
+ *      arkhambuild_id: // value for 'arkhambuild_id'
+ *   },
+ * });
+ */
+export function useGetLatestArkhamBuildDeckQuery(baseOptions: Apollo.QueryHookOptions<GetLatestArkhamBuildDeckQuery, GetLatestArkhamBuildDeckQueryVariables> & ({ variables: GetLatestArkhamBuildDeckQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetLatestArkhamBuildDeckQuery, GetLatestArkhamBuildDeckQueryVariables>(GetLatestArkhamBuildDeckDocument, options);
+      }
+export function useGetLatestArkhamBuildDeckLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetLatestArkhamBuildDeckQuery, GetLatestArkhamBuildDeckQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetLatestArkhamBuildDeckQuery, GetLatestArkhamBuildDeckQueryVariables>(GetLatestArkhamBuildDeckDocument, options);
+        }
+export function useGetLatestArkhamBuildDeckSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<GetLatestArkhamBuildDeckQuery, GetLatestArkhamBuildDeckQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetLatestArkhamBuildDeckQuery, GetLatestArkhamBuildDeckQueryVariables>(GetLatestArkhamBuildDeckDocument, options);
+        }
+export type GetLatestArkhamBuildDeckQueryHookResult = ReturnType<typeof useGetLatestArkhamBuildDeckQuery>;
+export type GetLatestArkhamBuildDeckLazyQueryHookResult = ReturnType<typeof useGetLatestArkhamBuildDeckLazyQuery>;
+export type GetLatestArkhamBuildDeckSuspenseQueryHookResult = ReturnType<typeof useGetLatestArkhamBuildDeckSuspenseQuery>;
+export type GetLatestArkhamBuildDeckQueryResult = Apollo.QueryResult<GetLatestArkhamBuildDeckQuery, GetLatestArkhamBuildDeckQueryVariables>;
 export const UpdateArkhamDbDeckDocument = gql`
     mutation updateArkhamDbDeck($arkhamdb_id: Int!, $campaign_id: Int!, $content: jsonb!, $content_hash: String!, $arkhamdb_user: Int) {
   update_campaign_deck(
@@ -56834,6 +57312,7 @@ export const DeleteInvestigatorDecksDocument = gql`
       id
       campaign_id
       arkhamdb_id
+      arkhambuild_id
       local_uuid
       investigator
       owner_id

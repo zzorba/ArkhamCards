@@ -11,6 +11,7 @@ import {
   DeckProblem,
   EditDeckState,
   ParsedDeck,
+  isArkhamBuildDeck,
 } from '@actions/types';
 import COLORS from '@styles/colors';
 import DeckProgressComponent from '../DeckProgressComponent';
@@ -116,7 +117,7 @@ export default function DeckViewTab(props: Props) {
     deckEditsRef,
     mode,
   } = props;
-  const { arkhamDb } = useContext(ArkhamCardsAuthContext);
+  const { arkhamDb, arkhamBuild } = useContext(ArkhamCardsAuthContext);
   const { backgroundStyle, shadow, typography } = useContext(StyleContext);
 
   const showDeckUpgrades = useMemo(() => {
@@ -191,7 +192,7 @@ export default function DeckViewTab(props: Props) {
           firstElement={hasXpButton && !!changes && !!xpLabel ? renderXpButton : undefined}
           hasPreviousDeck={!!deck.previousDeckId}
           parallelInvestigators={parallelInvestigators}
-          isArkhamDbDeck={!deck.local}
+          isArkhamDbDeck={!deck.local && !isArkhamBuildDeck(deck)}
         />
       </View>
     );
@@ -275,9 +276,13 @@ export default function DeckViewTab(props: Props) {
           { backgroundColor: COLORS.red, opacity: 0.95 },
         ]}>
           <Text style={[space.paddingS, typography.small, typography.white]}>
-            { arkhamDb ?
-              t`This appears to be one of your decks from ArkhamDB, however you seem to be logged into a different ArkhamDB account? If you wish to make edits, please login through the app settings.` :
-              t`This appears to be one of your decks from ArkhamDB, however you are not currently logged in. If you wish to make edits, please login through the app settings.` }
+            { isArkhamBuildDeck(deck) ?
+              (arkhamBuild ?
+                t`This appears to be one of your decks from arkham.build, however you seem to be logged into a different arkham.build account? If you wish to make edits, please login through the app settings.` :
+                t`This appears to be one of your decks from arkham.build, however you are not currently logged in. If you wish to make edits, please login through the app settings.`) :
+              arkhamDb ?
+                t`This appears to be one of your decks from ArkhamDB, however you seem to be logged into a different ArkhamDB account? If you wish to make edits, please login through the app settings.` :
+                t`This appears to be one of your decks from ArkhamDB, however you are not currently logged in. If you wish to make edits, please login through the app settings.` }
           </Text>
         </View>
       ) }

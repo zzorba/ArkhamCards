@@ -25,6 +25,7 @@ import useCardsFromQuery from '@components/card/useCardsFromQuery';
 import { useCardMap } from '@components/card/useCardList';
 import { combineQueries, INVESTIGATOR_CARDS_QUERY, NO_CUSTOM_CARDS_QUERY, where } from '@data/sqlite/query';
 import { PlayerCardContext } from '@data/sqlite/PlayerCardContext';
+import { useFanMadeContentVersion } from '@data/fanMadeContent';
 import { setMiscSetting } from '@components/settings/actions';
 import specialCards from '@data/deck/specialCards';
 import Clipboard from '@react-native-clipboard/clipboard';
@@ -557,6 +558,8 @@ export function usePlayerCards(
   const [loading, setLoading] = useState(true);
   const [cardsMissing, setCardsMissing] = useState(false);
   const { getPlayerCards, getExistingCards } = useContext(PlayerCardContext);
+  // Bumps when fan-made cards are written, so a lookup that missed them runs again.
+  const fanMadeVersion = useFanMadeContentVersion();
   const previousTabooSetId = useRef<number | undefined>(tabooSetId);
   const currentCards = useRef<CardsMap>(cards ?? {});
   const previousCodes = useRef<string[]>([]);
@@ -618,7 +621,7 @@ export function usePlayerCards(
     return () => {
       canceled = true;
     };
-  }, [tabooSetId, codes, store, getExistingCards, getPlayerCards]);
+  }, [tabooSetId, codes, store, getExistingCards, getPlayerCards, fanMadeVersion]);
   return [cards, loading, cardsMissing];
 }
 
@@ -688,6 +691,7 @@ export function useSettingValue(setting: MiscSetting): boolean {
 
       case 'hide_campaign_decks': return !!state.settings.hideCampaignDecks;
       case 'hide_arkhamdb_decks': return !!state.settings.hideArkhamDbDecks;
+      case 'hide_arkhambuild_decks': return !!state.settings.hideArkhamBuildDecks;
       case 'android_one_ui_fix': return !!state.settings.androidOneUiFix;
       case 'low_memory':
         return Platform.OS === 'android' || !!state.settings.lowMemory;
@@ -953,13 +957,13 @@ export function useDeckWithFetch(id: DeckId | undefined, actions: DeckActions): 
   const dispatch = useAppDispatch();
   const { userId } = useContext(ArkhamCardsAuthContext);
   useEffect(() => {
-    if (!deck && id !== undefined && !id.local && !id.serverId) {
+    if (!deck && id !== undefined && !id.local && id.id !== undefined && !id.serverId) {
       dispatch(fetchPrivateDeck(userId, actions, id));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
-    if (!deck?.previousDeck && deck?.deck.previousDeckId && !deck.deck.local && !deck.deck.previousDeckId.local && !deck.deck.previousDeckId.serverId) {
+    if (!deck?.previousDeck && deck?.deck.previousDeckId && !deck.deck.local && !deck.deck.previousDeckId.local && deck.deck.previousDeckId.id !== undefined && !deck.deck.previousDeckId.serverId) {
       dispatch(fetchPrivateDeck(userId, actions, deck.deck.previousDeckId));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
