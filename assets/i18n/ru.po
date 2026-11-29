@@ -184,7 +184,6 @@ msgstr[0] "Чтобы сыграть этот сценарий, каждый с�
 msgstr[1] "Чтобы сыграть этот сценарий, каждый сыщик должен потратить ${ entry.xpCost } опыта."
 msgstr[2] "Чтобы сыграть этот сценарий, каждый сыщик должен потратить ${ entry.xpCost } опыта."
 
-#. This is a deck upgrade action.
 msgid ""
 "Looks like you are trying to undo a deck upgrade.\n"
 "\n"
@@ -2203,19 +2202,19 @@ msgstr "Новая кампания"
 msgid "Adjust Weakness Set"
 msgstr "Настроить комплект слабости"
 
-#. eslint-disable prefer-template
+#. eslint-disable prefer-template 
 msgid "This deck contains several basic weaknesses"
 msgstr "Эта колода включает несколько базовых слабостей"
 
-#. eslint-disable prefer-template
+#. eslint-disable prefer-template 
 msgid "This deck contains a basic weakness"
 msgstr "Эта колода включает базовую слабость"
 
-#. eslint-disable prefer-template
+#. eslint-disable prefer-template 
 msgid "Do you want to remove them from the campaign’s Basic Weakness set?"
 msgstr "Хотите исключить их из комплекта базовых слабостей?"
 
-#. eslint-disable prefer-template
+#. eslint-disable prefer-template 
 msgid "Do you want to remove it from the campaign’s Basic Weakness set?"
 msgstr "Хотите исключить её из комплекта базовых слабостей?"
 
@@ -2891,10 +2890,6 @@ msgstr "Последнее обновление"
 
 msgid "Add cards"
 msgstr "Добавить карты"
-
-#, javascript-format
-msgid "Deck #${ deck.id }"
-msgstr "Колода №${ deck.id }"
 
 msgid "Tools"
 msgstr "Утилиты"
@@ -4756,9 +4751,6 @@ msgstr "Подключение аккаунта Arkham Cards позволит в
 msgid "Recent updates"
 msgstr "Недавние обновления"
 
-msgid "Learn about recently added features"
-msgstr "Узнайте, что нового в приложении"
-
 msgid ""
 "Using an Arkham Cards account will allow you to backup and sync your campaign data between devices.\n"
 "\n"
@@ -4788,19 +4780,6 @@ msgstr "Играйте с удовольствием"
 
 msgid "Did you know campaigns can be shared with friends using this app?"
 msgstr "Знали ли вы, что через это приложение можно делиться кампаниями с друзьями?"
-
-msgid ""
-"This deck contains new cards that the app hasn't seen before.\n"
-"\n"
-"Please go to the 'Settings' tab and choose 'Check ArkhamDB for updates.'\n"
-"\n"
-"When it is finished, you can try to load the deck again."
-msgstr ""
-"В этой колоде есть карты, которые не знакомы этому приложению.\n"
-"\n"
-"Зайдите в Настройки и «Обновите карты с ArkhamDB».\n"
-"\n"
-"После этого снова попробуйте загрузить колоду."
 
 msgid "Other investigator cards"
 msgstr "Другие карты сыщика"
@@ -6459,6 +6438,124 @@ msgid "Use all cards from Chapter 2 products"
 msgstr ""
 
 msgid "Revised Core Set"
+msgstr ""
+
+msgid "Moon"
+msgstr ""
+
+msgid "Circus Ex Mortis"
+msgstr ""
+
+msgid "Custom Content"
+msgstr ""
+
+msgid ""
+"Looks like you are trying to undo a deck upgrade.\n"
+"\n"
+"Note that the app will NOT delete your latest deck upgrade, so your deck will still have the earlier changes applied.\n"
+"\n"
+"You can view the deck and delete the most recent 'upgrade' to put things back the way they were."
+msgstr ""
+
+msgid ""
+"Looks like you are trying to undo a deck upgrade.\n"
+"\n"
+"Note that the app will NOT delete your latest deck upgrade from arkham.build, so your deck will still have the earlier changes applied.\n"
+"\n"
+"You can view the deck and delete the most recent 'upgrade' to put things back the way they were."
+msgstr ""
+
+msgid "Deck Services"
+msgstr ""
+
+msgid "You will need to sign in again to sync decks with arkham.build."
+msgstr ""
+
+msgid "arkham.build"
+msgstr ""
+
+msgid "Hide arkham.build decks"
+msgstr ""
+
+msgid ""
+"Your arkham.build login has expired.\n"
+"\n"
+"You will need to login again on the Settings tab before you can save changes to this deck."
+msgstr ""
+
+msgid ""
+"We are having trouble saving to arkham.build.\n"
+"\n"
+"If the problem persists, please try to reauthorize."
+msgstr ""
+
+msgid "Create on arkham.build"
+msgstr ""
+
+msgid "Sign in to arkham.build"
+msgstr ""
+
+msgid "Create and sync decks online"
+msgstr ""
+
+msgid "This appears to be one of your decks from arkham.build, however you seem to be logged into a different arkham.build account? If you wish to make edits, please login through the app settings."
+msgstr ""
+
+msgid "This appears to be one of your decks from arkham.build, however you are not currently logged in. If you wish to make edits, please login through the app settings."
+msgstr ""
+
+msgid ""
+"It looks like you deleted this deck from arkham.build.\n"
+"\n"
+"If it was part of a campaign you can add the same investigator back to restore your campaign data."
+msgstr ""
+
+msgid "Please save any local edits to this deck before sharing to arkham.build"
+msgstr ""
+
+msgid ""
+"This deck contains next/previous versions with upgrades, so we cannot upload it to arkham.build at this time.\n"
+"\n"
+"If you would like to upload it, you can use Clone to upload a clone of the current deck."
+msgstr ""
+
+msgid ""
+"arkham.build is a deck building site where you can manage and share decks with others, including decks with fan-made content.\n"
+"\n"
+"Sign in to access your decks or share decks you have created with others."
+msgstr ""
+
+msgid "Upload to arkham.build"
+msgstr ""
+
+msgid ""
+"You can upload your deck to arkham.build to share with others.\n"
+"\n"
+"After doing this you will need network access to make changes to the deck."
+msgstr ""
+
+#, javascript-format
+msgid "Deck #${ publicDeckId }"
+msgstr ""
+
+msgid ""
+"This deck contains new cards that the app hasn't seen before.\n"
+"\n"
+"Please go to the 'Settings' tab and choose 'Check for card updates.'\n"
+"\n"
+"When it is finished, you can try to load the deck again."
+msgstr ""
+
+msgid "Destinies"
+msgstr ""
+
+msgid "Vices"
+msgstr ""
+
+msgid ""
+"Are you sure you want to remove this deck from the campaign?\n"
+"\n"
+"The deck will remain on arkham.build."
 msgstr ""
 
 msgctxt "investigator"

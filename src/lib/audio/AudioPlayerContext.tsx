@@ -129,6 +129,20 @@ export function AudioPlayerProvider({ children, initialPlaybackRate = 1.0 }: Aud
     };
   }, []);
 
+  // play() is synchronous and throws if iOS refuses to activate the audio
+  // session (e.g. when the app is in the background), so it must never escape.
+  const safePlay = useCallback(() => {
+    try {
+      player.play();
+    } catch (error) {
+      console.log('Error playing track:', error);
+      emitEvent(Event.PlaybackError, {
+        message: String(error),
+        code: 'playback-play',
+      });
+    }
+  }, [player, emitEvent]);
+
   // Load track at index
   const loadTrackAtIndex = useCallback((index: number, autoPlay: boolean = false) => {
     if (index < 0 || index >= queue.length) {
@@ -161,7 +175,7 @@ export function AudioPlayerProvider({ children, initialPlaybackRate = 1.0 }: Aud
       }
 
       if (autoPlay) {
-        setTimeout(() => player.play(), 50);
+        setTimeout(safePlay, 50);
       }
     } catch (error) {
       console.error('Error loading track:', error);
@@ -170,7 +184,7 @@ export function AudioPlayerProvider({ children, initialPlaybackRate = 1.0 }: Aud
         code: 'playback-source',
       });
     }
-  }, [queue, currentIndex, player, playbackRate, emitEvent]);
+  }, [queue, currentIndex, player, playbackRate, emitEvent, safePlay]);
 
   // Auto-advance on track completion
   useEffect(() => {
@@ -201,9 +215,9 @@ export function AudioPlayerProvider({ children, initialPlaybackRate = 1.0 }: Aud
     if (currentIndex === -1 && queue.length > 0) {
       loadTrackAtIndex(0, true);
     } else {
-      player.play();
+      safePlay();
     }
-  }, [currentIndex, queue.length, loadTrackAtIndex, player]);
+  }, [currentIndex, queue.length, loadTrackAtIndex, safePlay]);
 
   const pause = useCallback(() => {
     try {

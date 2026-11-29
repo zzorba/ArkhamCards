@@ -1,7 +1,7 @@
 import { forEach } from 'lodash';
 import { NotBrackets, Brackets } from 'typeorm/browser';
 
-import { RANDOM_BASIC_WEAKNESS, ACE_OF_RODS_CODE } from '@app_constants';
+import { RANDOM_BASIC_WEAKNESS, ACE_OF_RODS_CODE } from '@data/cardCodes';
 import { QueryParams } from '@data/sqlite/types';
 import { WhereExpressionBuilder } from 'typeorm';
 

@@ -37,7 +37,11 @@ export const DefaultCardFilterData: CardFilterData = {
   hasLocation: true,
   hasEnemy: true,
   hasWeakness: true,
-  allFactions: CARD_FACTION_CODES,
+  // Read lazily: a circular import means CARD_FACTION_CODES is still undefined
+  // when this module is first evaluated.
+  get allFactions() {
+    return CARD_FACTION_CODES;
+  },
 };
 
 export interface SkillIconsFilters {
