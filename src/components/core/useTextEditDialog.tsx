@@ -1,8 +1,8 @@
 import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
   TextInput,
-  NativeSyntheticEvent,
-  TextInputContentSizeChangeEventData,
+  TextInputInstance,
+  TextInputContentSizeChangeEvent,
   StyleSheet,
   Text,
   View,
@@ -55,9 +55,9 @@ function useAdvancedTextEditDialog({
   showDialog: () => void;
 } {
   const { colors, typography } = useContext(StyleContext);
-  const textInputRef = useRef<TextInput>(null);
+  const textInputRef = useRef<TextInputInstance>(null);
   const [height, setHeight] = useState(40);
-  const updateSize = useCallback((event: NativeSyntheticEvent<TextInputContentSizeChangeEventData>) => {
+  const updateSize = useCallback((event: TextInputContentSizeChangeEvent) => {
     const newHeight = event.nativeEvent.contentSize.height;
     if (newHeight > height) {
       setHeight(newHeight);

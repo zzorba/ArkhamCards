@@ -1,5 +1,5 @@
 import React, { useCallback, useContext, useMemo, useState } from 'react';
-import { NativeSyntheticEvent, TextInput, TextInputSubmitEditingEventData, StyleSheet } from 'react-native';
+import { TextInput, TextInputSubmitEditingEvent, StyleSheet } from 'react-native';
 import { throttle } from 'lodash';
 import { t } from 'ttag';
 
@@ -32,7 +32,7 @@ export default function TextBoxInputComponent({ id, prompt, showUndo, inputId }:
   }, [id, scenarioState, inputId]);
 
   const onSubmit = useCallback((
-    { nativeEvent: { text } }: NativeSyntheticEvent<TextInputSubmitEditingEventData>
+    { nativeEvent: { text } }: TextInputSubmitEditingEvent
   ) => {
     saveText(text);
   }, [saveText]);

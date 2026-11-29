@@ -1,7 +1,7 @@
 import React, { useCallback, useContext, useEffect, useMemo, useState, useRef } from 'react';
 import { forEach, map, uniq } from 'lodash';
 import MaterialIcons from '@react-native-vector-icons/material-icons';
-import { Platform, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Platform, StyleSheet, Text, TextInput, TextInputInstance, View } from 'react-native';
 import { AppleButton, appleAuth, appleAuthAndroid } from '@invertase/react-native-apple-authentication';
 import { GoogleSignin, GoogleSigninButton } from '@react-native-google-signin/google-signin';
 import auth, { FirebaseAuthTypes } from '@react-native-firebase/auth';
@@ -199,7 +199,7 @@ function EmailSubmitForm({ mode, setMode, backPressed, loginSucceeded }: {
   const [submitting, setSubmitting] = useState(false);
   const [emailErrorCodes, setEmailErrorCodes] = useState<string[]>([]);
   const [emailErrorMessages, setEmailErrorMessages] = useState<string[]>([]);
-  const passwordInputRef = useRef<TextInput>(null);
+  const passwordInputRef = useRef<TextInputInstance>(null);
 
   useEffect(() => {
     if (emailErrorCodes.length) {

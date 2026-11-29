@@ -1,5 +1,5 @@
 import React, { useCallback, useContext, useMemo, useRef, useState } from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { StyleSheet, Text, TextInputInstance, View } from 'react-native';
 import { t } from 'ttag';
 
 import StyleContext from '@styles/StyleContext';
@@ -19,7 +19,7 @@ export default function useConfirmSignupDialog(): [React.ReactNode, () => void] 
   const [submitting, setSubmitting] = useState(false);
   const [liveValue, setLiveValue] = useState('');
   const [error, setError] = useState<string | undefined>(undefined);
-  const textInputRef = useRef<TextInput>(null);
+  const textInputRef = useRef<TextInputInstance>(null);
   const [updateHandle] = useUpdateHandleMutation();
   const doSubmit = useCallback(async(submitValue: string) => {
     setSubmitting(true);

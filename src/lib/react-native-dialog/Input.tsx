@@ -1,10 +1,10 @@
 import React from 'react';
-import { Platform, StyleSheet, Text, TextInput, View, TextInputProps, TextStyle, ViewStyle } from 'react-native';
+import { Platform, StyleSheet, Text, TextInput, TextInputInstance, View, TextInputProps, TextStyle, ViewStyle } from 'react-native';
 
 interface Props extends TextInputProps {
   label?: string;
   style?: TextStyle | TextStyle[];
-  textInputRef?: React.RefObject<TextInput>;
+  textInputRef?: React.RefObject<TextInputInstance | null>;
   wrapperStyle?: ViewStyle;
   numberOfLines?: number;
   multiline?: boolean;

@@ -1,5 +1,5 @@
 import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { Platform, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, TextInputInstance, View } from 'react-native';
 
 import { filter, find, map, sortBy, partition } from 'lodash';
 import { t } from 'ttag';
@@ -129,7 +129,7 @@ function AddSideScenarioView() {
     setCustomScenarioName('');
     setCustomXpCost(0);
   }, [setCustomScenarioName, setCustomXpCost]);
-  const textInputRef = useRef<TextInput>(null);
+  const textInputRef = useRef<TextInputInstance>(null);
   const customScenarioContent = useMemo(() => {
     return (
       <View>

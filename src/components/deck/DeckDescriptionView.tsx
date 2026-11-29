@@ -5,6 +5,7 @@ import {
   ScrollView,
   StyleSheet,
   TextInput,
+  TextInputInstance,
   View,
 } from 'react-native';
 import { useDispatch } from 'react-redux';
@@ -38,7 +39,7 @@ export default function DeckDescriptionView() {
   const { id } = route.params;
   const { db } = useContext(DatabaseContext);
   const { backgroundStyle, colors, typography } = useContext(StyleContext);
-  const textInputRef = useRef<TextInput>(null);
+  const textInputRef = useRef<TextInputInstance>(null);
   const dispatch = useDispatch();
   const tabooSetId = useTabooSetId();
   const parsedDeckObj = useParsedDeck(id);
