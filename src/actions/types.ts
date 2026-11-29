@@ -667,7 +667,8 @@ export type CampaignCycleCode =
   | typeof CROWN_OF_EGIL
   | typeof HEART_OF_DARKNESS
   | typeof CALL_OF_THE_PLAGUEBEARER
-  | typeof RTTIC;
+  | typeof RTTIC
+  | typeof CIRCUS_EX_MORTIS;
 
 export const ALL_CAMPAIGNS: CampaignCycleCode[] = [
   BOA,
@@ -702,6 +703,7 @@ export const CUSTOM_CAMPAIGNS: CampaignCycleCode[] = [
   RTTIC,
   OZ,
   AGES_UNWOUND,
+  CIRCUS_EX_MORTIS,
 ];
 
 export const GUIDED_CAMPAIGNS = new Set([
@@ -736,6 +738,7 @@ export const GUIDED_CAMPAIGNS = new Set([
   OZ,
   AGES_UNWOUND,
   TDC,
+  CIRCUS_EX_MORTIS,
 ]);
 
 export const INCOMPLETE_GUIDED_CAMPAIGNS = new Set<CampaignCycleCode>([]);
