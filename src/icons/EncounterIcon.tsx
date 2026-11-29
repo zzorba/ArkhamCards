@@ -1230,6 +1230,7 @@ export default class EncounterIcon extends React.PureComponent<Props> {
         return this.arkhamIcon('tablet', size, color);
       case 'zcx':
       case 'zcem':
+      case 'zcxc':
         return this.circusExMortisIcon('zcx_circus_ex_mortis',size, color);
       case 'zcx_one_night_only':
       case 'zcx_primrose_path':
