@@ -22,7 +22,12 @@ interface Props {
 
 export default function InvestigatorChoiceInputComponent({ step, input, campaignLog, min, max }: Props) {
   const [investigators, investigatorCodes] = useMemo(() => {
-    const allInvestigators = campaignLog.investigators(false)
+    if (!campaignLog.investigatorCodesSafe().length) {
+      // No investigators are recorded for this scenario yet, and investigators()
+      // throws in that case, so there is nothing to choose from.
+      return [[], []];
+    }
+    const allInvestigators = campaignLog.investigators(false);
     if (!input.condition) {
       const selectedInvestigators = filter(allInvestigators, c => {
         switch (input.investigator) {

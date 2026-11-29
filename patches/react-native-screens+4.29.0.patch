@@ -1,0 +1,33 @@
+diff --git a/node_modules/react-native-screens/ios/RNSScreenStackHeaderConfig.mm b/node_modules/react-native-screens/ios/RNSScreenStackHeaderConfig.mm
+index 3db8d1f..546a39c 100644
+--- a/node_modules/react-native-screens/ios/RNSScreenStackHeaderConfig.mm
++++ b/node_modules/react-native-screens/ios/RNSScreenStackHeaderConfig.mm
+@@ -96,7 +96,9 @@ - (UIView *)reactSuperview
+ 
+ - (NSArray<UIView *> *)reactSubviews
+ {
+-  return _reactSubviews;
++  // Return a snapshot: callers enumerate this while header subviews are being
++  // mounted/unmounted, which throws if they get the mutable array itself.
++  return [_reactSubviews copy];
+ }
+ RNS_IGNORE_SUPER_CALL_END
+ 
+@@ -110,7 +112,7 @@ - (void)removeFromSuperview
+ // is not added to native view hierarchy so we can apply our logic
+ - (UIView *)hitTest:(CGPoint)point withEvent:(UIEvent *)event
+ {
+-  for (RNSScreenStackHeaderSubview *subview in _reactSubviews) {
++  for (RNSScreenStackHeaderSubview *subview in [_reactSubviews copy]) {
+     if (subview.type == RNSScreenStackHeaderSubviewTypeLeft || subview.type == RNSScreenStackHeaderSubviewTypeRight) {
+       // E.g. presence of focused search bar might cause the subviews to be temporarily unmounted & we don't want
+       // them to be touch targets then, otherwise we might e.g. block cancel button.
+@@ -244,7 +246,7 @@ - (NSDirectionalEdgeInsets)computeEdgeInsetsOfNavigationBar:(nonnull UINavigatio
+ 
+ - (BOOL)hasSubviewOfType:(RNSScreenStackHeaderSubviewType)type
+ {
+-  for (RNSScreenStackHeaderSubview *subview in _reactSubviews) {
++  for (RNSScreenStackHeaderSubview *subview in [_reactSubviews copy]) {
+     if (subview.type == type) {
+       return YES;
+     }
