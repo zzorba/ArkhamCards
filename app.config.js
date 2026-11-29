@@ -105,7 +105,7 @@ module.exports = {
         'android.permission.RECORD_AUDIO',
         'android.permission.MODIFY_AUDIO_SETTINGS',
       ],
-      versionCode: 4200016,
+      versionCode: 4200018,
     },
     locales: {
       'ko': './assets/i18n-app/ko.metadata.json',
