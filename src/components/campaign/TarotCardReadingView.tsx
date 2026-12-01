@@ -1,5 +1,5 @@
 import React, { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useState } from 'react';
-import { Text, ScrollView, View, Platform } from 'react-native';
+import { Text, ScrollView, View } from 'react-native';
 import { find, filter, map, shuffle, take, values, sumBy, findIndex, forEach, random } from 'lodash';
 import SnapCarousel from 'react-native-snap-carousel';
 import { c, t } from 'ttag';

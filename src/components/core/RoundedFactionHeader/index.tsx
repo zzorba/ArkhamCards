@@ -26,7 +26,7 @@ interface Props {
 
 const HEIGHT = 48;
 
-function RoundedFactionHeader({ isCardHeader, faction, width, dualFaction, children, fullRound, eliminated, transparent, ...props }: Props) {
+function RoundedFactionHeader({ faction, width, dualFaction, children, fullRound, eliminated, transparent, ...props }: Props) {
   const { colors, typography } = useContext(StyleContext);
   const height = s + typography.cardHeaderHeight;
   const fadeAnim = useCallback((props: any) => {

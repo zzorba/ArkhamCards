@@ -7,7 +7,6 @@ import AppIcon from '@icons/AppIcon';
 import StyleContext from '@styles/StyleContext';
 import MetadataLineComponent from './MetadataLineComponent';
 import space from '@styles/space';
-import LanguageContext from '@lib/i18n/LanguageContext';
 
 interface Props {
   parsedDeck: ParsedDeck;
@@ -16,8 +15,7 @@ interface Props {
 }
 
 export default function CardCountLine({ parsedDeck: { normalCardCount, totalCardCount }, bondedCardCount, last }: Props) {
-  const { colors, fontScale, typography } = useContext(StyleContext);
-  const { lang } = useContext(LanguageContext);
+  const { colors, typography } = useContext(StyleContext);
   const title = (
     <Text style={[typography.smallLabel, typography.italic, typography.dark]}>
       { t`Card count` }

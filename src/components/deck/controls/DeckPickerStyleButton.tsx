@@ -45,7 +45,7 @@ export default function DeckPickerStyleButton({
   editIcon = 'edit',
   theme = 'light',
 }: Props) {
-  const { colors, fontScale, typography } = useContext(StyleContext);
+  const { colors, typography } = useContext(StyleContext);
   const iconNode = useMemo(() => {
     if (!icon) {
       return null;

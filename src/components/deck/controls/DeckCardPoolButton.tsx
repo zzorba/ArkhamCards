@@ -25,6 +25,7 @@ type Props = {
   cardPool: CardPoolMode;
   setCardPool: (mode: CardPoolMode) => void;
   isArkhamDbDeck?: boolean;
+  disabled?: boolean;
 }
 
 const ALL_CARD_POOLS: CardPoolMode[] = ['current', 'legacy', 'limited', 'chapter1', 'chapter2', 'custom'];
@@ -388,7 +389,7 @@ export function useCardPoolViewDialog(selectedPacks: string[]): [React.ReactNode
   return [dialog, showDialog];
 }
 
-export default function DeckCardPoolButton({ first, last, selectedPacks, setSelectedPacks, cardPool, setCardPool, isArkhamDbDeck }: Props) {
+export default function DeckCardPoolButton({ first, last, selectedPacks, setSelectedPacks, cardPool, setCardPool, isArkhamDbDeck, disabled }: Props) {
   const { typography } = useContext(StyleContext);
   const packInCollection = useSelector(getPacksInCollection);
   const cardPoolItems: Item<CardPoolMode>[] = useMemo(() => {
@@ -503,7 +504,7 @@ export default function DeckCardPoolButton({ first, last, selectedPacks, setSele
         last={last}
         valueLabel={packsButtonError ?? packsButtonLabelNode ?? packsButtonLabel}
         onPress={showPackDialog}
-        editable
+        editable={!disabled}
       />
       {packDialog}
     </>

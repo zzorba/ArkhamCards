@@ -11,13 +11,12 @@ import StyleContext from '@styles/StyleContext';
 import CardSectionHeader from '@components/core/CardSectionHeader';
 import ArkhamButton from '@components/core/ArkhamButton';
 import { searchBoxHeight } from '@components/core/SearchBox';
-import space, { m } from '@styles/space';
+import space from '@styles/space';
 import RoundButton from '@components/core/RoundButton';
 import AppIcon from '@icons/AppIcon';
 import ArkhamCardsAuthContext from '@lib/ArkhamCardsAuthContext';
 import { ArkhamButtonIconType } from '@icons/ArkhamButtonIcon';
 import { FriendStatus, SearchResults } from '@data/remote/api';
-import LanguageContext from '@lib/i18n/LanguageContext';
 import ArkhamLargeList from '@components/core/ArkhamLargeList';
 import { useNavigation } from '@react-navigation/native';
 
@@ -196,8 +195,7 @@ function UserRow({ user, showUser, status, controls, refetchMyProfile }: {
   controls: UserControls | undefined;
   status?: FriendStatus;
 }) {
-  const { borderStyle, colors, fontScale, typography } = useContext(StyleContext);
-  const { lang } = useContext(LanguageContext);
+  const { borderStyle, colors, typography } = useContext(StyleContext);
   const fadeAnim = useCallback((props: any) => {
     return <Fade {...props} style={{ backgroundColor: colors.M }} duration={1000} />;
   }, [colors]);

@@ -58,6 +58,7 @@ export default function DeckMetadataControls({
         cardPool={cardPool}
         setCardPool={setCardPool}
         isArkhamDbDeck={isArkhamDbDeck}
+        disabled={!editable}
       />
       { !!setTabooSet && (
         <DeckTabooPickerButton

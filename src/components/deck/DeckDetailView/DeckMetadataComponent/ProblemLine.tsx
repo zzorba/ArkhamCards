@@ -12,7 +12,7 @@ interface Props {
 }
 
 export default function ProblemLine({ problem }: Props) {
-  const { colors, typography, fontScale } = useContext(StyleContext);
+  const { colors, typography } = useContext(StyleContext);
   if (!problem) {
     return null;
   }

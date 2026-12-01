@@ -714,7 +714,7 @@ function NewDeckOptionsDialog({
     );
   }, [signedIn, arkhamBuildSignedIn, arkhamBuildEligible, deckTarget, dispatch,
     investigatorId, isCustomContent, isOffline, randomWeaknessCount, cards, parallelInvestigators,
-    networkType, isConnected, chaosSlots, specialDeckMode, chaosEditState, chaosCards,
+    chaosSlots, specialDeckMode, chaosEditState, chaosCards,
     parsedChaosDeck, optionSelected, tabooSetId, requiredCardOptions, meta, typography,
     setTabooSetId, onCardPress, toggleOptionsSelected, showSpecialDeckDialog,
     login, refreshNetworkStatus, renderNamePicker, setParallel, updateMeta]);

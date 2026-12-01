@@ -167,14 +167,14 @@ export default function CardTextComponent({ text, onLinkPress, sizeScale = 1, no
   }, [onLinkPress, context]);
 
   // Helper to calculate scaled font sizes
-  const scaledSize = useCallback((baseFontSize: number, _baseLineHeight?: number) => ({
+  const scaledSize = useCallback((baseFontSize: number) => ({
     fontSize: baseFontSize * context.fontScale * sizeScale,
   }), [context.fontScale, sizeScale]);
 
   // Helper to create platform-specific text styles
   const createTextStyle = useCallback((styleType: 'regular' | 'bold' | 'italic' | 'bolditalic', extraStyle?: any) => {
     const baseStyle = {
-      ...scaledSize(16, 20),
+      ...scaledSize(16),
       color: context.colors.darkText,
       ...extraStyle,
     };
@@ -316,15 +316,15 @@ export default function CardTextComponent({ text, onLinkPress, sizeScale = 1, no
 
     // Font variant tags
     smallcaps: { type: 'text', style: () => createTextStyle('bold', { fontFamily: 'Alegreya SC', textTransform: 'uppercase' }) },
-    minicaps: { type: 'text', style: () => ({ fontFamily: Platform.OS === 'ios' ? 'Alegreya SC' : 'AlegreyaSC-Medium', fontWeight: Platform.OS === 'ios' ? '700' : '500', fontStyle: 'normal' as const, fontVariant: ['small-caps'] as any, ...scaledSize(16, 20), color: context.colors.darkText }) },
+    minicaps: { type: 'text', style: () => ({ fontFamily: Platform.OS === 'ios' ? 'Alegreya SC' : 'AlegreyaSC-Medium', fontWeight: Platform.OS === 'ios' ? '700' : '500', fontStyle: 'normal' as const, fontVariant: ['small-caps'] as any, ...scaledSize(16), color: context.colors.darkText }) },
 
     // Special font tags
     cite: { type: 'text', style: () => ({ ...context.typography.tiny, ...context.typography.regular, fontFamily: 'Alegreya' }) },
-    typewriter: { type: 'text', style: () => ({ fontFamily: Platform.OS === 'ios' ? 'TT2020 Style E' : 'TT2020StyleE-Regular', ...scaledSize(16, 20), color: context.colors.darkText }) },
-    fancy: { type: 'text', style: () => ({ fontFamily: 'Caveat', ...scaledSize(18, 24), color: context.colors.darkText }) },
-    fancy_u: { type: 'text', style: () => ({ fontFamily: 'Caveat', ...scaledSize(18, 24), textDecorationLine: 'underline' as const, color: context.colors.darkText }) },
-    innsmouth: { type: 'text', style: () => ({ fontFamily: 'AboutDead', fontStyle: 'normal' as const, fontWeight: '600' as const, ...scaledSize(24, 28), color: context.colors.darkText }) },
-    game: { type: 'text', style: () => ({ fontFamily: context.gameFont, fontStyle: 'normal' as const, ...scaledSize(24, Platform.OS === 'ios' ? 28 : 32), color: context.colors.darkText }) },
+    typewriter: { type: 'text', style: () => ({ fontFamily: Platform.OS === 'ios' ? 'TT2020 Style E' : 'TT2020StyleE-Regular', ...scaledSize(16), color: context.colors.darkText }) },
+    fancy: { type: 'text', style: () => ({ fontFamily: 'Caveat', ...scaledSize(18), color: context.colors.darkText }) },
+    fancy_u: { type: 'text', style: () => ({ fontFamily: 'Caveat', ...scaledSize(18), textDecorationLine: 'underline' as const, color: context.colors.darkText }) },
+    innsmouth: { type: 'text', style: () => ({ fontFamily: 'AboutDead', fontStyle: 'normal' as const, fontWeight: '600' as const, ...scaledSize(24), color: context.colors.darkText }) },
+    game: { type: 'text', style: () => ({ fontFamily: context.gameFont, fontStyle: 'normal' as const, ...scaledSize(24), color: context.colors.darkText }) },
     trait: { type: 'text', style: () => createTextStyle('bolditalic') },
 
     // Layout tags
