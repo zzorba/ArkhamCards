@@ -1,19 +1,14 @@
 import React, { ReactNode, useCallback, useContext, useEffect, useMemo } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { partition, map, uniq, flatMap } from 'lodash';
 import { useSelector } from 'react-redux';
-import { t } from 'ttag';
 
 import Card from '@data/types/Card';
 import DeckListComponent from '@components/decklist/DeckListComponent';
 import withLoginState, { LoginStateProps } from '@components/core/withLoginState';
-import space from '@styles/space';
 import { getDeckToCampaignMap } from '@reducers';
 import StyleContext from '@styles/StyleContext';
 import { SearchOptions } from '@components/core/CollapsibleSearchBox';
-import RoundedFactionBlock from '@components/core/RoundedFactionBlock';
-import DeckSectionHeader from '@components/deck/section/DeckSectionHeader';
-import RoundedFooterButton from '@components/core/RoundedFooterButton';
 import { useMyDecks } from '@data/hooks';
 import MiniDeckT from '@data/interfaces/MiniDeckT';
 import LatestDeckT from '@data/interfaces/LatestDeckT';
@@ -46,7 +41,7 @@ function MyDecksComponent({
 }: Props) {
   const deckActions = useDeckActions();
   const { userId, arkhamDb } = useContext(ArkhamCardsAuthContext);
-  const { typography, width } = useContext(StyleContext);
+  const { width } = useContext(StyleContext);
   const reLogin = useCallback(() => {
     login();
   }, [login]);
@@ -68,31 +63,6 @@ function MyDecksComponent({
   const doRefresh = useCallback(() => {
     onRefresh(false);
   }, [onRefresh]);
-
-  const signInFooter = useMemo(() => {
-    if (signedIn) {
-      return null;
-    }
-    return (
-      <View style={[space.paddingSideS, space.paddingBottomL]}>
-        <RoundedFactionBlock
-          header={<DeckSectionHeader title={t`ArkhamDB Account`} faction="neutral" />}
-          footer={<RoundedFooterButton
-            icon="world"
-            title={t`Connect to ArkhamDB`}
-            onPress={login}
-          />}
-          faction="neutral"
-        >
-          <View style={space.paddingS}>
-            <Text style={typography.text}>
-              { t`ArkhamDB is a popular deck building site where you can manage and share decks with others.\n\nSign in to access your decks or share decks you have created with others.` }
-            </Text>
-          </View>
-        </RoundedFactionBlock>
-      </View>
-    );
-  }, [login, signedIn, typography]);
 
   const [deckIds, deckReasons] = useMemo(() => {
     if (!filterDeck) {
@@ -117,10 +87,9 @@ function MyDecksComponent({
         { !!renderExpandButton && !!deckReasons.length && (
           flatMap(deckReasons, renderExpandButton)
         ) }
-        { signInFooter }
       </View>
     );
-  }, [customFooter, signInFooter, renderExpandButton, deckReasons]);
+  }, [customFooter, renderExpandButton, deckReasons]);
   const [connectionProblemBanner] = useConnectionProblemBanner({ width, arkhamdbState: { error, reLogin } })
   return (
     <DeckListComponent
