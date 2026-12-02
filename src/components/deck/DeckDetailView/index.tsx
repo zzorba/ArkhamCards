@@ -54,7 +54,7 @@ import { useBondedFromCards } from '@components/card/CardDetailView/BondedCardsC
 import FilterBuilder from '@lib/filters';
 import useCardsFromQuery from '@components/card/useCardsFromQuery';
 import ArkhamButton from '@components/core/ArkhamButton';
-import { localizeTag } from '@components/deck/TagChiclet';
+import { localizeTag, tagKey } from '@components/deck/TagChiclet';
 import LatestDeckT from '@data/interfaces/LatestDeckT';
 import useTagPile from '@components/deck/useTagPile';
 import { PARALLEL_JIM_CODE } from '@data/deck/specialMetaSlots';
@@ -177,7 +177,7 @@ function useTagsDialog(
       syncTags(r);
     }
   }, [deck]);
-  const allTagsList = useMemo(() => keys(allTags), [allTags]);
+  const allTagsList = useMemo(() => uniqBy(keys(allTags), tagKey), [allTags]);
   const [tagPile, setAddVisible] = useTagPile({ deckTags, toggleDeckTag, setDeckTag, allTags: allTagsList, editable });
   const { dialog, showDialog } = useDialog({
     title: editable ? t`Edit deck tags` : t`Deck tags`,

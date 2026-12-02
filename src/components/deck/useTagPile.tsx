@@ -1,10 +1,10 @@
 import React, { useState, useCallback, useMemo, useContext } from 'react';
 import { View } from 'react-native';
-import { concat, flatMap, map, sortBy, trim, uniq } from 'lodash';
+import { concat, find, flatMap, map, sortBy, trim, uniqBy } from 'lodash';
 import { c, t } from 'ttag';
 
 import space, { s } from '@styles/space';
-import { FIXED_TAGS, localizeTag, TagChicletButton, unlocalizeTag } from './TagChiclet';
+import { FIXED_TAGS, localizeTag, TagChicletButton, tagKey, unlocalizeTag } from './TagChiclet';
 import { Toggles } from '@components/core/hooks';
 import TextInputLine from '@components/core/NewDialog/TextInputLine';
 import DeckButton from './controls/DeckButton';
@@ -35,23 +35,26 @@ export default function useTagPile({
   const cancelAddTag = useCallback(() => {
     setAddVisible(false);
   }, [setAddVisible]);
-  const onSubmitTag = useCallback(() => {
-    const tag = trim(newTag.replace(/,/g, '')).replace(' ', '-');
-    setDeckTag(unlocalizeTag(tag, lang), true);
-    setAddVisible(false);
-  }, [setDeckTag, setAddVisible, newTag, lang]);
   const sortedTags = useMemo(() => {
     return sortBy(
-      uniq(
+      uniqBy(
         concat(
-          allTags,
+          // The deck's own tags come first so their casing wins, keeping toggles keyed correctly.
           flatMap(deckTags, (value, tag) => value ? tag : []),
+          allTags,
           FIXED_TAGS
-        )
+        ),
+        tagKey
       ),
       t => localizeTag(t)
     );
   }, [allTags, deckTags]);
+  const onSubmitTag = useCallback(() => {
+    const tag = unlocalizeTag(trim(newTag.replace(/,/g, '')).replace(' ', '-'), lang);
+    const existingTag = find(sortedTags, t => tagKey(t) === tagKey(tag));
+    setDeckTag(existingTag || tag, true);
+    setAddVisible(false);
+  }, [setDeckTag, setAddVisible, newTag, lang, sortedTags]);
   return [
     <View key="node" style={{ flexDirection: 'column' }}>
       <View style={[{ flexDirection: 'row', flexWrap: 'wrap' }, space.paddingBottomS]}>

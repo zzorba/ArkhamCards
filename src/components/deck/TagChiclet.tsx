@@ -31,8 +31,13 @@ export const FIXED_TAGS = [
   'theme',
 ];
 
+/** Tags are compared case-insensitively; use this key whenever matching or de-duplicating them. */
+export function tagKey(tag: string): string {
+  return tag.toLowerCase();
+}
+
 function translateTag(tag: string) {
-  switch(tag) {
+  switch(tagKey(tag)) {
     case 'guardian':
       return t`Guardian`;
     case 'rogue':

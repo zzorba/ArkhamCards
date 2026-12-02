@@ -13,6 +13,7 @@ import LatestDeckT from '@data/interfaces/LatestDeckT';
 import { useDebounce } from 'use-debounce';
 import ArkhamLargeList from '@components/core/ArkhamLargeList';
 import ThinDeckListRow from './ThinDeckListRow';
+import { tagKey } from '@components/deck/TagChiclet';
 
 interface Props {
   deckIds: MiniDeckT[];
@@ -78,7 +79,7 @@ export default function DeckList({
         if (!investigator) {
           return true;
         }
-        if (chosenTags.length && !every(chosenTags, tag => deckId.tags?.length ? !!find(deckId.tags || [], t => tag === t) : tag === investigator.factionCode())) {
+        if (chosenTags.length && !every(chosenTags, tag => deckId.tags?.length ? !!find(deckId.tags || [], t => tagKey(tag) === tagKey(t)) : tagKey(tag) === investigator.factionCode())) {
           return false;
         }
         return searchMatchesText(searchTerm, [deckId.name, investigator.name]);
