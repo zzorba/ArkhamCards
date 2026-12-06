@@ -50,7 +50,7 @@ export async function signInFlow(): Promise<SignInResult> {
 }
 
 export async function signOutFlow() {
-  Keychain.resetInternetCredentials({ service: 'dissonantvoices' });
+  Keychain.resetInternetCredentials({ server: 'dissonantvoices' });
 }
 
 interface DissonantVoicesAuthResponse {
