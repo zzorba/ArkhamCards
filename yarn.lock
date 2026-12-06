@@ -14915,10 +14915,10 @@ verror@1.10.0:
     core-util-is "1.0.2"
     extsprintf "^1.2.0"
 
-victory-native@41.20.1:
-  version "41.20.1"
-  resolved "https://registry.npmjs.org/victory-native/-/victory-native-41.20.1.tgz#476e7a07d2e266d7018523d694673db4472fa7da"
-  integrity sha512-wz+T0WqmYe7qydwuDrMcsGcXsO3acEVEKG7iw6xlHvy+ul8LBA2YSlHAoz3uM2CkOnTCWFWH3t37qlZrn1zHUg==
+victory-native@42.0.1:
+  version "42.0.1"
+  resolved "https://registry.npmjs.org/victory-native/-/victory-native-42.0.1.tgz#f77afd6400a5c8fd720df11b05bc23a7ee00b212"
+  integrity sha512-W3dNBMeRtZ8AQGBkV1PrYYKLFSstTy6uulmlJJFch4hvPX/R1xH1VJXzZopK6GGbcq/ejcr8WwntWwhqTo0lzA==
   dependencies:
     d3-scale "^4.0.2"
     d3-shape "^3.2.0"

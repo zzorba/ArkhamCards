@@ -178,7 +178,7 @@
     "use-debounced-effect-hook": "1.1.62",
     "utf8": "3.0.0",
     "utility-types": "3.10.0",
-    "victory-native": "41.20.1"
+    "victory-native": "42.0.1"
   },
   "devDependencies": {
     "@babel/core": "^7.29.0",
