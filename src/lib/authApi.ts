@@ -1,10 +1,32 @@
 import { flatMap, filter, keys, map, omit, trim, forEach } from 'lodash';
+import { t } from 'ttag';
 
 import { getAccessToken } from './auth';
 import { getEnvVar } from './env';
 import { Deck, DeckMeta, DeckProblemType, ArkhamDbApiDeck, ArkhamDbDeck } from '@actions/types';
 
 const OAUTH_SITE = getEnvVar('OAUTH_SITE');
+
+const NETWORK_RETRY_DELAY_MS = 2000;
+
+// fetch only rejects when no response came back at all (no signal, DNS failure, etc).
+// Idempotent requests get one retry after a short delay before we give up.
+async function fetchArkhamDb(uri: string, options: RequestInit, idempotent: boolean): Promise<Response> {
+  try {
+    return await fetch(uri, options);
+  } catch (e) {
+    console.log(e);
+    if (idempotent) {
+      await new Promise(resolve => setTimeout(resolve, NETWORK_RETRY_DELAY_MS));
+      try {
+        return await fetch(uri, options);
+      } catch (retryError) {
+        console.log(retryError);
+      }
+    }
+    throw new Error(t`Could not reach ArkhamDB. Please check your connection and try again.`);
+  }
+}
 
 interface Params {
   [key: string]: string | number;
@@ -88,7 +110,7 @@ export async function decks(existingLastModified?: string): Promise<DecksRespons
     method: 'GET',
     headers,
   };
-  const response = await fetch(uri, options);
+  const response = await fetchArkhamDb(uri, options, true);
   if (response.status === 304) {
     const result: DecksResponse = {
       cacheHit: true,
@@ -116,9 +138,9 @@ export async function loadDeck(id: number): Promise<ArkhamDbDeck> {
     throw new Error('badAccessToken');
   }
   const uri = `${OAUTH_SITE}api/oauth2/deck/load/${id}?access_token=${accessToken}`;
-  const response = await fetch(uri, {
+  const response = await fetchArkhamDb(uri, {
     method: 'GET',
-  });
+  }, true);
   if (response.status === 500) {
     throw new Error('Not Found');
   }
@@ -141,9 +163,9 @@ export async function deleteDeck(id: number, deleteAllVersion: boolean): Promise
   if (deleteAllVersion) {
     uri += '&all';
   }
-  const response = await fetch(uri, {
+  const response = await fetchArkhamDb(uri, {
     method: 'DELETE',
-  });
+  }, true);
   if (response.status === 500) {
     throw new Error('Not Found');
   }
@@ -205,13 +227,13 @@ export async function newDeck(investigator: string, name: string, tabooSetId?: n
   if (tabooSetId) {
     params.taboo = tabooSetId;
   }
-  const response = await fetch(uri, {
+  const response = await fetchArkhamDb(uri, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
     },
     body: encodeParams(params),
-  });
+  }, false);
   try {
     const json = await response.json();
     if (!json.success) {
@@ -269,13 +291,13 @@ export async function saveDeck(
     bodyParams.tags = tags;
   }
   const body = encodeParams(bodyParams);
-  const json = await fetch(uri, {
+  const json = await fetchArkhamDb(uri, {
     method: 'PUT',
     headers: {
       'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
     },
     body,
-  }).then(response => {
+  }, true).then(response => {
     if (response.status !== 200) {
       throw new Error(`Non-200 Status: ${response.status}`);
     }
@@ -315,13 +337,13 @@ export async function upgradeDeck(
     params.exiles = exiles;
   }
   const body = encodeParams(params);
-  const json = await fetch(uri, {
+  const json = await fetchArkhamDb(uri, {
     method: 'PUT',
     headers: {
       'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
     },
     body,
-  }).then(response => {
+  }, false).then(response => {
     if (response.status !== 200) {
       throw new Error(`Non-200 Status: ${response.status}`);
     }

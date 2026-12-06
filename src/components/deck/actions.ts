@@ -383,7 +383,7 @@ export const saveDeckUpgrade = (
           // retry
           () => {
             dispatch(saveDeckUpgrade(userId, actions, deck, xp, exileCounts))
-              .then(deck => resolve(deck));
+              .then(deck => resolve(deck), reject);
           },
           () => {
             dispatch(login());
@@ -486,7 +486,7 @@ export const saveDeckChanges = (
           reject,
           () => {
             dispatch(saveDeckChanges(userId, actions, deck, changes))
-              .then(deck => resolve(deck));
+              .then(deck => resolve(deck), reject);
           },
           // login
           () => {
@@ -584,7 +584,7 @@ export const saveNewDeck = (
           },
           reject,
           () => {
-            dispatch(saveNewDeck(userId, actions, params)).then(deck => resolve(deck));
+            dispatch(saveNewDeck(userId, actions, params)).then(deck => resolve(deck), reject);
           },
           // login
           () => {
