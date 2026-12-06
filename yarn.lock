@@ -1644,10 +1644,10 @@
   resolved "https://registry.npmjs.org/@bcoe/v8-coverage/-/v8-coverage-0.2.3.tgz#75a2e8b51cb758a7553d6804a5932d7aace75c39"
   integrity sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw==
 
-"@blazejkustra/react-native-alert@^1.0.0":
-  version "1.0.0"
-  resolved "https://registry.npmjs.org/@blazejkustra/react-native-alert/-/react-native-alert-1.0.0.tgz#a456b368361a7792c864e5f73d500af7a4215dc8"
-  integrity sha512-bgvKlnhfS39vz38BSBdHk1smVME0Nf5tJEzgoQOIPpci8KuTBcOORa93B2PV3/S5a0QkR1d8nW2yw76HDj6zqQ==
+"@blazejkustra/react-native-alert@^1.1.1":
+  version "1.1.1"
+  resolved "https://registry.npmjs.org/@blazejkustra/react-native-alert/-/react-native-alert-1.1.1.tgz#932cfcccf4bd8c5788791ebe21c9c301db1237ad"
+  integrity sha512-uO9SputQ2ZvNnwR13AmhBe2XlKRqkBU1TYPGS2hSf+G/C+WqZA3UUa94iRxdRtHXjtnynQ0bohhTPXxeZSiXlg==
 
 "@envelop/core@^5.2.3", "@envelop/core@^5.3.0":
   version "5.3.2"
@@ -4045,10 +4045,10 @@
   resolved "https://registry.npmjs.org/@react-native-community/netinfo/-/netinfo-12.0.1.tgz#fec75f4093c27778479d8927b4f51f133b8a13a4"
   integrity sha512-P/3caXIvfYSJG8AWJVefukg+ZGRPs+M4Lp3pNJtgcTYoJxCjWrKQGNnCkj/Cz//zWa/avGed0i/wzm0T8vV2IQ==
 
-"@react-native-documents/picker@^10.1.7":
-  version "10.1.7"
-  resolved "https://registry.npmjs.org/@react-native-documents/picker/-/picker-10.1.7.tgz#3c2890d89d5c76f375cb94149e90d07128324012"
-  integrity sha512-Tb8SPU+pHxrSJmDHBozSUStIPeyFHTHLrU3MW0N3sUAioLd5z+nmUdypfg5fs+Yzp7KTxVW06APe2HLB1ysLww==
+"@react-native-documents/picker@^12.1.0":
+  version "12.1.0"
+  resolved "https://registry.npmjs.org/@react-native-documents/picker/-/picker-12.1.0.tgz#495e3fd1fd65be22b8c119af24389efab5eda645"
+  integrity sha512-+VcsjUSVSsH5VuxC6zhaXfGnaXbTsdMdBsih7aimGHr/Q+JDk2IO7pmhV/yaFDXMOsfB2uvo4s+HMUvTKpxvmQ==
 
 "@react-native-firebase/analytics@^23.5.0":
   version "23.5.0"
