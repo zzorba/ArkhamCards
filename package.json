@@ -100,6 +100,7 @@
     "expo-image": "~57.0.3",
     "expo-keep-awake": "~57.0.1",
     "expo-key-event": "^1.8.3",
+    "expo-restore-credentials": "0.1.1",
     "expo-splash-screen": "~57.0.8",
     "flatted": "3.3.1",
     "graphql": "16.8.1",

@@ -137,6 +137,8 @@ module.exports = {
       '@react-native-firebase/auth',
       '@react-native-firebase/crashlytics',
       './plugins/withCrashlyticsNativeSymbols.js',
+      'expo-restore-credentials',
+      './plugins/withKeychainBackupExclusion.js',
       [
         'expo-build-properties',
         {

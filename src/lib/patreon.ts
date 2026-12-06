@@ -1,6 +1,8 @@
 import * as Keychain from 'react-native-keychain';
 import * as WebBrowser from 'expo-web-browser';
 
+import { scheduleRestoreSync } from './restoreCredentials';
+
 const WORKERS_BASE = 'https://workers.arkhamcards.com/arkham-cards/v1';
 
 // Patreon campaign IDs — any active paid membership in these grants audio access.
@@ -28,6 +30,7 @@ async function saveTokens(tokens: StoredTokens): Promise<void> {
     'patreon',
     JSON.stringify(tokens)
   );
+  scheduleRestoreSync();
 }
 
 async function loadTokens(): Promise<StoredTokens | null> {
@@ -138,6 +141,7 @@ export async function completeSignInFromRedirect(redirectUrl: string): Promise<S
   const isPatron = await checkIsPatron(access_token);
   if (!isPatron) {
     await Keychain.resetInternetCredentials({ server: KEYCHAIN_SERVICE });
+    scheduleRestoreSync();
     return {
       success: false,
       error: 'No active paid membership found for Mythos Busters on Patreon.',
@@ -165,6 +169,7 @@ export async function signInFlow(): Promise<SignInResult> {
 
 export async function signOutFlow(): Promise<void> {
   await Keychain.resetInternetCredentials({ server: KEYCHAIN_SERVICE });
+  scheduleRestoreSync();
 }
 
 export async function verifyLogin(): Promise<boolean> {
