@@ -487,6 +487,22 @@ export function campaignScenarios(cycleCode: CampaignCycleCode): Scenario[] {
         { name: t`Lucid Nightmare`, code: 'Lucid Nightmare', pack_code: 'zaw' },
         { name: t`Epilogue`, code: 'aw_epilogue', pack_code: 'zaw', interlude: true },
       ];
+    case CIRCUS_EX_MORTIS:
+      return [
+        { name: t`Prologue`, code: 'zcx_prologue', pack_code: 'zcxc', interlude: true },
+        { name: t`One Night Only`, code: 'zcx_one_night_only', pack_code: 'zcxc' },
+        { name: t`The Primrose Path`, code: 'zcx_primrose_path', pack_code: 'zcxc' },
+        { name: t`The Future and the Past`, code: 'zcx_future_and_past', pack_code: 'zcxc', interlude: true },
+        { name: t`Harm's Way`, code: 'zcx_harms_way', pack_code: 'zcxc' },
+        { name: t`All Points West`, code: 'zcx_all_points_west', pack_code: 'zcxc' },
+        { name: t`Written in Stone`, code: 'zcx_written_in_stone', pack_code: 'zcxc', interlude: true },
+        { name: t`Piper at the Gates of Dawn`, code: 'zcx_piper_at_the_gates_of_dawn', pack_code: 'zcxc' },
+        { name: t`Bacchanalia`, code: 'zcx_bacchanalia', pack_code: 'zcxc' },
+        { name: t`Good Omens`, code: 'zcx_good_omens', pack_code: 'zcxc', interlude: true },
+        { name: t`Red Sunrise`, code: 'zcx_red_sunrise', pack_code: 'zcxc' },
+        { name: t`Thousand to One`, code: 'zcx_thousand_to_one', pack_code: 'zcxc' },
+        { name: t`Epilogue`, code: 'zcx_epilogue', pack_code: 'zcxc', interlude: true },
+      ]
     case TDC:
       return [];
 
@@ -500,7 +516,6 @@ export function campaignScenarios(cycleCode: CampaignCycleCode): Scenario[] {
     case FOF:
     case HEART_OF_DARKNESS:
     case OZ:
-    case CIRCUS_EX_MORTIS:
 
       return [];
     default: {
