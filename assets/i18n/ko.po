@@ -5817,7 +5817,7 @@ msgid "Simeon Atwood"
 msgstr ""
 
 msgid "William Hemlock"
-msgstr ""
+msgstr "윌리엄 헴록"
 
 msgid "River Hawthorne"
 msgstr ""
@@ -6244,19 +6244,19 @@ msgid "View on arkham.build"
 msgstr ""
 
 msgid "Brethren of Ash"
-msgstr ""
+msgstr "잿불 결사단"
 
 msgid "Spreading Flames"
-msgstr ""
+msgstr "번지는 불길"
 
 msgid "Smoke and Mirrors"
-msgstr ""
+msgstr "연기 속 눈가림"
 
 msgid "Queen of Ash"
-msgstr ""
+msgstr "잿불의 여왕"
 
 msgid "Core (2026)"
-msgstr ""
+msgstr "기본판 (2026)"
 
 msgid "Investigator Decks"
 msgstr ""
