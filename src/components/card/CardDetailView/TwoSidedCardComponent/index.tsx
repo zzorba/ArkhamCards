@@ -25,6 +25,8 @@ import PlayerCardImage from '../PlayerCardImage';
 import EnemyStatLine from './EnemyStatLine';
 import SlotIcon from './SlotIcon';
 import StyleContext from '@styles/StyleContext';
+import { simplifiedChineseCardBoldItalic } from '@styles/simplifiedChineseCardText';
+import LanguageContext from '@lib/i18n/LanguageContext';
 import CardDetailHeader from './CardDetailHeader';
 import CardFooterInfo from './CardFooterInfo';
 import CardFooterButton from './CardFooterButton';
@@ -72,6 +74,8 @@ export default function TwoSidedCardComponent(props: Props) {
   const { pressable, card, backCard, linked, notFirst, simple, width } = props;
   const custom = card.custom();
   const { backgroundStyle, fontScale, shadow, colors, typography } = useContext(StyleContext);
+  const { lang, usePingFang } = useContext(LanguageContext);
+  const traitFont = usePingFang && lang === 'zh-cn' ? simplifiedChineseCardBoldItalic : typography.boldItalic;
   const [showBack, toggleShowBack] = useFlag(props.showBack ?? false);
   const isHorizontal = card.type_code === 'act' ||
     card.type_code === 'agenda' ||
@@ -169,7 +173,7 @@ export default function TwoSidedCardComponent(props: Props) {
         <View style={styles.column}>
           { typeLine }
           { !!card.traits && (
-            <Text style={[typography.small, typography.boldItalic]} numberOfLines={2} ellipsizeMode="tail">
+            <Text style={[typography.small, traitFont]} numberOfLines={2} ellipsizeMode="tail">
               { card.traits }
             </Text>
           ) }
@@ -195,7 +199,7 @@ export default function TwoSidedCardComponent(props: Props) {
         ) }
       </View>
     );
-  }, [card, typography, typeLine, testIcons]);
+  }, [card, typography, traitFont, typeLine, testIcons]);
 
   const playdataBlock = useMemo(() => {
     if (card.type_code === 'scenario') {
@@ -297,7 +301,7 @@ export default function TwoSidedCardComponent(props: Props) {
                 <View style={styles.metadataBlock}>
                   { typeLine }
                   { !!card.traits && (
-                    <Text style={[typography.small, typography.boldItalic]} numberOfLines={2} ellipsizeMode="tail">
+                    <Text style={[typography.small, traitFont]} numberOfLines={2} ellipsizeMode="tail">
                       { card.traits }
                     </Text>
                   ) }
@@ -331,7 +335,7 @@ export default function TwoSidedCardComponent(props: Props) {
       </View>
     );
   }, [props.showBack, backCard, card, simple, width, linked, shadow.large,
-    colors, backgroundStyle, typography, showBack, typeLine, cardFooter, flavorFirst,
+    colors, backgroundStyle, typography, traitFont, showBack, typeLine, cardFooter, flavorFirst,
     toggleShowBack, showTaboo, showFaq]);
 
   const image = useMemo(() => {
