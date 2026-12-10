@@ -15,6 +15,10 @@ interface Props {
 export default function CardFooterInfo({ card }: Props) {
   const { colors, fontScale, typography } = useContext(StyleContext);
   const quantity = card.quantity || 0;
+  const { cycle_code: cycleCode, pack_code: packCode } = card;
+  const usePackIcon = card.custom() || cycleCode === 'return' || cycleCode === 'core' ||
+    cycleCode === 'investigator' || cycleCode === 'investigator_decks_ch2';
+  const packIconCode = usePackIcon ? packCode : cycleCode || packCode;
   return (
     <View style={[styles.wrapper, { borderColor: colors.L10 }, TINY_PHONE ? { flexDirection: 'column', alignItems: 'flex-end' } : {}]}>
       <View style={styles.left}>
@@ -98,11 +102,7 @@ export default function CardFooterInfo({ card }: Props) {
             </Text>
             <View style={styles.icon}>
               <EncounterIcon
-                encounter_code={
-                  card.custom() || card.cycle_code === 'return' || card.cycle_code === 'core' ?
-                    card.pack_code :
-                    (card.cycle_code || card.pack_code)
-                }
+                encounter_code={packIconCode}
                 pack
                 size={14 * fontScale}
                 color={colors.darkText}

@@ -11,6 +11,7 @@ import LanguageContext from '@lib/i18n/LanguageContext';
 import { ArkhamSlimIcon as ArkhamIcon } from '@icons/ArkhamIcon';
 import { ARKHAM_SLIM_GLYPHS } from '@generated/arkhamSlimGlyphs';
 import { m, s } from '@styles/space';
+import { simplifiedChineseCardBoldItalic, simplifiedChineseCardItalic } from '@styles/simplifiedChineseCardText';
 
 interface Props {
   text: string;
@@ -143,7 +144,8 @@ function preprocessText(text: string, noBullet?: boolean, onLinkPress?: boolean)
 }
 
 export default function CardTextComponent({ text, onLinkPress, sizeScale = 1, noBullet, isCard, flavorText, textAlignment }: Props) {
-  const { usePingFang } = useContext(LanguageContext);
+  const { lang, usePingFang } = useContext(LanguageContext);
+  const useChineseItalic = usePingFang && lang === 'zh-cn';
   const context = useContext(StyleContext);
 
   const cleanText = useMemo(() => preprocessText(text, noBullet, !!onLinkPress), [text, noBullet, onLinkPress]);
@@ -172,12 +174,22 @@ export default function CardTextComponent({ text, onLinkPress, sizeScale = 1, no
   }), [context.fontScale, sizeScale]);
 
   // Helper to create platform-specific text styles
-  const createTextStyle = useCallback((styleType: 'regular' | 'bold' | 'italic' | 'bolditalic', extraStyle?: any) => {
+  const createTextStyle = useCallback((styleType: 'regular' | 'bold' | 'italic' | 'bolditalic', extraStyle?: TextStyle): TextStyle => {
     const baseStyle = {
       ...scaledSize(16),
       color: context.colors.darkText,
       ...extraStyle,
     };
+
+    if (useChineseItalic) {
+      const chineseStyles: Record<typeof styleType, TextStyle> = {
+        regular: { fontFamily: 'PingFangTC', fontWeight: '400', fontStyle: 'normal' },
+        bold: { fontFamily: 'PingFangTC', fontWeight: '700', fontStyle: 'normal' },
+        italic: simplifiedChineseCardItalic,
+        bolditalic: simplifiedChineseCardBoldItalic,
+      };
+      return { ...baseStyle, ...chineseStyles[styleType] };
+    }
 
     if (usePingFang) {
       return { ...baseStyle, fontFamily: 'PingFangTC' };
@@ -202,7 +214,7 @@ export default function CardTextComponent({ text, onLinkPress, sizeScale = 1, no
       bolditalic: { fontFamily: 'Alegreya', fontWeight: '700', fontStyle: 'italic' },
     };
     return { ...baseStyle, ...iosStyleMap[styleType] };
-  }, [context, usePingFang, scaledSize]);
+  }, [context, useChineseItalic, usePingFang, scaledSize]);
 
   const renderArkhamIcon = useCallback((iconName: string, size?: number) => {
     const translatedIconName = BAD_ICON_NAMES[iconName] || iconName;
@@ -438,13 +450,17 @@ export default function CardTextComponent({ text, onLinkPress, sizeScale = 1, no
     return <React.Fragment key={key}>{children}</React.Fragment>;
   }, [renderDomNode]);
 
+  const baseTextFont = useMemo<TextStyle>(() => useChineseItalic && flavorText ? simplifiedChineseCardItalic : ({
+    fontFamily: usePingFang ? 'PingFangTC' : Platform.OS === 'android' ? (flavorText ? 'Alegreya-Italic' : 'Alegreya-Regular') : 'Alegreya',
+    ...(flavorText && Platform.OS !== 'android' && { fontStyle: 'italic' as const }),
+  }), [useChineseItalic, usePingFang, flavorText]);
+
   // Create base text style to use for all text
   const baseTextStyle = useMemo(() => ({
-    fontFamily: usePingFang ? 'PingFangTC' : Platform.OS === 'android' ? (flavorText ? 'Alegreya-Italic' : 'Alegreya-Regular') : 'Alegreya',
+    ...baseTextFont,
     fontSize: 16 * context.fontScale * sizeScale,
     color: context.colors.darkText,
-    ...(flavorText && Platform.OS !== 'android' && { fontStyle: 'italic' as const }),
-  }), [usePingFang, context, sizeScale, flavorText]);
+  }), [baseTextFont, context, sizeScale]);
 
   // Custom rules for react-native-markdown-display
   const rules: RenderRules = useMemo(() => {
@@ -732,24 +748,22 @@ export default function CardTextComponent({ text, onLinkPress, sizeScale = 1, no
         textAlign: textAlignment || 'left',
       },
       paragraph: {
-        fontFamily: usePingFang ? 'PingFangTC' : Platform.OS === 'android' ? (flavorText ? 'Alegreya-Italic' : 'Alegreya-Regular') : 'Alegreya',
+        ...baseTextFont,
         fontSize: baseFontSize,
         marginTop: 4,
         marginBottom: 4,
         color: context.colors.darkText,
         textAlign: textAlignment || 'left',
-        ...(flavorText && Platform.OS !== 'android' && { fontStyle: 'italic' as const }),
         ...(Platform.OS === 'android' && {
           includeFontPadding: false,
           textAlignVertical: 'center' as const,
         }),
       },
       text: {
-        fontFamily: usePingFang ? 'PingFangTC' : Platform.OS === 'android' ? (flavorText ? 'Alegreya-Italic' : 'Alegreya-Regular') : 'Alegreya',
+        ...baseTextFont,
         fontSize: baseFontSize,
         color: context.colors.darkText,
         textAlign: textAlignment || 'left',
-        ...(flavorText && Platform.OS !== 'android' && { fontStyle: 'italic' as const }),
       },
       strong: {
         fontFamily: usePingFang ? 'PingFangTC' : Platform.OS === 'android' ? 'Alegreya-Bold' : 'Alegreya',
@@ -823,7 +837,7 @@ export default function CardTextComponent({ text, onLinkPress, sizeScale = 1, no
         padding: 8,
       },
     });
-  }, [context, usePingFang, isCard, sizeScale, flavorText, textAlignment]);
+  }, [context, baseTextFont, usePingFang, isCard, sizeScale, textAlignment]);
 
   return (
     <Markdown
