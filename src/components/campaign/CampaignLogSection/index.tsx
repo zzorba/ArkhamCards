@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo } from 'react';
-import { InteractionManager, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { t } from 'ttag';
 import { map } from 'lodash';
 
@@ -39,7 +39,7 @@ export default function CampaignLogSection(props: Props) {
     allInvestigators,
   } = props;
   const delayedUpdateCampaignNotes = useCallback((campaignNotes: CampaignNotes) => {
-    InteractionManager.runAfterInteractions(() => {
+    requestIdleCallback(() => {
       updateCampaignNotes(campaignNotes);
     });
   }, [updateCampaignNotes]);

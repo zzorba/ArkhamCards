@@ -22,7 +22,7 @@ export function TouchableOpacity({ style, children, disabled, onPress, activeOpa
   return (
     <Pressable
       style={style}
-      disabled={disabled}
+      disabled={disabled ?? undefined}
       onPressIn={onPressIn}
       onPressOut={onPressOut}
       onPress={onPress}
@@ -51,7 +51,7 @@ export function TouchableQuickSize({ style, children, disabled, onPress, activeS
   return (
     <Pressable
       style={style}
-      disabled={disabled}
+      disabled={disabled ?? undefined}
       onPressIn={onPressIn}
       onPress={onPress}
       unstable_pressDelay={50}
@@ -83,7 +83,7 @@ export function TouchableShrink({ style, children, disabled, onPress, activeScal
   return (
     <Pressable
       style={style}
-      disabled={disabled}
+      disabled={disabled ?? undefined}
       onPressIn={onPressIn}
       onPressOut={onPressOut}
       onPress={onPress}

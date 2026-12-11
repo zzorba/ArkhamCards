@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Platform, TextInput, View } from 'react-native';
+import { Platform, TextInputInstance, View } from 'react-native';
 import { t } from 'ttag';
 
 import NewDialog from '@components/core/NewDialog';
@@ -16,7 +16,7 @@ export type AddSectionFunction = (
 
 export default function useAddCampaignNoteSectionDialog(): [React.ReactNode, (addSection: AddSectionFunction) => void] {
   const addSectionRef = useRef<AddSectionFunction | null>(null);
-  const textInputRef = useRef<TextInput>(null);
+  const textInputRef = useRef<TextInputInstance>(null);
   const [name, setName] = useState('');
   const [perInvestigator, toggleInvestigator, setPerInvestigator] = useFlag(false);
   const [isCount, toggleCount, setIsCount] = useFlag(false);

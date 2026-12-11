@@ -23,7 +23,7 @@ export default function useOAuthRedirectHandler(): void {
   const handledUrls = useRef<Set<string>>(new Set());
 
   useEffect(() => {
-    const handleUrl = (url: string | null): void => {
+    const handleUrl = (url: string | null | undefined): void => {
       if (!url || handledUrls.current.has(url)) {
         return;
       }
