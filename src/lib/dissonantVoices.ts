@@ -2,13 +2,17 @@ import * as Keychain from 'react-native-keychain';
 import { t } from 'ttag';
 import * as AuthSession from 'expo-auth-session';
 
+import { scheduleRestoreSync } from './restoreCredentials';
+
 const discovery = {
   authorizationEndpoint: 'https://north101.co.uk/api/authorize',
   tokenEndpoint: 'https://north101.co.uk/api/token',
 };
 
 export async function saveAuthResponse(accessToken: string) {
-  return Keychain.setInternetCredentials('dissonantvoices', 'dissonantvoices', accessToken);
+  const result = await Keychain.setInternetCredentials('dissonantvoices', 'dissonantvoices', accessToken);
+  scheduleRestoreSync();
+  return result;
 }
 
 export async function getAccessToken() {
@@ -50,7 +54,8 @@ export async function signInFlow(): Promise<SignInResult> {
 }
 
 export async function signOutFlow() {
-  Keychain.resetInternetCredentials({ server: 'dissonantvoices' });
+  await Keychain.resetInternetCredentials({ server: 'dissonantvoices' });
+  scheduleRestoreSync();
 }
 
 interface DissonantVoicesAuthResponse {

@@ -2,6 +2,7 @@ import * as Keychain from 'react-native-keychain';
 
 import { authorize, completeAuthorization, refresh, revoke, AppAuthConfig, AUTH_ALREADY_COMPLETED } from './OAuthWrapper';
 import { getEnvVar } from './env';
+import { scheduleRestoreSync } from './restoreCredentials';
 
 const PROVIDER = 'arkhamdb';
 
@@ -29,6 +30,7 @@ async function saveAuthResponse(
 ): Promise<string | null> {
   const serialized = JSON.stringify(response);
   await Keychain.setGenericPassword('arkhamdb', serialized);
+  scheduleRestoreSync();
   return response.accessToken;
 }
 
@@ -172,6 +174,7 @@ export async function signOutFlow(): Promise<void> {
     // Ignore the error, if any
   }
   await Keychain.resetGenericPassword();
+  scheduleRestoreSync();
 }
 
 export default {

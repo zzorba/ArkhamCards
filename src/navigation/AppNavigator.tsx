@@ -16,6 +16,7 @@ import MyDecksView from '@components/decklist/MyDecksView';
 import MyCampaignsView from '@components/campaign/MyCampaignsView';
 import SettingsView from '@components/settings/SettingsView';
 import useOAuthRedirectHandler from '@lib/useOAuthRedirectHandler';
+import useRestoreSignIns from '@lib/useRestoreSignIns';
 import useFanMadeContentSync from '@data/hooks/useFanMadeContentSync';
 
 // Deck screens
@@ -1018,6 +1019,8 @@ function AppNavigatorInner({ navigationRef }: {
   // Completes OAuth logins interrupted by the OS killing the app while the
   // external browser was open (Android memory pressure).
   useOAuthRedirectHandler();
+  // Zero-tap sign-in restoration on a new Android device.
+  useRestoreSignIns();
   // Fan-made cards come with decks rather than the card sync.
   useFanMadeContentSync();
   const routeNameRef = useRef<string | undefined>(undefined);

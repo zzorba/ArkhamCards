@@ -7480,6 +7480,11 @@ expo-plugin-ios-static-libraries@^1.0.4:
   dependencies:
     "@expo/config-plugins" "^9.0.0"
 
+expo-restore-credentials@0.1.1:
+  version "0.1.1"
+  resolved "https://registry.npmjs.org/expo-restore-credentials/-/expo-restore-credentials-0.1.1.tgz#4e11de44d72409472340b279059d8b87439ad269"
+  integrity sha512-55cazFA0R8iALLMvqblRT3F1fX5y6rnvU7+/+bsJICs0gdZMKXzvafAdMaBhAvJuC7yFv4pxhE3Wk2vfSYHxkQ==
+
 expo-server@^57.0.3:
   version "57.0.3"
   resolved "https://registry.npmjs.org/expo-server/-/expo-server-57.0.3.tgz#02e038a85453f1f4eb00024256b4b3cab949cace"

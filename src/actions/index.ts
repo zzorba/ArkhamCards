@@ -41,6 +41,7 @@ import { getAccessToken, signInFlow, signOutFlow, completeSignInFromRedirect } f
 import * as dissonantVoices from '@lib/dissonantVoices';
 import * as patreon from '@lib/patreon';
 import * as arkhamBuildAuth from '@lib/arkhamBuildAuth';
+import { restoreSignInsOnNewDevice, scheduleRestoreSync } from '@lib/restoreCredentials';
 import { fetchDecks as fetchArkhamBuildDecks, getProfile as getArkhamBuildProfile } from '@lib/arkhamBuildApi';
 import { addFanMadeContent, flushFanMadeContent } from '@data/fanMadeContent';
 import { decks } from '@lib/authApi';
@@ -301,6 +302,39 @@ export function completeArkhamBuildLoginFromRedirect(
       } else {
         dispatch({ type: ARKHAM_BUILD_LOGIN_ERROR, error: response.error ?? 'Unknown error' });
       }
+    });
+  };
+}
+
+/**
+ * Run once at launch. On a new Android device, silently restores the sign-ins from the
+ * previous device (see @lib/restoreCredentials); then makes sure this device's restore
+ * vault is up to date.
+ */
+export function restoreSignIns(): ThunkAction<void, AppState, unknown, Action<string>> {
+  return (dispatch): void => {
+    restoreSignInsOnNewDevice().then((restored) => {
+      forEach(restored, (service) => {
+        switch (service) {
+          case 'arkhamdb':
+            dispatch({ type: ARKHAMDB_LOGIN });
+            dispatch(refreshMyDecks(false));
+            break;
+          case 'arkhamBuild':
+            dispatch({ type: ARKHAM_BUILD_LOGIN });
+            dispatch(refreshMyArkhamBuildDecks());
+            break;
+          case 'patreon':
+            dispatch(patreonVerifyLogin());
+            break;
+          case 'dissonantVoices':
+            dispatch(dissonantVoicesVerifyLogin());
+            break;
+        }
+      });
+      // Must come after the restore attempt: an early sync on a new device would see an
+      // empty keychain before the restore has refilled it.
+      scheduleRestoreSync();
     });
   };
 }
