@@ -787,19 +787,19 @@ msgstr "Chaosbeutel"
 msgid "Adjust Weakness Set"
 msgstr "Schwächeset anpassen"
 
-#. eslint-disable prefer-template 
+#. eslint-disable prefer-template
 msgid "This deck contains several basic weaknesses"
 msgstr "Dieses Deck enthält mehrere Grundschwächen"
 
-#. eslint-disable prefer-template 
+#. eslint-disable prefer-template
 msgid "This deck contains a basic weakness"
 msgstr "Dieses Deck enthält eine Grundschwäche"
 
-#. eslint-disable prefer-template 
+#. eslint-disable prefer-template
 msgid "Do you want to remove them from the campaign’s Basic Weakness set?"
 msgstr "Willst du sie aus dem Grundschwächenset der Kampagne entfernen?"
 
-#. eslint-disable prefer-template 
+#. eslint-disable prefer-template
 msgid "Do you want to remove it from the campaign’s Basic Weakness set?"
 msgstr "Willst du es aus dem Grundschwächenset der Kampagne entfernen?"
 
@@ -2125,7 +2125,7 @@ msgid "Experience Cost"
 msgstr "Erfahrungspunktkosten"
 
 msgid "Custom scenario"
-msgstr "Fanszenario"
+msgstr "Benutzerdefiniertes Szenario"
 
 msgid ""
 "Campaign A and Campaign B\n"
@@ -4704,7 +4704,7 @@ msgid "Show all available cards for parallel"
 msgstr "Zeige alle verfügbaren Karten von Parallel"
 
 msgid "Show fan-made cards"
-msgstr "Fan-made Karten anzeigen"
+msgstr "Fan-Karten anzeigen"
 
 msgid "Reset onboarding"
 msgstr "Einführung zurücksetzen"
@@ -5091,7 +5091,7 @@ msgid "Beta"
 msgstr "Beta"
 
 msgid "Check for card updates"
-msgstr "Prüfe Verfügbarkeit von neuen Karten"
+msgstr "Auf Karten-Updates prüfen"
 
 msgid "Choose slot to remove"
 msgstr "Wähle Slot zum Entfernen"
@@ -6146,7 +6146,7 @@ msgid "Starter decks"
 msgstr "Starter-Decks"
 
 msgid "Fan-made Cycles"
-msgstr "Fan-gemachte Zyklen"
+msgstr "Fan-Zyklen"
 
 msgid "Legacy"
 msgstr "Legacy"
@@ -6331,7 +6331,7 @@ msgid "This draft uses the deck's selected card pool."
 msgstr "Dieser Draft nutzt den gewählten Kartenpool des Decks."
 
 msgid "Fan-Made"
-msgstr "Von Fans erstellt"
+msgstr "Von Fans"
 
 msgid "Blood"
 msgstr "Blut"
@@ -6382,7 +6382,7 @@ msgid "Circus Ex Mortis"
 msgstr ""
 
 msgid "Custom Content"
-msgstr ""
+msgstr "Benutzerdefiniert"
 
 msgid ""
 "Looks like you are trying to undo a deck upgrade.\n"
@@ -6391,6 +6391,11 @@ msgid ""
 "\n"
 "You can view the deck and delete the most recent 'upgrade' to put things back the way they were."
 msgstr ""
+"Ein Deck Upgrade soll rückgängig gemacht werden.\n"
+"\n"
+"Beachte, dass die App NICHT das letzte Upgrade löscht. Das Deck wird die Änderungen weiterhin behalten.\n"
+"\n"
+"Du kannst das Deck anschauen und das letzte 'Upgrade' löschen, um den Zustand des Decks zurückzusetzen."
 
 msgid ""
 "Looks like you are trying to undo a deck upgrade.\n"
@@ -6399,75 +6404,98 @@ msgid ""
 "\n"
 "You can view the deck and delete the most recent 'upgrade' to put things back the way they were."
 msgstr ""
+"Ein Deck Upgrade soll rückgängig gemacht werden.\n"
+"\n"
+"Beachte, dass die App NICHT das letzte Upgrade von arkham.build löscht. Das Deck wird die Änderungen weiterhin behalten.\n"
+"\n"
+"Du kannst das Deck anschauen und das letzte 'Upgrade' löschen, um den Zustand des Decks zurückzusetzen."
 
 msgid "Deck Services"
-msgstr ""
+msgstr "Deckbau"
 
 msgid "You will need to sign in again to sync decks with arkham.build."
-msgstr ""
+msgstr "Du wirst dich wieder anmelden müssen, um Decks mit arkham.build zu synchronisieren."
 
 msgid "arkham.build"
 msgstr ""
 
 msgid "Hide arkham.build decks"
-msgstr ""
+msgstr "arkham.build Decks ausblenden"
 
 msgid ""
 "Your arkham.build login has expired.\n"
 "\n"
 "You will need to login again on the Settings tab before you can save changes to this deck."
 msgstr ""
+"Dein arkham.build Login ist abgelaufen.\n"
+"\n"
+"Du musst dich in den Einstellungen neu anmelden, bevor du Änderungen am Deck speichern kannst."
 
 msgid ""
 "We are having trouble saving to arkham.build.\n"
 "\n"
 "If the problem persists, please try to reauthorize."
 msgstr ""
+"Wir haben Problem beim Speichern auf arkham.build.\n"
+"\n"
+"Wenn das Problem weiter auftritt, versuche dich neu anzumelden."
 
 msgid "Create on arkham.build"
-msgstr ""
+msgstr "Bei arkham.build anlegen"
 
 msgid "Sign in to arkham.build"
-msgstr ""
+msgstr "Bei arkham.build anmelden"
 
 msgid "Create and sync decks online"
-msgstr ""
+msgstr "Online Decks erzeugen und synchronisieren"
 
 msgid "This appears to be one of your decks from arkham.build, however you seem to be logged into a different arkham.build account? If you wish to make edits, please login through the app settings."
-msgstr ""
+msgstr "Das scheint eines deiner Decks auf arkham.build zu sein, allerdings scheinst du mit einem anderen arkham.build Account angemeldet? Wenn du Änderungen vornehmen möchtest, melde dich bitte in den Einstellungen an."
 
 msgid "This appears to be one of your decks from arkham.build, however you are not currently logged in. If you wish to make edits, please login through the app settings."
-msgstr ""
+msgstr "Das scheint eines deiner Decks auf arkham.build zu sein, allerdings bist du nicht angemeldet. Wenn du Änderungen vornehmen möchtest, melde dich bitte in den Einstellungen an."
 
 msgid ""
 "It looks like you deleted this deck from arkham.build.\n"
 "\n"
 "If it was part of a campaign you can add the same investigator back to restore your campaign data."
 msgstr ""
+"Es sieht so aus, als ob du dieses Deck von arkham.build gelöscht hast.\n"
+"\n"
+"Wenn es Teil einer Kampagne war, kannst du den gleichen Ermittler erneut hinzufügen, um deine Kampagnendaten wiederherzustellen."
 
 msgid "Please save any local edits to this deck before sharing to arkham.build"
-msgstr ""
+msgstr "Bitte speichere alle lokalen Änderungen vor der Synchronisation mit arkham.build."
 
 msgid ""
 "This deck contains next/previous versions with upgrades, so we cannot upload it to arkham.build at this time.\n"
 "\n"
 "If you would like to upload it, you can use Clone to upload a clone of the current deck."
 msgstr ""
+"Dieses Deck enthält die nächsten/vorherigen Versionen mit Upgrades, daher können wir es derzeit nicht nach arkham.build hochladen.\n"
+"\n"
+"Wenn du es hochladen möchtest, kannst du ‘Deck klonen’ verwenden, um eine Kopie des aktuellen Decks hochzuladen."
 
 msgid ""
 "arkham.build is a deck building site where you can manage and share decks with others, including decks with fan-made content.\n"
 "\n"
 "Sign in to access your decks or share decks you have created with others."
 msgstr ""
+"arkham.build ist eine Deckbau-Website, auf der du Decks verwalten und mit anderen teilen kannst, darunter auch Decks mit von Fans erstellten Inhalten.\n"
+"\n"
+"Melde dich an, um auf deine Decks zuzugreifen oder von dir erstellte Decks mit anderen zu teilen."
 
 msgid "Upload to arkham.build"
-msgstr ""
+msgstr "Upload nach arkham.build"
 
 msgid ""
 "You can upload your deck to arkham.build to share with others.\n"
 "\n"
 "After doing this you will need network access to make changes to the deck."
 msgstr ""
+"Du kannst dein Deck auf arkham.build hochladen, um es mit anderen zu teilen.\n"
+"\n"
+"Danach benötigst du eine Internetverbindung, um Änderungen am Deck vorzunehmen."
 
 #, javascript-format
 msgid "Deck #${ publicDeckId }"
@@ -6480,6 +6508,11 @@ msgid ""
 "\n"
 "When it is finished, you can try to load the deck again."
 msgstr ""
+"Dieses Deck enthält neue Karten, die der App noch nicht bekannt sind.\n"
+"\n"
+"Bitte wechsle zu den „Einstellungen“ und wähle „Auf Karten-Updates prüfen“.\n"
+"\n"
+"Sobald das Update abgeschlossen ist, kannst du versuchen, das Deck erneut zu laden."
 
 msgid "Destinies"
 msgstr ""
@@ -6492,6 +6525,9 @@ msgid ""
 "\n"
 "The deck will remain on arkham.build."
 msgstr ""
+"Soll dieses Deck wirklich aus der Kampagne entfernt werden?\n"
+"\n"
+"Das Deck bleibt auf arkham.build verfügbar."
 
 msgctxt "investigator"
 msgid "Custom"
