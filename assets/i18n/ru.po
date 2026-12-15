@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "POT-Creation-Date: 2020-08-10 07:39-0500\n"
-"PO-Revision-Date: 2026-09-15 16:57+0300\n"
+"PO-Revision-Date: 2026-12-15 14:31+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ru\n"
@@ -2202,19 +2202,19 @@ msgstr "Новая кампания"
 msgid "Adjust Weakness Set"
 msgstr "Настроить комплект слабости"
 
-#. eslint-disable prefer-template 
+#. eslint-disable prefer-template
 msgid "This deck contains several basic weaknesses"
 msgstr "Эта колода включает несколько базовых слабостей"
 
-#. eslint-disable prefer-template 
+#. eslint-disable prefer-template
 msgid "This deck contains a basic weakness"
 msgstr "Эта колода включает базовую слабость"
 
-#. eslint-disable prefer-template 
+#. eslint-disable prefer-template
 msgid "Do you want to remove them from the campaign’s Basic Weakness set?"
 msgstr "Хотите исключить их из комплекта базовых слабостей?"
 
-#. eslint-disable prefer-template 
+#. eslint-disable prefer-template
 msgid "Do you want to remove it from the campaign’s Basic Weakness set?"
 msgstr "Хотите исключить её из комплекта базовых слабостей?"
 
@@ -5722,7 +5722,7 @@ msgid "Concealed"
 msgstr "Сокрытый"
 
 msgid "Parallel Cards"
-msgstr ""
+msgstr "Параллельные карты"
 
 msgid "Heart of Darkness"
 msgstr ""
@@ -5806,10 +5806,10 @@ msgid "Sealed (${ chaosBagResults.sealedTokens.length })"
 msgstr "Запечатано (${ chaosBagResults.sealedTokens.length })"
 
 msgid "Spirit Deck"
-msgstr ""
+msgstr "Колода духа"
 
 msgid "Edit Spirit Deck"
-msgstr ""
+msgstr "Редактировать колоду духа"
 
 msgid "No permanents except story and signature permanents"
 msgstr ""
@@ -6275,37 +6275,37 @@ msgid "Contains cards not in the selected card pool."
 msgstr "Содержит карты не из выбранного пула карт."
 
 msgid "Card"
-msgstr ""
+msgstr "Карта"
 
 msgid "Edit Scenario Result"
-msgstr ""
+msgstr "Редактировать исход сценария"
 
 msgid "Safe Mode"
-msgstr ""
+msgstr "Безопасный режим"
 
 msgid "Choose Packs"
-msgstr ""
+msgstr "Выберите допы"
 
 msgid "Rule"
-msgstr ""
+msgstr "Правило"
 
 msgid "Card Upgrade"
-msgstr ""
+msgstr "Улучшение карты"
 
 msgid "Contains cards that are not in the selected card pool."
 msgstr "Содержит карты не из выбранного пула карт."
 
 msgid "Select"
-msgstr ""
+msgstr "Выбрать"
 
 msgid "Card Image"
-msgstr ""
+msgstr "Изображение карты"
 
 msgid "Taboos"
-msgstr ""
+msgstr "Табу"
 
 msgid "Edit Name"
-msgstr ""
+msgstr "Редактировать название"
 
 msgid "Scenario results"
 msgstr "Исходы сценария"
@@ -6323,7 +6323,7 @@ msgid "Experience cost: ${ xpCost } for decks that include ${ investigator.name 
 msgstr "Цена в опыте: ${ xpCost } для игрока за ${ investigator.name }, ${ challengeDiscountCost } для всех остальных игроков"
 
 msgid "You must have at least 6 cards from each faction."
-msgstr ""
+msgstr "У вас должно быть хотя бы 6 карт из каждого класса."
 
 #, javascript-format
 msgid ""
@@ -6340,24 +6340,24 @@ msgstr ""
 "Это займёт примерно 25мб памяти."
 
 msgid "Head"
-msgstr ""
+msgstr "Шляпа"
 
 #, javascript-format
 msgid "Cost: ${ _card.cost }"
-msgstr ""
+msgstr "Цена: ${ _card.cost }"
 
 msgid "Select version"
-msgstr ""
+msgstr "Выбрать версию"
 
 msgid "Alternate version"
-msgstr ""
+msgstr "Другая версия"
 
 #. Remove "Investigator Expansion" from pack name
 msgid "Investigator Expansion"
 msgstr ""
 
 msgid "Alternate versions"
-msgstr ""
+msgstr "Другие версии"
 
 msgid "View on arkham.build"
 msgstr "На arkham.build"
@@ -6384,7 +6384,7 @@ msgid "Tap to view"
 msgstr ""
 
 msgid "Investigator decks"
-msgstr ""
+msgstr "Колоды сыщиков"
 
 msgid "Chapter 1"
 msgstr "Сезон 1"
@@ -6402,7 +6402,7 @@ msgid "Blood"
 msgstr ""
 
 msgid "Too many off-class cards for Collector"
-msgstr ""
+msgstr "Слишком много внеклассовых карт для «Коллекционера»"
 
 msgid "Sign in with Patreon?"
 msgstr ""
@@ -6411,7 +6411,7 @@ msgid "Audio narration is available to patrons of ArkhamCards or Mythos Busters 
 msgstr ""
 
 msgid "Hide collector cards"
-msgstr ""
+msgstr "Скрыть карты «Коллекционера»"
 
 msgid "Children of Blood"
 msgstr ""
@@ -6432,10 +6432,10 @@ msgid "Small Campaign Expansions"
 msgstr ""
 
 msgid "Use all cards from Chapter 1 products"
-msgstr ""
+msgstr "Все карты из первого сезона"
 
 msgid "Use all cards from Chapter 2 products"
-msgstr ""
+msgstr "Все карты из второго сезона"
 
 msgid "Revised Core Set"
 msgstr ""
@@ -6466,16 +6466,16 @@ msgid ""
 msgstr ""
 
 msgid "Deck Services"
-msgstr ""
+msgstr "Сервисы колод"
 
 msgid "You will need to sign in again to sync decks with arkham.build."
-msgstr ""
+msgstr "Вам необходимо заново войти чтобы синхронизировать колоды с arkham.build."
 
 msgid "arkham.build"
-msgstr ""
+msgstr "arkham.build"
 
 msgid "Hide arkham.build decks"
-msgstr ""
+msgstr "Скрыть arkham.build колоды"
 
 msgid ""
 "Your arkham.build login has expired.\n"
@@ -6490,10 +6490,10 @@ msgid ""
 msgstr ""
 
 msgid "Create on arkham.build"
-msgstr ""
+msgstr "Создать на arkham.build"
 
 msgid "Sign in to arkham.build"
-msgstr ""
+msgstr "Войти в arkham.build"
 
 msgid "Create and sync decks online"
 msgstr ""
@@ -6526,7 +6526,7 @@ msgid ""
 msgstr ""
 
 msgid "Upload to arkham.build"
-msgstr ""
+msgstr "Загрузить на arkham.build"
 
 msgid ""
 "You can upload your deck to arkham.build to share with others.\n"
@@ -6536,7 +6536,7 @@ msgstr ""
 
 #, javascript-format
 msgid "Deck #${ publicDeckId }"
-msgstr ""
+msgstr "Колода №${ publicDeckId }"
 
 msgid ""
 "This deck contains new cards that the app hasn't seen before.\n"
