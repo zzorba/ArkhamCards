@@ -1,15 +1,57 @@
+diff --git a/node_modules/@op-engineering/op-sqlite/ios/OPSQLite.mm b/node_modules/@op-engineering/op-sqlite/ios/OPSQLite.mm
+index f459fc0..0577d95 100644
+--- a/node_modules/@op-engineering/op-sqlite/ios/OPSQLite.mm
++++ b/node_modules/@op-engineering/op-sqlite/ios/OPSQLite.mm
+@@ -6,6 +6,13 @@
+ #import <ReactCommon/RCTTurboModule.h>
+ #import <jsi/jsi.h>
+ 
++// RCTCxxBridge was removed in React Native 0.87; in bridgeless mode `_bridge`
++// is an RCTBridgeProxy, which implements `-(void *)runtime` directly.
++// Backported from op-sqlite 18.2.5.
++@protocol OPSQLiteRuntimeProvider <NSObject>
++- (void *)runtime;
++@end
++
+ @implementation OPSQLite
+ 
+ @synthesize bridge = _bridge;
+@@ -33,12 +40,20 @@ - (NSDictionary *)getConstants {
+ }
+ 
+ RCT_EXPORT_BLOCKING_SYNCHRONOUS_METHOD(install) {
+-  RCTCxxBridge *cxxBridge = (RCTCxxBridge *)_bridge;
+-  if (cxxBridge == nil) {
++  if (_bridge == nil) {
+     return @false;
+   }
+ 
+-  auto jsiRuntime = (facebook::jsi::Runtime *)cxxBridge.runtime;
++  facebook::jsi::Runtime *jsiRuntime = nullptr;
++  @try {
++    id<OPSQLiteRuntimeProvider> runtimeProvider =
++        (id<OPSQLiteRuntimeProvider>)_bridge;
++    jsiRuntime = (facebook::jsi::Runtime *)[runtimeProvider runtime];
++  } @catch (NSException *exception) {
++    RCTLogError(@"[OP-SQLITE] Failed to obtain the JSI runtime from the "
++                @"bridge: %@", exception);
++    return @false;
++  }
+   if (jsiRuntime == nil) {
+     return @false;
+   }
 diff --git a/node_modules/@op-engineering/op-sqlite/op-sqlite.podspec b/node_modules/@op-engineering/op-sqlite/op-sqlite.podspec
-index 282375c..4b7e520 100644
+index 282375c..09ba0e6 100644
 --- a/node_modules/@op-engineering/op-sqlite/op-sqlite.podspec
 +++ b/node_modules/@op-engineering/op-sqlite/op-sqlite.podspec
 @@ -127,7 +127,7 @@ Pod::Spec.new do |s|
- 
+   
    if use_sqlcipher then
      log_message.call("[OP-SQLITE] using SQLCipher")
 -    exclude_files += ["cpp/sqlite3.c", "cpp/sqlite3.h", "cpp/libsql/bridge.c", "cpp/libsql/bridge.h", "cpp/libsql/bridge.cpp", "cpp/libsql/libsql.h"]
 +    exclude_files += ["cpp/sqlite3.c", "cpp/sqlite3.h", "cpp/libsql/bridge.c", "cpp/libsql/bridge.h", "cpp/libsql/bridge.cpp", "cpp/libsql/libsql.h", "ios/libsql.xcframework/**/*"]
      xcconfig[:GCC_PREPROCESSOR_DEFINITIONS] += " OP_SQLITE_USE_SQLCIPHER=1 HAVE_FULLFSYNC=1 SQLITE_HAS_CODEC SQLITE_TEMP_STORE=3 SQLITE_EXTRA_INIT=sqlcipher_extra_init SQLITE_EXTRA_SHUTDOWN=sqlcipher_extra_shutdown"
-     s.dependency "OpenSSL-Universal"
+     s.dependency "OpenSSL-Universal"    
    elsif use_libsql then
 @@ -135,7 +135,16 @@ Pod::Spec.new do |s|
      exclude_files += ["cpp/sqlite3.c", "cpp/sqlite3.h", "cpp/sqlcipher/sqlite3.c", "cpp/sqlcipher/sqlite3.h", "cpp/bridge.h", "cpp/bridge.cpp"]
@@ -27,5 +69,5 @@ index 282375c..4b7e520 100644
 +  if !use_sqlite_vec then
 +    exclude_files += ["ios/sqlitevec.xcframework/**/*"]
    end
- 
+   
    other_cflags = '$(inherited) -DSQLITE_DBCONFIG_ENABLE_LOAD_EXTENSION=1 -DHAVE_USLEEP=1 -DSQLITE_ENABLE_LOCKING_STYLE=0'

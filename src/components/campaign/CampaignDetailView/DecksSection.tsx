@@ -1,6 +1,6 @@
 import React, { useCallback, useContext, useMemo } from 'react';
 import { find, flatMap, partition } from 'lodash';
-import { InteractionManager, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { t } from 'ttag';
 
@@ -97,7 +97,7 @@ export default function DecksSection({
   }, [dispatch, setCampaignNotes, campaignId]);
 
   const delayedUpdateCampaignNotes = useCallback((campaignNotes: CampaignNotes) => {
-    InteractionManager.runAfterInteractions(() => {
+    requestIdleCallback(() => {
       saveCampaignNotes(campaignNotes);
     });
   }, [saveCampaignNotes]);

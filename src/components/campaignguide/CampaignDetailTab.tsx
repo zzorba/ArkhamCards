@@ -1,5 +1,5 @@
 import React, { useCallback, useContext, useMemo } from 'react';
-import { InteractionManager, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { filter, findLast, find, keys, last } from 'lodash';
 import { t } from 'ttag';
 
@@ -98,7 +98,7 @@ export default function CampaignDetailTab({
   }, [navigation, campaignId]);
   const updateTrauma = useCallback((code: string, trauma: Trauma) => {
     const latestScenario = findLast(processedCampaign.scenarios, s => s.type === 'completed');
-    InteractionManager.runAfterInteractions(() => {
+    requestIdleCallback(() => {
       campaignState.setInterScenarioInvestigatorData(
         code,
         trauma,

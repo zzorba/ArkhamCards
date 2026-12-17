@@ -1,6 +1,6 @@
 import React, { RefObject, useEffect, useMemo, useState, useCallback, useContext, useRef } from 'react';
 import { find, forEach, map, sumBy, throttle } from 'lodash';
-import { Platform, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Platform, StyleSheet, Text, TextInputInstance, View } from 'react-native';
 
 import { Action } from 'redux';
 import { ThunkDispatch } from 'redux-thunk';
@@ -339,7 +339,7 @@ export function useSimpleTextDialog({
   const [liveValue, setLiveValue] = useState(value);
   const [error, setError] = useState<string | undefined>(undefined);
   const [submitting, setSubmitting] = useState(false);
-  const textInputRef = useRef<TextInput>(null);
+  const textInputRef = useRef<TextInputInstance>(null);
   const { typography } = useContext(StyleContext);
   useEffect(() => {
     setLiveValue(value);
