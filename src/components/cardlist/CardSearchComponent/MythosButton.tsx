@@ -15,9 +15,6 @@ import { useEffectUpdate } from '@components/core/hooks';
 
 const SIZE = 32;
 
-// iOS 26+ wraps header items in a glass pill, which serves as the toggle's track.
-const GLASS_HEADER = Platform.OS === 'ios' && parseInt(`${Platform.Version}`, 10) >= 26;
-
 interface Props extends Record<string, unknown> {
   filterId: string;
 }
@@ -64,10 +61,10 @@ function MythosButton({ filterId }: Props) {
     };
   });
   return (
-    <View style={GLASS_HEADER ? styles.glassContainer : styles.container}>
+    <View style={styles.container}>
       <Pressable onPress={onPress} style={{ overflow: 'visible' }}>
         <View style={styles.buttonContainer}>
-          { !GLASS_HEADER && <View style={[styles.buttonFrame, { borderColor: backgroundColor }]} /> }
+          <View style={[styles.buttonFrame, { borderColor: backgroundColor }]} />
           <Animated.View style={[
             styles.circle,
             { backgroundColor },
@@ -110,10 +107,6 @@ const styles = StyleSheet.create({
     marginBottom: 8,
     padding: PADDING,
     overflow: 'visible',
-  },
-  glassContainer: {
-    width: SIZE * 2 + 4 * 2,
-    height: SIZE + 2 * 2,
   },
   iconWrapper: {
     width: SIZE,

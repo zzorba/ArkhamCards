@@ -87,6 +87,8 @@ module.exports = {
         ITSAppUsesNonExemptEncryption: false,
         UIBackgroundModes: ['audio'],
         NSPhotoLibraryUsageDescription: 'Used to share images to social media',
+        // Opt out of iOS 26 Liquid Glass: header buttons aren't legible on our colored headers.
+        UIDesignRequiresCompatibility: true,
       },
       entitlements: {
         'com.apple.developer.applesignin': ['Default'],
