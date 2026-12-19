@@ -13,6 +13,7 @@ import StyleContext from '@styles/StyleContext';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import { RootStackParamList } from '@navigation/types';
 import FactionChart from './FactionChart';
+import TraitsChart from './TraitsChart';
 
 export interface DeckChartsProps {
   parsedDeck: ParsedDeck | undefined;
@@ -38,6 +39,7 @@ export default function DeckChartsView() {
       <SkillIconChart parsedDeck={parsedDeck} width={width - 16} />
       <FactionChart parsedDeck={parsedDeck} width={width - 16} />
       <SlotsChart parsedDeck={parsedDeck} width={width - 16} />
+      <TraitsChart parsedDeck={parsedDeck} width={width - 16} />
     </ScrollView>
   );
 }
