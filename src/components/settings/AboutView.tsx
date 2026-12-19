@@ -25,7 +25,7 @@ export default function AboutView() {
   const frenchTranslators = 'Alexandre Carpentier, Fabrice2, Aifé';
   const germanTranslators = 'Hauke, tjanu';
   const russianTranslators = 'Eugene Sarnetsky, Alexander “Sheff” Buryakov, Eugene Karelin, [Artem “NL” Grechka](https://twitter.com/lnll), Max “Youbi” Zakharov, Vladimir “Sliptip” Litvaliev, Andrey “Dartemilion” Lubyanov, Mikhail “Necros47” Lisovsky, fnordmonkey';
-  const koreanTranslators = '엘케인(elkeinkrad), 푸른이(derornos)';
+  const koreanTranslators = '엘케인(elkeinkrad), 푸른이(derornos), 쿨피스(PeachCoolpis)';
   const simplifiedChineseTranslators = 'Chris 崔家宁';
   const originalIconDesigns = t`<b>Icon Attribution:</b>\n• Original icon designs: ${visualDesigner}`;
   return (
