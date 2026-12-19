@@ -1778,6 +1778,10 @@ export interface TabooSet {
   name: string;
   active: number;
   date_start: string;
+  /**
+   * id of the final taboo set of an earlier chapter. Its entries are carried forward for any card this set does not list, so each set only lists its own chapter's taboos (chapter 2 sets use 10). The inherited set must not itself inherit.
+   */
+  inherits?: number;
   cards: Taboo[];
 }
 export interface Taboo {
@@ -1786,6 +1790,11 @@ export interface Taboo {
   description?: string;
   text?: string;
   exceptional?: boolean;
+  skill_willpower?: number;
+  skill_intellect?: number;
+  skill_combat?: number;
+  skill_agility?: number;
+  skill_wild?: number;
   deck_limit?: number;
   deck_options?: unknown[];
   deck_requirements?: {
