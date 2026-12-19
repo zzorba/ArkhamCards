@@ -6487,10 +6487,10 @@ msgid ""
 "Are you sure you want to remove this deck from the campaign?\n"
 "\n"
 "The deck will remain on arkham.build."
+msgstr ""
 
 msgid "Show all (${ barData.length })"
 msgstr "Mostra tutti (${ barData.length })"
-msgstr ""
 
 msgctxt "investigator"
 msgid "Custom"
