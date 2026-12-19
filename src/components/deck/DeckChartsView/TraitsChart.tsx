@@ -55,7 +55,7 @@ export default function TraitsChart({ parsedDeck: { deckCards }, width }: Props)
   return (
     <View style={[styles.wrapper, space.marginBottomL, { width }]}>
       <Text style={[typography.large, typography.center]}>
-        { t`Card Traits` }
+        { t`Traits` }
       </Text>
       {(showAll ? barData : barData.slice(0, 5)).map(item => (
         <View key={item.key} style={styles.row}>
