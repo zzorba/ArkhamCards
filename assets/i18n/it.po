@@ -1166,7 +1166,7 @@ msgid "Loading latest cards..."
 msgstr "Caricamento delle carte…"
 
 msgid "Charts"
-msgstr "Tabelle"
+msgstr "Statistiche"
 
 msgid "Card Costs"
 msgstr "Costo delle Carte"
@@ -6488,6 +6488,9 @@ msgid ""
 "\n"
 "The deck will remain on arkham.build."
 msgstr ""
+
+msgid "Show all (${ barData.length })"
+msgstr "Mostra tutti (${ barData.length })"
 
 msgctxt "investigator"
 msgid "Custom"
