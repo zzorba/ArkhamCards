@@ -1166,7 +1166,7 @@ msgid "Loading latest cards..."
 msgstr "Caricamento delle carte…"
 
 msgid "Charts"
-msgstr "Tabelle"
+msgstr "Statistiche"
 
 msgid "Card Costs"
 msgstr "Costo delle Carte"
@@ -6487,6 +6487,9 @@ msgid ""
 "Are you sure you want to remove this deck from the campaign?\n"
 "\n"
 "The deck will remain on arkham.build."
+
+msgid "Show all (${ barData.length })"
+msgstr "Mostra tutti (${ barData.length })"
 msgstr ""
 
 msgctxt "investigator"
