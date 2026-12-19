@@ -149,9 +149,6 @@ msgstr "Nom"
 msgid "Pack"
 msgstr "Collection"
 
-msgid "Connect to ArkhamDB"
-msgstr "Se connecter à ArkhamDB"
-
 msgid "Decks"
 msgstr "Decks"
 
@@ -3203,9 +3200,6 @@ msgstr "Nom du compte"
 
 msgid "Choose a handle"
 msgstr "Choisissez un identifiant"
-
-msgid "ArkhamDB Account"
-msgstr "Compte ArkhamDB"
 
 msgid "Arkham Cards Account"
 msgstr "Compte Arkham Cards"
@@ -6494,6 +6488,49 @@ msgid ""
 "The deck will remain on arkham.build."
 msgstr ""
 
+msgid "Could not reach ArkhamDB. Please check your connection and try again."
+msgstr ""
+
+msgid "Dreaming"
+msgstr ""
+
+#, javascript-format
+msgid "Show all (${ barData.length })"
+msgstr ""
+
+msgid "One Night Only"
+msgstr ""
+
+msgid "The Primrose Path"
+msgstr ""
+
+msgid "The Future and the Past"
+msgstr ""
+
+msgid "Harm's Way"
+msgstr ""
+
+msgid "All Points West"
+msgstr ""
+
+msgid "Written in Stone"
+msgstr ""
+
+msgid "Piper at the Gates of Dawn"
+msgstr ""
+
+msgid "Bacchanalia"
+msgstr ""
+
+msgid "Good Omens"
+msgstr ""
+
+msgid "Red Sunrise"
+msgstr ""
+
+msgid "Thousand to One"
+msgstr ""
+
 msgctxt "investigator"
 msgid "Custom"
 msgstr "Investigateur personnalisé"
@@ -8166,6 +8203,18 @@ msgctxt "slots"
 msgid "None"
 msgstr "Aucun"
 
+msgctxt "cost"
+msgid "Even"
+msgstr "Pair"
+
+msgctxt "cost"
+msgid "Odd"
+msgstr "Impair"
+
+msgctxt "cost"
+msgid "Dreaming"
+msgstr ""
+
 #, javascript-format
 msgctxt "masculine"
 msgid "${ investigator.name } is driven <b>insane</b>."
@@ -8817,14 +8866,6 @@ msgstr "Investigateur"
 msgctxt "SubTypes"
 msgid "All"
 msgstr "Tous"
-
-msgctxt "cost"
-msgid "Even"
-msgstr "Pair"
-
-msgctxt "cost"
-msgid "Odd"
-msgstr "Impair"
 
 msgctxt "Actions"
 msgid "All"

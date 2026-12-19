@@ -679,9 +679,6 @@ msgstr "Escolha um identificador"
 msgid "Arkham Cards Account"
 msgstr "Conta Arkham Cards"
 
-msgid "ArkhamDB Account"
-msgstr "Conta do ArkhamDB"
-
 msgid "Looks like there is already an account registered with this email address."
 msgstr "Parece que já existe uma conta registrada com este endereço de e-mail."
 
@@ -1146,9 +1143,6 @@ msgstr "Estamos tendo problemas para atualizar seus baralhos no momento. Se o pr
 #, javascript-format
 msgid "An unexpected error occurred (${ error }). If restarting the app doesn't fix the problem, tap here to reauthorize."
 msgstr "Ocorreu um erro inesperado (${ error }). Se reiniciar o aplicativo não resolver o problema, toque aqui para autorizar novamente."
-
-msgid "Connect to ArkhamDB"
-msgstr "Conectar ao ArkhamDB"
 
 msgid ""
 "ArkhamDB is a popular deck building site where you can manage and share decks with others.\n"
@@ -6434,6 +6428,49 @@ msgid ""
 "The deck will remain on arkham.build."
 msgstr ""
 
+msgid "Could not reach ArkhamDB. Please check your connection and try again."
+msgstr ""
+
+msgid "Dreaming"
+msgstr ""
+
+#, javascript-format
+msgid "Show all (${ barData.length })"
+msgstr ""
+
+msgid "One Night Only"
+msgstr ""
+
+msgid "The Primrose Path"
+msgstr ""
+
+msgid "The Future and the Past"
+msgstr ""
+
+msgid "Harm's Way"
+msgstr ""
+
+msgid "All Points West"
+msgstr ""
+
+msgid "Written in Stone"
+msgstr ""
+
+msgid "Piper at the Gates of Dawn"
+msgstr ""
+
+msgid "Bacchanalia"
+msgstr ""
+
+msgid "Good Omens"
+msgstr ""
+
+msgid "Red Sunrise"
+msgstr ""
+
+msgid "Thousand to One"
+msgstr ""
+
 msgctxt "investigator"
 msgid "Custom"
 msgstr "Personalizado"
@@ -8106,6 +8143,18 @@ msgctxt "slots"
 msgid "None"
 msgstr ""
 
+msgctxt "cost"
+msgid "Even"
+msgstr ""
+
+msgctxt "cost"
+msgid "Odd"
+msgstr ""
+
+msgctxt "cost"
+msgid "Dreaming"
+msgstr ""
+
 msgctxt "masculine"
 msgid "Alive"
 msgstr "Vivo"
@@ -8756,14 +8805,6 @@ msgstr "Investigador"
 
 msgctxt "SubTypes"
 msgid "All"
-msgstr ""
-
-msgctxt "cost"
-msgid "Even"
-msgstr ""
-
-msgctxt "cost"
-msgid "Odd"
 msgstr ""
 
 msgctxt "Actions"

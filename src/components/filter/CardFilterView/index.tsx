@@ -418,6 +418,7 @@ const CardFilterView = () => {
       { label: t`Exile`, setting: 'exile' },
       { label: t`Permanent`, setting: 'permanent' },
       { label: t`Myriad`, setting: 'myriad' },
+      { label: t`Dreaming`, setting: 'dreaming' },
       { label: t`Bonded`, setting: 'bonded' },
       { label: t`Customizable`, setting: 'customizable' },
       { label: t`Exceptional`, setting: 'exceptional' },

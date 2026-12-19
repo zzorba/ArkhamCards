@@ -151,9 +151,6 @@ msgstr "Pack"
 msgid "An unexpected error occurred (${ error }). If restarting the app doesn't fix the problem, tap here to reauthorize."
 msgstr "Si è verificato un errore imprevisto (${ error }). Se il riavvio dell’App non risolve il problema, tocca qui per autorizzare nuovamente."
 
-msgid "Connect to ArkhamDB"
-msgstr "Connetti ad ArkhamDB"
-
 msgid "Decks"
 msgstr "Mazzi"
 
@@ -3192,9 +3189,6 @@ msgstr "Nome Account"
 
 msgid "Choose a handle"
 msgstr "Scegli un pseudonimo"
-
-msgid "ArkhamDB Account"
-msgstr "Account ArkhamDB"
 
 msgid "Arkham Cards Account"
 msgstr "Account Arkham Cards"
@@ -6489,8 +6483,48 @@ msgid ""
 "The deck will remain on arkham.build."
 msgstr ""
 
+#, javascript-format
 msgid "Show all (${ barData.length })"
 msgstr "Mostra tutti (${ barData.length })"
+
+msgid "Could not reach ArkhamDB. Please check your connection and try again."
+msgstr ""
+
+msgid "Dreaming"
+msgstr ""
+
+msgid "One Night Only"
+msgstr ""
+
+msgid "The Primrose Path"
+msgstr ""
+
+msgid "The Future and the Past"
+msgstr ""
+
+msgid "Harm's Way"
+msgstr ""
+
+msgid "All Points West"
+msgstr ""
+
+msgid "Written in Stone"
+msgstr ""
+
+msgid "Piper at the Gates of Dawn"
+msgstr ""
+
+msgid "Bacchanalia"
+msgstr ""
+
+msgid "Good Omens"
+msgstr ""
+
+msgid "Red Sunrise"
+msgstr ""
+
+msgid "Thousand to One"
+msgstr ""
 
 msgctxt "investigator"
 msgid "Custom"
@@ -8164,6 +8198,18 @@ msgctxt "slots"
 msgid "None"
 msgstr "Nessuno"
 
+msgctxt "cost"
+msgid "Even"
+msgstr "Pari"
+
+msgctxt "cost"
+msgid "Odd"
+msgstr "Dispari"
+
+msgctxt "cost"
+msgid "Dreaming"
+msgstr ""
+
 #, javascript-format
 msgctxt "masculine"
 msgid "${ investigator.name } is driven <b>insane</b>."
@@ -8815,14 +8861,6 @@ msgstr "Investigatore"
 msgctxt "SubTypes"
 msgid "All"
 msgstr "Tutti"
-
-msgctxt "cost"
-msgid "Even"
-msgstr "Pari"
-
-msgctxt "cost"
-msgid "Odd"
-msgstr "Dispari"
 
 msgctxt "Actions"
 msgid "All"

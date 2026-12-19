@@ -1,5 +1,6 @@
 import { FactionCodeType, SkillCodeType, specialReprintCampaignPacks, specialReprintCardPacks, specialReprintPlayerPacks } from '@app_constants';
 import { find } from 'lodash';
+import { c } from 'ttag';
 import Card, { CardStatusType } from './Card';
 import { ListCard } from './ListCard';
 
@@ -41,6 +42,13 @@ export function cardCustom(card: Pick<Card, 'status' | 'code'>): boolean {
   );
 }
 
+// Dreaming cards have no cost; the data marks them with this placeholder value.
+export const DREAMING_COST = -5;
+
+export function cardIsDreaming(card: Pick<Card, 'cost'>): boolean {
+  return card.cost === DREAMING_COST;
+}
+
 export function cardRealCost(
   card: Pick<Card, 'type_code' | 'cost' | 'permanent' | 'double_sided'>,
   linked?: boolean
@@ -50,6 +58,9 @@ export function cardRealCost(
   }
   if (card.cost === -2) {
     return 'X';
+  }
+  if (cardIsDreaming(card)) {
+    return c('cost').t`Dreaming`;
   }
   if (card.permanent || card.double_sided || linked || card.cost === null) {
     return '-';

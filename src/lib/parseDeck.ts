@@ -165,6 +165,11 @@ function groupAssets(
   );
 }
 
+// Story cards with an XP value are campaign rewards, which count toward deck size.
+function isRewardCard(card: Card): boolean {
+  return !!card.encounter_code && card.xp !== null && card.xp !== undefined;
+}
+
 export function isSpecialCard(card?: Card): boolean {
   return !!(
     card &&
@@ -172,7 +177,7 @@ export function isSpecialCard(card?: Card): boolean {
       card.permanent ||
       card.subtype_code === 'weakness' ||
       card.subtype_code === 'basicweakness' ||
-      card.mythos_card ||
+      (card.mythos_card && !isRewardCard(card)) ||
       card.has_restrictions)
   );
 }
@@ -1485,7 +1490,9 @@ export function parseDeck(
     slots,
     deckCards,
     customizations,
-    normalCardCount: sumBy(normalCards, (c) => c.quantity),
+    normalCardCount: sumBy(normalCards, (c) =>
+      cards[c.id]?.double_sided ? 0 : c.quantity
+    ),
     deckSize: validation.getDeckSize(newDeckCards),
     totalCardCount: sum(cardIds.map((c) => c.quantity)),
     experience: totalXp,

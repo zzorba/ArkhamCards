@@ -615,9 +615,6 @@ msgstr ""
 "\n"
 "당신의 덱에 접근하거나, 당신의 덱을 다른 사람과 공유하고자 한다면 로그인해 주십시오."
 
-msgid "Connect to ArkhamDB"
-msgstr "아컴디비에 연결"
-
 msgid "Decks"
 msgstr "덱"
 
@@ -3178,9 +3175,6 @@ msgstr "계정명"
 
 msgid "Choose a handle"
 msgstr "별명 선택"
-
-msgid "ArkhamDB Account"
-msgstr "아컴디비 계정"
 
 msgid "Arkham Cards Account"
 msgstr "아컴카드 계정"
@@ -6475,6 +6469,49 @@ msgstr ""
 "\n"
 "덱은 여전히 아컴빌드에 남아있게 됩니다."
 
+msgid "Could not reach ArkhamDB. Please check your connection and try again."
+msgstr ""
+
+msgid "Dreaming"
+msgstr ""
+
+#, javascript-format
+msgid "Show all (${ barData.length })"
+msgstr ""
+
+msgid "One Night Only"
+msgstr ""
+
+msgid "The Primrose Path"
+msgstr ""
+
+msgid "The Future and the Past"
+msgstr ""
+
+msgid "Harm's Way"
+msgstr ""
+
+msgid "All Points West"
+msgstr ""
+
+msgid "Written in Stone"
+msgstr ""
+
+msgid "Piper at the Gates of Dawn"
+msgstr ""
+
+msgid "Bacchanalia"
+msgstr ""
+
+msgid "Good Omens"
+msgstr ""
+
+msgid "Red Sunrise"
+msgstr ""
+
+msgid "Thousand to One"
+msgstr ""
+
 msgctxt "investigator"
 msgid "Custom"
 msgstr "맞춤형 조사자"
@@ -8147,6 +8184,18 @@ msgctxt "slots"
 msgid "None"
 msgstr "없음"
 
+msgctxt "cost"
+msgid "Even"
+msgstr "짝수"
+
+msgctxt "cost"
+msgid "Odd"
+msgstr "홀수"
+
+msgctxt "cost"
+msgid "Dreaming"
+msgstr ""
+
 #, javascript-format
 msgctxt "masculine"
 msgid "${ investigator.name } is driven <b>insane</b>."
@@ -8779,14 +8828,6 @@ msgstr "조사자"
 msgctxt "SubTypes"
 msgid "All"
 msgstr "전부"
-
-msgctxt "cost"
-msgid "Even"
-msgstr "짝수"
-
-msgctxt "cost"
-msgid "Odd"
-msgstr "홀수"
 
 msgctxt "Actions"
 msgid "All"

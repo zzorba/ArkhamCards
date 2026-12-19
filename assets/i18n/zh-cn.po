@@ -146,9 +146,6 @@ msgstr "卡牌名称"
 msgid "Pack"
 msgstr "扩充包"
 
-msgid "Connect to ArkhamDB"
-msgstr "连接到ArkhamDB"
-
 msgid "Decks"
 msgstr "牌组"
 
@@ -3169,9 +3166,6 @@ msgstr "帐户名称"
 
 msgid "Choose a handle"
 msgstr "选择一个用户名"
-
-msgid "ArkhamDB Account"
-msgstr "ArkhamDB帐户"
 
 msgid "Arkham Cards Account"
 msgstr "Arkham Cards帐户"
@@ -6428,6 +6422,49 @@ msgid ""
 "The deck will remain on arkham.build."
 msgstr ""
 
+msgid "Could not reach ArkhamDB. Please check your connection and try again."
+msgstr ""
+
+msgid "Dreaming"
+msgstr ""
+
+#, javascript-format
+msgid "Show all (${ barData.length })"
+msgstr ""
+
+msgid "One Night Only"
+msgstr ""
+
+msgid "The Primrose Path"
+msgstr ""
+
+msgid "The Future and the Past"
+msgstr ""
+
+msgid "Harm's Way"
+msgstr ""
+
+msgid "All Points West"
+msgstr ""
+
+msgid "Written in Stone"
+msgstr ""
+
+msgid "Piper at the Gates of Dawn"
+msgstr ""
+
+msgid "Bacchanalia"
+msgstr ""
+
+msgid "Good Omens"
+msgstr ""
+
+msgid "Red Sunrise"
+msgstr ""
+
+msgid "Thousand to One"
+msgstr ""
+
 msgctxt "investigator"
 msgid "Custom"
 msgstr "自定义"
@@ -8100,6 +8137,18 @@ msgctxt "slots"
 msgid "None"
 msgstr "无"
 
+msgctxt "cost"
+msgid "Even"
+msgstr "单数"
+
+msgctxt "cost"
+msgid "Odd"
+msgstr "双数"
+
+msgctxt "cost"
+msgid "Dreaming"
+msgstr ""
+
 #, javascript-format
 msgctxt "masculine"
 msgid "${ investigator.name } is driven <b>insane</b>."
@@ -8732,14 +8781,6 @@ msgstr "调查员"
 msgctxt "SubTypes"
 msgid "All"
 msgstr "全部"
-
-msgctxt "cost"
-msgid "Even"
-msgstr "单数"
-
-msgctxt "cost"
-msgid "Odd"
-msgstr "双数"
 
 msgctxt "Actions"
 msgid "All"

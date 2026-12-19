@@ -952,9 +952,6 @@ msgstr ""
 msgid "Arkham Cards Account"
 msgstr ""
 
-msgid "ArkhamDB Account"
-msgstr ""
-
 msgid "Looks like there is already an account registered with this email address."
 msgstr ""
 
@@ -1478,9 +1475,6 @@ msgid "${ scenarioCount } scenario completed"
 msgid_plural "${ scenarioCount } scenarios completed"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "Connect to ArkhamDB"
-msgstr ""
 
 msgid ""
 "ArkhamDB is a popular deck building site where you can manage and share decks with others.\n"
@@ -6296,6 +6290,49 @@ msgid ""
 "The deck will remain on arkham.build."
 msgstr ""
 
+msgid "Could not reach ArkhamDB. Please check your connection and try again."
+msgstr ""
+
+msgid "Dreaming"
+msgstr ""
+
+#, javascript-format
+msgid "Show all (${ barData.length })"
+msgstr ""
+
+msgid "One Night Only"
+msgstr ""
+
+msgid "The Primrose Path"
+msgstr ""
+
+msgid "The Future and the Past"
+msgstr ""
+
+msgid "Harm's Way"
+msgstr ""
+
+msgid "All Points West"
+msgstr ""
+
+msgid "Written in Stone"
+msgstr ""
+
+msgid "Piper at the Gates of Dawn"
+msgstr ""
+
+msgid "Bacchanalia"
+msgstr ""
+
+msgid "Good Omens"
+msgstr ""
+
+msgid "Red Sunrise"
+msgstr ""
+
+msgid "Thousand to One"
+msgstr ""
+
 msgctxt "investigator"
 msgid "Custom"
 msgstr ""
@@ -7968,6 +8005,18 @@ msgctxt "slots"
 msgid "None"
 msgstr ""
 
+msgctxt "cost"
+msgid "Even"
+msgstr ""
+
+msgctxt "cost"
+msgid "Odd"
+msgstr ""
+
+msgctxt "cost"
+msgid "Dreaming"
+msgstr ""
+
 msgctxt "masculine"
 msgid "Alive"
 msgstr ""
@@ -8618,14 +8667,6 @@ msgstr ""
 
 msgctxt "SubTypes"
 msgid "All"
-msgstr ""
-
-msgctxt "cost"
-msgid "Even"
-msgstr ""
-
-msgctxt "cost"
-msgid "Odd"
 msgstr ""
 
 msgctxt "Actions"

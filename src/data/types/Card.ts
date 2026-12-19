@@ -23,7 +23,7 @@ import {
 import { removeDiacriticalMarks } from 'remove-diacritical-marks';
 import { remove as removeAccents } from 'remove-accents';
 import { c, t } from 'ttag';
-import { cardFactionCode, cardSkillCount, cardCustom, cardRealCost, cardCollectionDeckLimit } from './cardHelpers';
+import { cardFactionCode, cardSkillCount, cardCustom, cardRealCost, cardCollectionDeckLimit, cardIsDreaming } from './cardHelpers';
 
 import {
   Pack,
@@ -836,7 +836,10 @@ export default class Card {
   }
 
   public formattedCost(): string | undefined {
-    return this.cost !== undefined ? arkham_num(this.cost) : undefined;
+    if (this.cost === undefined || cardIsDreaming(this)) {
+      return undefined;
+    }
+    return arkham_num(this.cost);
   }
 
   public enemyFight(): string {

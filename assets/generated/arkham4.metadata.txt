@@ -1,13 +1,13 @@
 {
   "schemaVersion": 56,
   "cache": {
-    "lastAttemptedSync": "2026-11-28T22:25:42.047Z",
-    "cardCount": 8597,
-    "lastModified": "2026-11-27T21:50:46.63341",
-    "lastModifiedTranslation": "2026-11-27T21:50:48.322116"
+    "lastAttemptedSync": "2026-12-19T20:57:23.543Z",
+    "cardCount": 8790,
+    "lastModified": "2026-12-19T19:07:26.002637",
+    "lastModifiedTranslation": "2026-12-19T18:45:37.916512"
   },
   "cardLang": "en",
-  "exportedAt": "2026-11-28T22:26:05.452Z",
+  "exportedAt": "2026-12-19T20:58:24.966Z",
   "packs": [
     {
       "id": "core",
@@ -254,6 +254,18 @@
       "chapter": 1
     },
     {
+      "id": "tfa",
+      "code": "tfa",
+      "name": "The Forgotten Age",
+      "position": 1,
+      "cycle_position": 4,
+      "cycle_code": "tfa",
+      "cycle_name": "The Forgotten Age",
+      "known": 0,
+      "total": 0,
+      "chapter": 1
+    },
+    {
       "id": "tfap",
       "code": "tfap",
       "name": "The Forgotten Age Investigator Expansion",
@@ -264,18 +276,6 @@
       "known": 0,
       "total": 0,
       "reprint": true,
-      "chapter": 1
-    },
-    {
-      "id": "tfa",
-      "code": "tfa",
-      "name": "The Forgotten Age",
-      "position": 1,
-      "cycle_position": 4,
-      "cycle_code": "tfa",
-      "cycle_name": "The Forgotten Age",
-      "known": 0,
-      "total": 0,
       "chapter": 1
     },
     {
@@ -609,18 +609,6 @@
       "chapter": 1
     },
     {
-      "id": "itd",
-      "code": "itd",
-      "name": "In Too Deep",
-      "position": 2,
-      "cycle_position": 7,
-      "cycle_code": "tic",
-      "cycle_name": "The Innsmouth Conspiracy",
-      "known": 0,
-      "total": 0,
-      "chapter": 1
-    },
-    {
       "id": "ticc",
       "code": "ticc",
       "name": "The Innsmouth Conspiracy Campaign Expansion",
@@ -631,6 +619,18 @@
       "known": 0,
       "total": 0,
       "reprint": true,
+      "chapter": 1
+    },
+    {
+      "id": "itd",
+      "code": "itd",
+      "name": "In Too Deep",
+      "position": 2,
+      "cycle_position": 7,
+      "cycle_code": "tic",
+      "cycle_name": "The Innsmouth Conspiracy",
+      "known": 0,
+      "total": 0,
       "chapter": 1
     },
     {
@@ -1148,9 +1148,9 @@
       "total": 0
     },
     {
-      "id": "books",
-      "code": "books",
-      "name": "Books",
+      "id": "hoth",
+      "code": "hoth",
+      "name": "Hour of the Huntress",
       "position": 20,
       "cycle_position": 80,
       "cycle_code": "promotional",
@@ -1160,9 +1160,9 @@
       "chapter": 1
     },
     {
-      "id": "hoth",
-      "code": "hoth",
-      "name": "Hour of the Huntress",
+      "id": "books",
+      "code": "books",
+      "name": "Books",
       "position": 20,
       "cycle_position": 80,
       "cycle_code": "promotional",

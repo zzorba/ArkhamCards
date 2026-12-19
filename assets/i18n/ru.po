@@ -639,9 +639,6 @@ msgstr ""
 "\n"
 "Подключите аккаунт ArkhamDB, чтобы получить доступ к своим колодам."
 
-msgid "Connect to ArkhamDB"
-msgstr "Подключиться к ArkhamDB"
-
 msgid "Decks"
 msgstr "Колоды"
 
@@ -2202,19 +2199,19 @@ msgstr "Новая кампания"
 msgid "Adjust Weakness Set"
 msgstr "Настроить комплект слабости"
 
-#. eslint-disable prefer-template
+#. eslint-disable prefer-template 
 msgid "This deck contains several basic weaknesses"
 msgstr "Эта колода включает несколько базовых слабостей"
 
-#. eslint-disable prefer-template
+#. eslint-disable prefer-template 
 msgid "This deck contains a basic weakness"
 msgstr "Эта колода включает базовую слабость"
 
-#. eslint-disable prefer-template
+#. eslint-disable prefer-template 
 msgid "Do you want to remove them from the campaign’s Basic Weakness set?"
 msgstr "Хотите исключить их из комплекта базовых слабостей?"
 
-#. eslint-disable prefer-template
+#. eslint-disable prefer-template 
 msgid "Do you want to remove it from the campaign’s Basic Weakness set?"
 msgstr "Хотите исключить её из комплекта базовых слабостей?"
 
@@ -3227,9 +3224,6 @@ msgstr "Имя аккаунта"
 
 msgid "Choose a handle"
 msgstr "Придумайте ник"
-
-msgid "ArkhamDB Account"
-msgstr "Аккаунт ArkhamDB"
 
 msgid "Arkham Cards Account"
 msgstr "Аккаунт Arkham Cards"
@@ -6558,6 +6552,49 @@ msgid ""
 "The deck will remain on arkham.build."
 msgstr ""
 
+msgid "Could not reach ArkhamDB. Please check your connection and try again."
+msgstr ""
+
+msgid "Dreaming"
+msgstr ""
+
+#, javascript-format
+msgid "Show all (${ barData.length })"
+msgstr ""
+
+msgid "One Night Only"
+msgstr ""
+
+msgid "The Primrose Path"
+msgstr ""
+
+msgid "The Future and the Past"
+msgstr ""
+
+msgid "Harm's Way"
+msgstr ""
+
+msgid "All Points West"
+msgstr ""
+
+msgid "Written in Stone"
+msgstr ""
+
+msgid "Piper at the Gates of Dawn"
+msgstr ""
+
+msgid "Bacchanalia"
+msgstr ""
+
+msgid "Good Omens"
+msgstr ""
+
+msgid "Red Sunrise"
+msgstr ""
+
+msgid "Thousand to One"
+msgstr ""
+
 msgctxt "investigator"
 msgid "Custom"
 msgstr "Пользовательский"
@@ -8230,6 +8267,18 @@ msgctxt "slots"
 msgid "None"
 msgstr "Нет"
 
+msgctxt "cost"
+msgid "Even"
+msgstr "Чёт"
+
+msgctxt "cost"
+msgid "Odd"
+msgstr "Нечёт"
+
+msgctxt "cost"
+msgid "Dreaming"
+msgstr ""
+
 #, javascript-format
 msgctxt "masculine"
 msgid "${ investigator.name } is driven <b>insane</b>."
@@ -8903,14 +8952,6 @@ msgstr "Сыщик"
 msgctxt "SubTypes"
 msgid "All"
 msgstr "Все"
-
-msgctxt "cost"
-msgid "Even"
-msgstr "Чёт"
-
-msgctxt "cost"
-msgid "Odd"
-msgstr "Нечёт"
 
 msgctxt "Actions"
 msgid "All"

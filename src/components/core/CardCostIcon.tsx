@@ -13,6 +13,12 @@ import Card from '@data/types/Card';
 import COLORS from '@styles/colors';
 import StyleContext from '@styles/StyleContext';
 import { LinkedListCard, ListCard } from '@data/types/ListCard';
+import { cardIsDreaming } from '@data/types/cardHelpers';
+
+// Dreaming cards show a crystal ball instead of a cost.
+const DREAMING_BASE = '#a3a3a3';
+const DREAMING_SHADOW = '#5c5c5c';
+const DREAMING_HIGHLIGHT = '#e6e6e6';
 
 export function costIconSize(fontScale: number) {
   const scaleFactor = ((fontScale - 1) / 2 + 1);
@@ -40,6 +46,7 @@ export function factionIcon(card: ListCard | Card | LinkedListCard): string {
 
 function CardCostIcon({ card, inverted, linked }: Props) {
   const { fontScale, colors } = useContext(StyleContext);
+  const dreaming = cardIsDreaming(card);
   const cardCost = useMemo(() => {
     if (card.type_code === 'skill') {
       return '';
@@ -84,11 +91,21 @@ function CardCostIcon({ card, inverted, linked }: Props) {
       ) }
       <View style={[styles.levelIcon, style]}>
         <AppIcon
-          name={`${inverted ? 'inverted_' : ''}level_${level}`}
+          name={`${inverted && !dreaming ? 'inverted_' : ''}level_${level}`}
           size={ICON_SIZE}
-          color={inverted ? 'white' : color}
+          color={dreaming ? DREAMING_BASE : (inverted ? 'white' : color)}
         />
       </View>
+      { dreaming && (
+        <>
+          <View style={[styles.levelIcon, style]}>
+            <AppIcon name="dream_dark" size={ICON_SIZE} color={DREAMING_SHADOW} />
+          </View>
+          <View style={[styles.levelIcon, style]}>
+            <AppIcon name="dream_light" size={ICON_SIZE} color={DREAMING_HIGHLIGHT} />
+          </View>
+        </>
+      ) }
       <View style={[styles.levelIcon, style, styles.cost]}>
         { card.type_code === 'skill' ? (
           <View style={[styles.factionIcon, card.factionCode() === 'neutral' || Platform.OS === 'android' ? { marginBottom: 0 } : {}]}>
@@ -108,7 +125,7 @@ function CardCostIcon({ card, inverted, linked }: Props) {
               paddingTop: 1,
             },
           ]} allowFontScaling={false}>
-            { cardCost }
+            { dreaming ? '' : cardCost }
           </Text>
         ) }
       </View>

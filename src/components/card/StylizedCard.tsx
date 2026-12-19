@@ -8,6 +8,7 @@ import AssetCard from '../../../assets/asset.svg';
 import EventCard from '../../../assets/event.svg';
 import SkillCard from '../../../assets/skill.svg';
 import Card from '@data/types/Card';
+import { cardIsDreaming } from '@data/types/cardHelpers';
 import { CARD_COLORS, dark15, dark20, dualLightText, light20, light30, medium, neutralLightText } from '@styles/theme';
 import AppIcon from '@icons/AppIcon';
 import ArkhamIcon from '@icons/ArkhamIcon';
@@ -101,7 +102,7 @@ export default function StylizedCard({ card, width }: Props) {
                 fontFamily: 'cost',
                 fontSize: ((card.cost || 0) >= 10 ? 0.85 : 1.0) * costIconRadius * 0.9,
                 color: light30,
-              }}>{card.realCost()}</Text>
+              }}>{cardIsDreaming(card) ? '' : card.realCost()}</Text>
 
             </View>
           </View>

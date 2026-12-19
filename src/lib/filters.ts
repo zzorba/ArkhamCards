@@ -1,6 +1,7 @@
 import { find, findIndex, flatMap, forEach, map, partition } from 'lodash';
 
 import { QueryParams } from '@data/sqlite/types';
+import { DREAMING_COST } from '@data/types/cardHelpers';
 import {
   BASIC_QUERY,
   combineQueries,
@@ -104,6 +105,7 @@ export interface FilterState {
   bonded: boolean;
   seal: boolean;
   myriad: boolean;
+  dreaming: boolean;
   fightAction: boolean;
   investigateAction: boolean;
   evadeAction: boolean;
@@ -209,6 +211,7 @@ export const defaultFilterState: FilterState = {
   evadeAction: false,
   exile: false,
   myriad: false,
+  dreaming: false,
   multiClass: false,
   seal: false,
   skillIcons: {
@@ -956,6 +959,7 @@ export default class FilterBuilder {
       bonded,
       seal,
       myriad,
+      dreaming,
       evadeAction,
       fightAction,
       investigateAction,
@@ -1042,6 +1046,9 @@ export default class FilterBuilder {
           `c.real_text LIKE '%Myriad.%' or linked_card.real_text LIKE '%Myriad.%'`
         )
       );
+    }
+    if (dreaming) {
+      result.push(where(`c.cost = ${DREAMING_COST}`));
     }
     if (actions.length) {
       const parts: Brackets[] = [];

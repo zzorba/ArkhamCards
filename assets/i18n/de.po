@@ -147,9 +147,6 @@ msgstr "Name"
 msgid "Pack"
 msgstr "Erweiterung"
 
-msgid "Connect to ArkhamDB"
-msgstr "Mit ArkhamDB verbinden"
-
 msgid "Decks"
 msgstr "Decks"
 
@@ -787,19 +784,19 @@ msgstr "Chaosbeutel"
 msgid "Adjust Weakness Set"
 msgstr "Schwächeset anpassen"
 
-#. eslint-disable prefer-template
+#. eslint-disable prefer-template 
 msgid "This deck contains several basic weaknesses"
 msgstr "Dieses Deck enthält mehrere Grundschwächen"
 
-#. eslint-disable prefer-template
+#. eslint-disable prefer-template 
 msgid "This deck contains a basic weakness"
 msgstr "Dieses Deck enthält eine Grundschwäche"
 
-#. eslint-disable prefer-template
+#. eslint-disable prefer-template 
 msgid "Do you want to remove them from the campaign’s Basic Weakness set?"
 msgstr "Willst du sie aus dem Grundschwächenset der Kampagne entfernen?"
 
-#. eslint-disable prefer-template
+#. eslint-disable prefer-template 
 msgid "Do you want to remove it from the campaign’s Basic Weakness set?"
 msgstr "Willst du es aus dem Grundschwächenset der Kampagne entfernen?"
 
@@ -3202,9 +3199,6 @@ msgstr "Kontoname"
 
 msgid "Choose a handle"
 msgstr "Wähle ein Handle"
-
-msgid "ArkhamDB Account"
-msgstr "ArkhamDB-Konto"
 
 msgid "Arkham Cards Account"
 msgstr "Arkham-Cards-Konto"
@@ -6529,6 +6523,49 @@ msgstr ""
 "\n"
 "Das Deck bleibt auf arkham.build verfügbar."
 
+msgid "Could not reach ArkhamDB. Please check your connection and try again."
+msgstr ""
+
+msgid "Dreaming"
+msgstr ""
+
+#, javascript-format
+msgid "Show all (${ barData.length })"
+msgstr ""
+
+msgid "One Night Only"
+msgstr ""
+
+msgid "The Primrose Path"
+msgstr ""
+
+msgid "The Future and the Past"
+msgstr ""
+
+msgid "Harm's Way"
+msgstr ""
+
+msgid "All Points West"
+msgstr ""
+
+msgid "Written in Stone"
+msgstr ""
+
+msgid "Piper at the Gates of Dawn"
+msgstr ""
+
+msgid "Bacchanalia"
+msgstr ""
+
+msgid "Good Omens"
+msgstr ""
+
+msgid "Red Sunrise"
+msgstr ""
+
+msgid "Thousand to One"
+msgstr ""
+
 msgctxt "investigator"
 msgid "Custom"
 msgstr "Benutzerdefiniert"
@@ -8201,6 +8238,18 @@ msgctxt "slots"
 msgid "None"
 msgstr "Keine"
 
+msgctxt "cost"
+msgid "Even"
+msgstr "Gerade"
+
+msgctxt "cost"
+msgid "Odd"
+msgstr "Ungerade"
+
+msgctxt "cost"
+msgid "Dreaming"
+msgstr ""
+
 #, javascript-format
 msgctxt "masculine"
 msgid "${ investigator.name } is driven <b>insane</b>."
@@ -8852,14 +8901,6 @@ msgstr "Ermittler"
 msgctxt "SubTypes"
 msgid "All"
 msgstr "Alle"
-
-msgctxt "cost"
-msgid "Even"
-msgstr "Gerade"
-
-msgctxt "cost"
-msgid "Odd"
-msgstr "Ungerade"
 
 msgctxt "Actions"
 msgid "All"

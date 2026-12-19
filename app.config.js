@@ -38,7 +38,7 @@ module.exports = {
   expo: {
     name: 'ArkhamCards',
     slug: 'arkhamcards',
-    version: '6.4.1',
+    version: '6.4.2',
     jsEngine: 'hermes',
     orientation: 'default',
     userInterfaceStyle: 'automatic',
