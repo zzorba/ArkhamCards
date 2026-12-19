@@ -143,8 +143,7 @@ function preprocessText(text: string, noBullet?: boolean, onLinkPress?: boolean)
 }
 
 export default function CardTextComponent({ text, onLinkPress, sizeScale = 1, noBullet, isCard, flavorText, textAlignment }: Props) {
-  const { lang, usePingFang } = useContext(LanguageContext);
-  const useChineseItalic = usePingFang && lang === 'zh-cn';
+  const { usePingFang, useChineseItalic } = useContext(LanguageContext);
   const context = useContext(StyleContext);
 
   const cleanText = useMemo(() => preprocessText(text, noBullet, !!onLinkPress), [text, noBullet, onLinkPress]);

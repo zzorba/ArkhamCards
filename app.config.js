@@ -166,12 +166,6 @@ module.exports = {
       [
         'expo-font',
         {
-          ios: {
-            fonts: [
-              './assets/card-text-sc/ArkhamTextSC-Italic.ttf',
-              './assets/card-text-sc/ArkhamTextSC-BoldItalic.ttf',
-            ],
-          },
           fonts: [
             './assets/AboutDead.ttf',
             './assets/ages.ttf',

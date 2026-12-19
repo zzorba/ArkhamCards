@@ -74,8 +74,8 @@ export default function TwoSidedCardComponent(props: Props) {
   const { pressable, card, backCard, linked, notFirst, simple, width } = props;
   const custom = card.custom();
   const { backgroundStyle, fontScale, shadow, colors, typography } = useContext(StyleContext);
-  const { lang, usePingFang } = useContext(LanguageContext);
-  const traitFont = usePingFang && lang === 'zh-cn' ? simplifiedChineseCardBoldItalic : typography.boldItalic;
+  const { useChineseItalic } = useContext(LanguageContext);
+  const traitFont = useChineseItalic ? simplifiedChineseCardBoldItalic : typography.boldItalic;
   const [showBack, toggleShowBack] = useFlag(props.showBack ?? false);
   const isHorizontal = card.type_code === 'act' ||
     card.type_code === 'agenda' ||
