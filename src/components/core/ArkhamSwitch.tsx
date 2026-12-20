@@ -19,6 +19,8 @@ interface OwnProps {
   type?: 'radio';
   disabledColor?: string
   animateTouchOnly?: boolean;
+  /** Partly selected: shows a dash instead of the check. Pressing it reports `true`. */
+  mixed?: boolean;
 }
 
 type Props = OwnProps & Omit<TouchableOpacityProps, 'onValueChange' | 'style'>;
@@ -42,7 +44,7 @@ function getCheckColor(color: 'light' | 'dark' | undefined, colors: ThemeColors)
       return colors.M;
   }
 }
-export default function ArkhamSwitch({ type, disabledColor, value: propValue, onValueChange, accessibilityLabel, disabled, large, color, circleColor, animateTouchOnly, ...props }: Props) {
+export default function ArkhamSwitch({ type, disabledColor, value: propValue, onValueChange, accessibilityLabel, disabled, large, color, circleColor, animateTouchOnly, mixed, ...props }: Props) {
   const { colors } = useContext(StyleContext);
   const [value, setValue] = useState(propValue);
   const onPress = useCallback(() => {
@@ -95,7 +97,7 @@ export default function ArkhamSwitch({ type, disabledColor, value: propValue, on
       hitSlop={4}
       accessibilityRole="switch"
       accessibilityLabel={accessibilityLabel}
-      accessibilityState={{ checked: value }}
+      accessibilityState={{ checked: mixed && !value ? 'mixed' : value, disabled: !!disabled }}
       {...props}
     >
       <Animated.View style={animStyle}>
@@ -105,6 +107,9 @@ export default function ArkhamSwitch({ type, disabledColor, value: propValue, on
             name={large ? 'circle-thin' : 'check-circle'}
             color={disabled ? (disabledColor ?? colors.L20) : theCircleColor}
           />
+          { !!mixed && !value && (
+            <View style={[styles.dash, large ? styles.largeDash : undefined, { backgroundColor: disabled ? (disabledColor ?? colors.L15) : checkColor }]} />
+          ) }
           <View style={[large ? styles.largeCheck : styles.check, { opacity: !!value ? 1 : 0 }]}>
             <AppIcon
               size={large ? 26 : 20}
@@ -130,6 +135,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
+  },
+  dash: {
+    position: 'absolute',
+    width: 12,
+    height: 3,
+    borderRadius: 1.5,
+  },
+  largeDash: {
+    width: 16,
   },
   check: {
     position: 'absolute',

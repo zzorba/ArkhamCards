@@ -448,6 +448,28 @@ export function setCycleInCollection(
   return setCycle('in_collection', cycle_code, value, updateRemote);
 }
 
+export function setPacksInCollection(
+  updates: { [code: string]: boolean },
+  updateRemote: UpdateRemotePack
+) {
+  updateRemote('in_collection', updates);
+  return syncPackSettings('in_collection', updates);
+}
+
+export function setPacksDraft(
+  updates: { [code: string]: boolean }
+): ThunkAction<void, AppState, unknown, Action<string>> {
+  return (dispatch) => {
+    forEach(updates, (value, code) => {
+      dispatch({
+        type: SET_PACK_DRAFT,
+        code,
+        value,
+      });
+    });
+  };
+}
+
 export function setPackSpoiler(
   code: string,
   value: boolean,
