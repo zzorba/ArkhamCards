@@ -53,7 +53,7 @@ function ArkhamButton({ icon, title, onPress, grow, variant = 'fill', noShadow }
           <View style={[{ width: 24 * fontScale, height: 24 * fontScale }, space.marginRightXs]}>
             <ArkhamButtonIcon icon={icon} color={variant === 'fill' ? 'light' : 'dark'} />
           </View>
-          <Text style={[typography.button, { paddingTop: 10, paddingBottom: 10, flex: 1, color: variant === 'fill' ? colors.L30 : colors.D20 }]}>
+          <Text style={[typography.button, { lineHeight: height, flex: 1, color: variant === 'fill' ? colors.L30 : colors.D20 }]}>
             { title }
           </Text>
         </View>
