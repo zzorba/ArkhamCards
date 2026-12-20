@@ -17,6 +17,7 @@ import { useFlag } from '@components/core/hooks';
 import useSingleCard from './useSingleCard';
 import HeaderButton from '@components/core/HeaderButton';
 import { NativeStackNavigationOptions } from '@react-navigation/native-stack';
+import { coloredHeaderButtonOptions } from '@navigation/headerOptions';
 
 export interface CardImageProps {
   id: string;
@@ -144,6 +145,7 @@ function options<T extends BasicStackParamList>({ route }: { route: RouteProp<T,
     headerStyle: headerBackgroundColor ? {
       backgroundColor: headerBackgroundColor,
     } : undefined,
+    ...(headerBackgroundColor ? coloredHeaderButtonOptions : {}),
     headerTintColor: '#FFFFFF',
     headerTitleStyle: {
       fontFamily: 'Alegreya-Medium',

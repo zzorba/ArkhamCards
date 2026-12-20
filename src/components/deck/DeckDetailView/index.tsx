@@ -62,6 +62,7 @@ import { parseMetaSlots } from '@lib/parseDeck';
 import { ParsedDeckContextProvider } from '../DeckEditContext';
 import { ListCard } from '@data/types/ListCard';
 import { NativeStackNavigationOptions } from '@react-navigation/native-stack';
+import { coloredHeaderButtonOptions } from '@navigation/headerOptions';
 import { withCachedCards } from '@data/sqlite/withCachedCards';
 
 export interface DeckDetailProps {
@@ -443,6 +444,7 @@ function DeckDetailView({
         },
         headerTintColor: textColor,
         statusBarStyle,
+        ...coloredHeaderButtonOptions,
         headerLeft: leftButtons.length > 0 ? () => (
           leftButtons[0].text ? (
             <TouchableOpacity onPress={handleBackPress}>
@@ -1438,6 +1440,7 @@ export const DeckDetailViewOptions = ({ route }: { route: RouteProp<RootStackPar
         color: textColor,
       },
       statusBarStyle: 'light' as const,
+      ...coloredHeaderButtonOptions,
     } : {}),
   };
 

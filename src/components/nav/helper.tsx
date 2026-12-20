@@ -15,6 +15,7 @@ import COLORS from '@styles/colors';
 import { ArkhamNavigation } from '@navigation/types';
 import { FactionCodeType } from '@app_constants';
 import { ListCard } from '@data/types/ListCard';
+import { coloredHeaderButtonOptions } from '@navigation/headerOptions';
 
 // Unified deck screen options helper
 export function getDeckScreenOptions(
@@ -53,6 +54,7 @@ export function getDeckScreenOptions(
     },
     statusBarStyle: initialMode === 'upgrade' ? 'dark' : 'light',
     presentation: modal ? 'fullScreenModal' : undefined,
+    ...coloredHeaderButtonOptions,
   };
 
   if (!noTitle) {
@@ -101,6 +103,7 @@ export function getDeckScreenOptionsFromFaction(
       color: textColor,
     },
     statusBarStyle: initialMode === 'upgrade' ? 'dark' : 'light',
+    ...coloredHeaderButtonOptions,
   };
 }
 

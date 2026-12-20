@@ -19,6 +19,7 @@ import { useCardMapFromQuery } from '@components/card/useCardList';
 import { DeckEditContext, SimpleDeckEditContextProvider } from './DeckEditContext';
 import LatestDeckT from '@data/interfaces/LatestDeckT';
 import { NativeStackNavigationOptions } from '@react-navigation/native-stack';
+import { coloredHeaderButtonOptions } from '@navigation/headerOptions';
 
 export interface EditDeckProps {
   id: DeckId;
@@ -181,6 +182,7 @@ function options<T extends RootStackParamList>({ route }: { route: RouteProp<T, 
     headerStyle: route.params?.headerBackgroundColor ? {
       backgroundColor: route.params.headerBackgroundColor,
     } : undefined,
+    ...(route.params?.headerBackgroundColor ? coloredHeaderButtonOptions : {}),
   };
 };
 

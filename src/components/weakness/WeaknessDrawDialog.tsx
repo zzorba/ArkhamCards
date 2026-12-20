@@ -18,6 +18,7 @@ import BasicButton from '@components/core/BasicButton';
 import Card from '@data/types/Card';
 import { cardInCollection } from '@data/types/cardHelpers';
 import HeaderButton from '@components/core/HeaderButton';
+import { coloredHeaderButtonOptions } from '@navigation/headerOptions';
 
 export interface DrawWeaknessProps {
   investigator: Card | undefined;
@@ -39,6 +40,7 @@ export default function WeaknessDrawDialog() {
       headerStyle: {
         backgroundColor,
       },
+      ...coloredHeaderButtonOptions,
       headerLeft: () => (
         <HeaderButton
           iconName="dismiss"
