@@ -1,8 +1,8 @@
 diff --git a/node_modules/react-native-screens/ios/RNSScreenStackHeaderConfig.mm b/node_modules/react-native-screens/ios/RNSScreenStackHeaderConfig.mm
-index 12f2272..6919f9f 100644
+index fdbd403..79c6e56 100644
 --- a/node_modules/react-native-screens/ios/RNSScreenStackHeaderConfig.mm
 +++ b/node_modules/react-native-screens/ios/RNSScreenStackHeaderConfig.mm
-@@ -97,7 +97,9 @@ - (UIView *)reactSuperview
+@@ -104,7 +104,9 @@ - (UIView *)reactSuperview
  
  - (NSArray<UIView *> *)reactSubviews
  {
@@ -13,7 +13,7 @@ index 12f2272..6919f9f 100644
  }
  RNS_IGNORE_SUPER_CALL_END
  
-@@ -111,7 +113,7 @@ - (void)removeFromSuperview
+@@ -118,7 +120,7 @@ - (void)removeFromSuperview
  // is not added to native view hierarchy so we can apply our logic
  - (UIView *)hitTest:(CGPoint)point withEvent:(UIEvent *)event
  {
@@ -22,7 +22,7 @@ index 12f2272..6919f9f 100644
      if (subview.type == RNSScreenStackHeaderSubviewTypeLeft || subview.type == RNSScreenStackHeaderSubviewTypeRight) {
        // E.g. presence of focused search bar might cause the subviews to be temporarily unmounted & we don't want
        // them to be touch targets then, otherwise we might e.g. block cancel button.
-@@ -258,7 +260,7 @@ - (NSDirectionalEdgeInsets)computeEdgeInsetsOfNavigationBar:(nonnull UINavigatio
+@@ -268,7 +270,7 @@ - (NSDirectionalEdgeInsets)computeEdgeInsetsOfNavigationBar:(nonnull UINavigatio
  
  - (BOOL)hasSubviewOfType:(RNSScreenStackHeaderSubviewType)type
  {
