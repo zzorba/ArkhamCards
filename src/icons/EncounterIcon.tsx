@@ -183,6 +183,8 @@ export default class EncounterIcon extends React.PureComponent<Props> {
       case 'torment':
       case 'whippoorwills_ch2':
         return this.core2026Icon(encounter_code, size, color);
+      case 'potd':
+        return this.core2026Icon('power_of_the_dreamlands', size, color);
       case 'boa':
         return this.core2026Icon('core_2026', size, color);
       case 'tom':
