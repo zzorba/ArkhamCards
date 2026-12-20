@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CollectionEditView – clean</title>
+<style>
+  :root {
+    --bg: #F5F0E1;        /* L20 – screen ground */
+    --card: #FFFBF2;      /* L30 – grouped cards */
+    --line: #E6E1D3;      /* L15 */
+    --ring: #C9C4B6;
+    --text: #24303C;      /* D30 */
+    --text2: #5E666A;     /* secondary, 4.9:1 on card */
+    --accent: #475259;    /* D20 */
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Helvetica Neue", Inter, system-ui, sans-serif; background: #2b2f33; color: var(--text); display: flex; gap: 32px; justify-content: center; align-items: flex-start; padding: 32px 16px; flex-wrap: wrap; }
+  button { font: inherit; color: inherit; }
+
+  /* side panel (not part of the design) */
+  .panel { width: 280px; color: #e9e6dd; font-size: 13px; line-height: 1.45; }
+  .panel h2 { font-size: 15px; margin: 0 0 8px; }
+  .panel button { display: block; width: 100%; margin: 6px 0; padding: 10px; border-radius: 8px; border: 1px solid #555; background: #3a3f44; color: #fff; font-size: 13px; cursor: pointer; text-align: left; }
+  .panel button.on { background: #5b6670; border-color: #9aa; }
+  .panel pre { background: #1d2023; padding: 8px; border-radius: 6px; white-space: pre-wrap; font-size: 11px; max-height: 240px; overflow: auto; }
+
+  /* phone */
+  .phone { width: 390px; height: 844px; background: var(--bg); border-radius: 36px; overflow: hidden; position: relative; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  .nav { flex: none; height: 52px; margin-top: 44px; display: flex; align-items: center; justify-content: center; position: relative; }
+  .nav h1 { margin: 0; font-size: 17px; font-weight: 600; }
+  .nav .back { position: absolute; left: 4px; top: 4px; height: 44px; padding: 0 10px; border: 0; background: none; font-size: 17px; color: var(--accent); cursor: pointer; display: flex; align-items: center; gap: 4px; }
+  .content { flex: 1; overflow-y: auto; padding: 4px 16px 40px; }
+
+  /* controls */
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: rgba(36,48,60,.08); border-radius: 9px; padding: 2px; }
+  .seg button { height: 40px; border: 0; border-radius: 7px; background: none; font-size: 16px; cursor: pointer; color: var(--text); }
+  .seg button[aria-pressed="true"] { background: var(--card); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .seg button:disabled { cursor: default; opacity: .5; }
+  .summary { font-size: 13px; color: var(--text2); margin: 8px 4px 16px; }
+
+  .searchbar { display: flex; gap: 8px; align-items: center; margin-bottom: 20px; }
+  .search { flex: 1; position: relative; }
+  .search svg { position: absolute; left: 10px; top: 10px; color: var(--text2); }
+  .search input { width: 100%; height: 40px; border: 0; border-radius: 10px; background: rgba(36,48,60,.08); padding: 0 10px 0 32px; font-size: 15px; color: var(--text); }
+  .search input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+  .pill { height: 40px; padding: 0 12px; border-radius: 10px; border: 0; background: rgba(36,48,60,.08); font-size: 14px; cursor: pointer; white-space: nowrap; }
+  .pill[aria-pressed="true"] { background: var(--accent); color: var(--card); }
+
+  /* grouped lists */
+  .label { font-size: 16px; font-weight: 600; color: var(--accent); margin: 0 4px 6px; }
+  .card { background: var(--card); border-radius: 12px; overflow: hidden; margin-bottom: 24px; }
+  .item + .item, .item + .packs, .packs + .item { border-top: 1px solid var(--line); }
+  .row { width: 100%; min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 8px 14px; border: 0; background: none; text-align: left; cursor: pointer; }
+  .row:hover { background: rgba(0,0,0,.025); }
+  .row:disabled { cursor: default; background: none; }
+  .row .main { flex: 1; min-width: 0; }
+  .row .name { font-size: 16px; }
+  .row .meta { font-size: 13px; color: var(--text2); margin-top: 1px; }
+  .chev { flex: none; color: var(--text2); transition: transform .15s; }
+  .row[aria-expanded="true"] .chev { transform: rotate(90deg); }
+  .grouprow { display: flex; align-items: center; }
+  .grouprow .row { flex: 1; padding-right: 4px; }
+  .grouprow .checkbtn { flex: none; width: 52px; height: 52px; border: 0; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .grouprow .checkbtn:disabled { cursor: default; }
+
+  .picon { flex: none; width: 24px; height: 24px; margin: 0 1px; color: var(--text); }
+  .picon.small { width: 20px; height: 20px; margin: 0 3px; }
+  .islot { display: flex; align-items: center; justify-content: center; }
+  /* check mark: ring when off, filled when on, dash when partial */
+  .check { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--ring); display: flex; align-items: center; justify-content: center; color: var(--card); }
+  .check svg, .check i { display: none; }
+  [aria-checked="true"] > .check, .check.on { background: var(--accent); border-color: var(--accent); }
+  [aria-checked="true"] > .check svg, .check.on svg { display: block; }
+  [aria-checked="mixed"] > .check { background: var(--accent); border-color: var(--accent); }
+  [aria-checked="mixed"] > .check i { display: block; width: 10px; height: 2px; border-radius: 1px; background: currentColor; }
+  :disabled > .check { opacity: .45; }
+
+  .packs { background: rgba(36,48,60,.025); }
+  .origbtn { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; border: 0; border-top: 1px solid var(--line); background: none; padding: 0 14px 0 52px; text-align: left; cursor: pointer; color: var(--text2); }
+  .origbtn:hover { background: rgba(0,0,0,.025); }
+  .origbtn .t { flex: 1; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .origbtn .n { font-size: 13px; }
+  .origbtn .exp2 { flex: none; transition: transform .15s; }
+  .origbtn[aria-expanded="true"] .exp2 { transform: rotate(180deg); }
+  .packs .sub { font-size: 12px; color: var(--text2); text-transform: uppercase; letter-spacing: .04em; padding: 10px 14px 2px 52px; }
+  .packs .row { padding-left: 14px; min-height: 46px; }
+  .packs .row .name { font-size: 16px; }
+
+  .chip { flex: none; height: 30px; min-width: 44px; padding: 0 10px; margin-right: 2px; border-radius: 15px; border: 1.5px solid var(--ring); background: none; font-size: 13px; font-weight: 600; color: var(--text2); cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--card); }
+  .chip:disabled { cursor: default; opacity: .45; }
+
+  .note { background: var(--card); border-radius: 12px; padding: 14px; font-size: 14px; line-height: 1.45; color: var(--text2); }
+  .switchrow { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+  .toggle { flex: none; width: 51px; height: 31px; border-radius: 16px; border: 0; background: var(--ring); position: relative; cursor: pointer; transition: background .15s; }
+  .toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: left .15s; }
+  .toggle[aria-checked="true"] { background: var(--accent); }
+  .toggle[aria-checked="true"]::after { left: 22px; }
+  .linkbtn { display: block; width: 100%; border: 0; border-top: 1px solid var(--line); background: none; padding: 14px; text-align: left; font-size: 16px; color: var(--accent); font-weight: 600; cursor: pointer; }
+  .empty { text-align: center; color: var(--text2); font-size: 14px; padding: 32px 0; }
+</style>
+</head>
+<body>
+
+<div class="panel">
+  <h2>CollectionEditView – clean</h2>
+  <p>Entry point (route params):</p>
+  <button id="openCollection">My.Collection { draftMode: false }</button>
+  <button id="openDraft">My.Collection { draftMode: true }</button>
+  <p>Demo data:</p>
+  <button id="reset">Reset state</button>
+  <p>Tap a cycle to expand it; the circle on the right selects everything inside. Tap a pack row to toggle it. Core Set: the circle means owned, the “2×” chip adds a second copy.</p>
+  <p>Redux state:</p>
+  <pre id="state"></pre>
+</div>
+
+<div class="phone" id="phone">
+  <div class="nav">
+    <button class="back" id="back" hidden aria-label="Back">
+      <svg width="11" height="19" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg>Back
+    </button>
+    <h1 id="title"></h1>
+  </div>
+  <div class="content" id="content">
+    <div id="top"></div>
+    <div id="list"></div>
+  </div>
+</div>
+
+<script>
+// ---------- mock data ----------
+const PACKS = {
+  core_2026: 'Core Set (2026)', rcore: 'Revised Core Set (2021)',
+  tdc: 'The Drowned City', tdcc: 'Campaign Expansion', tdci: 'Investigator Expansion',
+  dwl: 'The Dunwich Legacy', dwlc: 'Campaign Expansion', dwli: 'Investigator Expansion',
+  tmm: 'The Miskatonic Museum', tece: 'The Essex County Express', bota: 'Blood on the Altar', uau: 'Undimensioned and Unseen', wda: 'Where Doom Awaits', litas: 'Lost in Time and Space',
+  ptc: 'The Path to Carcosa', ptcc: 'Campaign Expansion', ptci: 'Investigator Expansion',
+  eotp: 'Echoes of the Past', tuo: 'The Unspeakable Oath', apot: 'A Phantom of Truth', tpm: 'The Pallid Mask', bsr: 'Black Stars Rise', dca: 'Dim Carcosa',
+  rtnotz: 'Return to the Night of the Zealot', rtdwl: 'Return to The Dunwich Legacy', rtptc: 'Return to The Path to Carcosa',
+  nat: 'Nathaniel Cho', har: 'Harvey Walters', win: 'Winifred Habbamock',
+  zbh: 'Barkham Horror', zbt: 'Beta', zdm: 'Dark Matter', zaw: 'Alice in Wonderland', zcc: 'Consternation on the Constellation', zez: 'Symphony of Erich Zann',
+};
+const LAYOUT = [
+  { chapter: 'Chapter 2' },
+  { id: 'core_2026', name: 'Core Set (2026)', subs: [{ packs: ['core_2026'] }], draft: ['core_2026'] },
+  { id: 'tdc', name: 'The Drowned City', subs: [{ packs: ['tdcc', 'tdci'] }], draft: ['tdc'] },
+  { chapter: 'Chapter 1' },
+  { core: true },
+  { id: 'rcore', name: 'Revised Core Set (2021)', subs: [{ packs: ['rcore'] }], draft: ['rcore'] },
+  { id: 'dwl', name: 'The Dunwich Legacy', subs: [
+    { packs: ['dwlc', 'dwli'] },
+    { title: 'Original release · 2016', packs: ['dwl', 'tmm', 'tece', 'bota', 'uau', 'wda', 'litas'] }], draft: ['dwl'] },
+  { id: 'ptc', name: 'The Path to Carcosa', subs: [
+    { packs: ['ptcc', 'ptci'] },
+    { title: 'Original release · 2017', packs: ['ptc', 'eotp', 'tuo', 'apot', 'tpm', 'bsr', 'dca'] }], draft: ['ptc'] },
+  { id: 'rt', name: 'Return to…', subs: [{ packs: ['rtnotz', 'rtdwl', 'rtptc'] }], draft: ['rtnotz', 'rtdwl', 'rtptc'] },
+  { id: 'starter', name: 'Investigator Starter Decks', subs: [{ packs: ['nat', 'har', 'win'] }], draft: ['nat', 'har', 'win'] },
+  // Fan-made content: one section per fan cycle (cycle position 100/110/120/130), one row per pack. Not in draft mode.
+  { chapter: 'Non-canon Content', fan: true },
+  { id: 'zbh', name: 'Barkham Horror', subs: [{ packs: ['zbh'] }], draft: ['zbh'], fan: true },
+  { id: 'zbt', name: 'Beta', subs: [{ packs: ['zbt'] }], draft: ['zbt'], fan: true },
+  { chapter: 'Fan-made Campaigns', fan: true },
+  { id: 'zdm', name: 'Dark Matter', subs: [{ packs: ['zdm'] }], draft: ['zdm'], fan: true },
+  { id: 'zaw', name: 'Alice in Wonderland', subs: [{ packs: ['zaw'] }], draft: ['zaw'], fan: true },
+  { chapter: 'Fan-made Scenarios', fan: true },
+  { id: 'zcc', name: 'Consternation on the Constellation', subs: [{ packs: ['zcc'] }], draft: ['zcc'], fan: true },
+  { id: 'zez', name: 'Symphony of Erich Zann', subs: [{ packs: ['zez'] }], draft: ['zez'], fan: true },
+];
+
+// ---------- state ----------
+function initialState() {
+  return {
+    stack: [{ draftMode: false }],
+    in_collection: { core: true, dwlc: true, dwli: true, rtnotz: true },
+    draft: { dwl: true },
+    ignore_collection: false,
+    draftSeparatePacks: true,
+    expanded: {},
+    showOrig: {},
+    query: '',
+    ownedOnly: false,
+  };
+}
+let S = initialState();
+const route = () => S.stack[S.stack.length - 1];
+const fromCollection = () => !S.draftSeparatePacks;
+const cs = () => route().draftMode && S.draftSeparatePacks ? S.draft : S.in_collection;
+const canEdit = () => !route().draftMode || !fromCollection();
+const target = () => route().draftMode ? S.draft : S.in_collection;
+
+// ---------- core set (original) ----------
+// owned = !no_core; second copy = core (only meaningful while owned)
+const coreOwned = c => !c.no_core;
+const coreCopies = c => !coreOwned(c) ? 0 : c.core ? 2 : 1;
+function setCoreOwned(v) { Object.assign(target(), v ? { no_core: false } : { no_core: true, core: false }); render(); }
+function setCoreSecond(v) { target().core = v; render(); }
+
+// ---------- helpers ----------
+const CHECK = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>';
+const CHECKMARK = `<span class="check">${CHECK}<i></i></span>`;
+const CHEV = '<svg class="chev" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>';
+const SEARCH = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>';
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let handlers = [];
+const h = fn => { handlers.push(fn); return handlers.length - 1; };
+const on = fn => `data-h="${h(fn)}"`;
+const setPacks = (codes, v) => { const t = target(); codes.forEach(c => t[c] = v); render(); };
+// Select-all and the cycle count cover the current release only (campaign + investigator expansion); original release packs are selected one by one.
+const allPacks = g => route().draftMode ? g.draft : g.subs.filter(s => !s.title).flatMap(s => s.packs);
+
+function visibleSubs(g, c) {
+  const subs = route().draftMode ? [{ packs: g.draft }] : g.subs;
+  const q = S.query.trim().toLowerCase();
+  const gMatch = !q || g.name.toLowerCase().includes(q);
+  return subs.map(s => ({ ...s, packs: s.packs.filter(p =>
+    (gMatch || PACKS[p].toLowerCase().includes(q)) && (!S.ownedOnly || c[p])) })).filter(s => s.packs.length);
+}
+
+
+// Pack icons: a placeholder glyph. The app uses the real pack icon (EncounterIcon with the pack code).
+const DUMMY_ICON = '<svg class="picon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 21.5 12 12 21.5 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>';
+const icon = (code, sub) => sub ? DUMMY_ICON.replace('class="picon"', 'class="picon small"') : DUMMY_ICON;
+// Every selectable single row has an icon (in draft mode a campaign cycle is one row writing one code).
+// Only expandable cycles have none: their chevron takes the icon column.
+const groupIcon = () => icon();
+
+// ---------- pieces ----------
+// Original release packs sit behind a toggle. Default: shown if any of them is selected (as today's
+// "Show original release packs" button). An explicit toggle wins; searching/filtering always shows them.
+const ORIG_EXP = '<svg class="exp2" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>';
+function origToggle(key, sub, c, filtering) {
+  const n = sub.packs.filter(p => c[p]).length;
+  const shown = filtering || (S.showOrig[key] ?? n > 0);
+  const btn = `<button class="origbtn" aria-expanded="${shown}" ${filtering ? 'disabled' : on(() => { S.showOrig[key] = !shown; render(); })}>
+    <span class="t">${sub.title}</span><span class="n">${n ? `${n} of ${sub.packs.length}` : `${sub.packs.length} packs`}</span>${ORIG_EXP}</button>`;
+  return { btn, shown };
+}
+function packRow(g, p, c, edit) {
+  return `<button class="row" role="checkbox" aria-checked="${!!c[p]}" ${edit ? on(() => setPacks([p], !c[p])) : 'disabled'}>
+    ${icon(p, true)}<span class="main"><span class="name">${esc(PACKS[p])}</span></span>${CHECKMARK}</button>`;
+}
+
+function groupHtml(g, c) {
+  const subs = visibleSubs(g, c);
+  if (!subs.length) return '';
+  const all = allPacks(g), edit = canEdit();
+  const n = all.filter(p => c[p]).length;
+  const state = n === 0 ? 'false' : n === all.length ? 'true' : 'mixed';
+  if (all.length === 1) {
+    return `<div class="item"><button class="row" role="checkbox" aria-checked="${state}" ${edit ? on(() => setPacks(all, !n)) : 'disabled'}>
+      ${groupIcon(g)}<span class="main"><span class="name">${esc(g.name)}</span></span>${CHECKMARK}</button></div>`;
+  }
+  const filtering = !!S.query.trim() || S.ownedOnly;
+  const key = (route().draftMode ? 'd:' : 'c:') + g.id;
+  const open = filtering || !!S.expanded[key];
+  let out = `<div class="item grouprow">
+    <button class="row" aria-expanded="${open}" ${on(() => { S.expanded[key] = !open; render(); })}><span class="picon islot">${CHEV}</span>
+      <span class="main"><span class="name">${esc(g.name)}</span><span class="meta" style="display:block">${n ? `${n} of ${all.length}` : `${all.length} packs`}</span></span>
+    </button>
+    <button class="checkbtn" role="checkbox" aria-checked="${state}" aria-label="Select all of ${esc(g.name)}" ${edit ? on(() => setPacks(all, state !== 'true')) : 'disabled'}>${CHECKMARK}</button>
+  </div>`;
+  if (open) {
+    out += '<div class="packs">';
+    for (const s of subs) {
+      if (s.title) {
+        const t = origToggle(key + ':orig', g.subs.find(x => x.title === s.title), c, filtering);
+        out += t.btn;
+        if (!t.shown) continue;
+      }
+      out += s.packs.map(p => packRow(g, p, c, edit)).join('');
+    }
+    out += '</div>';
+  }
+  return out;
+}
+
+function coreHtml(c) {
+  const owned = coreOwned(c), copies = coreCopies(c), edit = canEdit();
+  return `<div class="item grouprow">
+    <button class="row" role="checkbox" aria-checked="${owned}" ${edit ? on(() => setCoreOwned(!owned)) : 'disabled'}>
+      ${icon('core')}<span class="main"><span class="name">Core Set (2016)</span></span>
+    </button>
+    ${owned ? `<button class="chip" aria-pressed="${copies === 2}" aria-label="Second copy of the Core Set" ${edit ? on(() => setCoreSecond(copies !== 2)) : 'disabled'}>2×</button>` : ''}
+    <button class="checkbtn" role="checkbox" aria-checked="${owned}" aria-label="Own the Core Set" ${edit ? on(() => setCoreOwned(!owned)) : 'disabled'}>${CHECKMARK}</button>
+  </div>`;
+}
+
+// ---------- render ----------
+function renderTop() {
+  const { draftMode } = route();
+  let out = '';
+  if (draftMode) {
+    const fc = fromCollection();
+    out += `<div class="card"><div class="switchrow">
+        <span class="main" style="flex:1"><span class="name" style="font-size:16px">Use my collection</span>
+        <span class="meta" style="display:block;font-size:13px;color:var(--text2)">${fc ? 'Drafting from the packs you own' : 'Choose packs for this draft below'}</span></span>
+        <button class="toggle" role="switch" aria-checked="${fc}" aria-label="Use my collection" ${on(() => { S.draftSeparatePacks = fc; render(); })}></button>
+      </div>${fc ? `<button class="linkbtn" ${on(() => { S.stack.push({ draftMode: false }); render(); })}>Edit collection</button>` : ''}</div>`;
+  } else {
+    out += `<div class="seg" role="group" aria-label="Cards shown in the app">
+        <button aria-pressed="${!S.ignore_collection}" ${on(() => { S.ignore_collection = false; render(); })}>My collection</button>
+        <button aria-pressed="${S.ignore_collection}" ${on(() => { S.ignore_collection = true; render(); })}>All cards</button>
+      </div>`;
+    if (S.ignore_collection) {
+      return out + `<p class="summary">&nbsp;</p><div class="note">Search, deckbuilding and upgrades show every card. Your collection is kept — switch back to “My collection” to use it.</div>`;
+    }
+    const total = LAYOUT.filter(b => b.id).flatMap(b => b.subs.flatMap(s => s.packs));
+    const owned = total.filter(p => S.in_collection[p]).length + (coreOwned(S.in_collection) ? 1 : 0);
+    out += `<p class="summary">Only cards from what you own are shown · ${owned} of ${total.length + 1} packs</p>`;
+  }
+  out += `<div class="searchbar">
+      <label class="search">${SEARCH}<input id="search" type="search" placeholder="Search" aria-label="Search packs and cycles" value="${esc(S.query)}"></label>
+      <button class="pill" aria-pressed="${S.ownedOnly}" ${on(() => { S.ownedOnly = !S.ownedOnly; render(); })}>${draftMode ? 'Selected' : 'Owned'}</button>
+    </div>`;
+  return out;
+}
+
+function renderList() {
+  const list = document.getElementById('list');
+  if (!route().draftMode && S.ignore_collection) { list.innerHTML = ''; return; }
+  const c = cs();
+  const q = S.query.trim().toLowerCase();
+  let out = '', card = '', label = '';
+  const flush = () => { if (card) out += `<div class="label">${label}</div><div class="card">${card}</div>`; card = ''; };
+  for (const b of LAYOUT) {
+    if (b.fan && route().draftMode) continue;
+    if (b.chapter) { flush(); label = b.chapter; continue; }
+    if (b.core) { if ((!q || 'core set'.includes(q)) && (!S.ownedOnly || coreOwned(c))) card += coreHtml(c); continue; }
+    card += groupHtml(b, c);
+  }
+  flush();
+  list.innerHTML = out || '<div class="empty">No packs match.</div>';
+}
+
+function render() {
+  handlers = [];
+  const { draftMode } = route();
+  document.getElementById('title').textContent = draftMode ? 'Choose Packs' : 'Edit Collection';
+  document.getElementById('back').hidden = S.stack.length < 2;
+  const content = document.getElementById('content');
+  const scroll = content.scrollTop;
+  document.getElementById('top').innerHTML = renderTop();
+  const search = document.getElementById('search');
+  if (search) search.oninput = e => { S.query = e.target.value; renderList(); };
+  renderList();
+  content.scrollTop = scroll;
+  const t = k => Object.keys(S[k]).filter(x => S[k][x]);
+  document.getElementById('state').textContent = JSON.stringify({
+    route: route(), ignore_collection: S.ignore_collection, draftSeparatePacks: S.draftSeparatePacks,
+    in_collection: t('in_collection'), draft: t('draft'),
+  }, null, 1);
+  document.getElementById('openCollection').classList.toggle('on', S.stack.length === 1 && !draftMode);
+  document.getElementById('openDraft').classList.toggle('on', S.stack[0].draftMode);
+}
+
+// ---------- chrome ----------
+document.getElementById('phone').addEventListener('click', e => {
+  const el = e.target.closest('[data-h]');
+  if (el && !el.disabled) handlers[+el.dataset.h]();
+});
+document.getElementById('back').onclick = () => { S.stack.pop(); render(); };
+document.getElementById('openCollection').onclick = () => { S.stack = [{ draftMode: false }]; render(); };
+document.getElementById('openDraft').onclick = () => { S.stack = [{ draftMode: true }]; render(); };
+document.getElementById('reset').onclick = () => { S = initialState(); render(); };
+render();
+</script>
+</body>
+</html>

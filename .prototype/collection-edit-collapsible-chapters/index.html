@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CollectionEditView – collapsible chapters</title>
+<style>
+  :root {
+    --L30: #FFFBF2; --L20: #F5F0E1; --L15: #E6E1D3; --L10: #D7D3C6;
+    --D10: #656C6F; --D20: #475259; --D30: #24303C; --M: #9B9B9B;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Helvetica Neue", Inter, system-ui, sans-serif; background: #2b2f33; color: var(--D30); display: flex; gap: 32px; justify-content: center; align-items: flex-start; padding: 32px 16px; flex-wrap: wrap; }
+  .panel { width: 280px; color: #e9e6dd; font-size: 13px; line-height: 1.45; }
+  .panel h2 { font-size: 15px; margin: 0 0 8px; }
+  .panel button { display: block; width: 100%; margin: 6px 0; padding: 10px; border-radius: 8px; border: 1px solid #555; background: #3a3f44; color: #fff; font-size: 13px; cursor: pointer; text-align: left; }
+  .panel button.on { background: #5b6670; border-color: #9aa; }
+  .panel pre { background: #1d2023; padding: 8px; border-radius: 6px; white-space: pre-wrap; font-size: 11px; max-height: 260px; overflow: auto; }
+  .phone { width: 390px; height: 844px; background: var(--L30); border-radius: 36px; overflow: hidden; position: relative; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  .nav { height: 56px; flex: none; display: flex; align-items: center; justify-content: center; position: relative; border-bottom: 1px solid var(--L15); background: var(--L20); margin-top: 40px; }
+  .nav h1 { margin: 0; font-size: 17px; font-weight: 600; }
+  .nav .back { position: absolute; left: 4px; top: 6px; height: 44px; padding: 0 10px; border: 0; background: none; font-size: 16px; color: var(--D20); cursor: pointer; display: flex; align-items: center; gap: 2px; }
+  .content { flex: 1; overflow-y: auto; }
+  .intro { font-size: 13px; color: var(--D20); padding: 8px; margin: 0; line-height: 1.4; }
+  .action-row { margin: 0 8px; padding: 10px 12px; min-height: 64px; border-radius: 8px; background: var(--L20); display: flex; align-items: center; gap: 12px; }
+  .action-row .icon { width: 28px; color: var(--D20); flex: none; display: flex; justify-content: center; }
+  .action-row .text { flex: 1; min-width: 0; }
+  .action-row .title { font-size: 16px; font-weight: 600; }
+  .action-row .desc { font-size: 13px; color: var(--D10); margin-top: 2px; }
+  .deck-button { margin: 8px; width: calc(100% - 16px); height: 44px; border-radius: 8px; border: 0; background: var(--D20); color: var(--L30); font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+  .chapter { display: flex; align-items: center; min-height: 56px; border-bottom: 1px solid var(--L15); background: var(--L30); }
+  .chapter .toggle { flex: 1; height: 56px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: 20px; font-weight: 700; color: inherit; cursor: pointer; text-align: left; }
+  .chapter .toggle:hover { background: rgba(0,0,0,.03); }
+  .chapter .chev { transition: transform .15s; color: var(--D10); }
+  .chapter .toggle[aria-expanded="false"] .chev { transform: rotate(-90deg); }
+  .chapter .count { font-size: 13px; font-weight: 400; color: var(--D10); }
+  .chapter .sw-wrap { margin-right: 8px; }
+  .switch .dash { display: none; width: 12px; height: 2.5px; border-radius: 2px; background: currentColor; }
+  .switch[aria-checked="mixed"] .circle { background: var(--D10); color: var(--L30); }
+  .switch[aria-checked="mixed"] .dash { display: block; }
+  .section { padding: 8px 12px 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--D10); background: var(--L20); border-bottom: 1px solid var(--L15); }
+  .row { height: 50px; display: flex; align-items: center; border-bottom: 1px solid var(--L15); }
+  .row .tap { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; background: none; border: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; padding: 0 0 0 8px; }
+  .row .tap:hover { background: rgba(0,0,0,.03); }
+  .row .pack-icon { width: 36px; display: flex; justify-content: center; color: var(--D30); flex: none; }
+  .row .name { font-size: 16px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .row .sw-wrap { margin-right: 8px; }
+  .switch { width: 44px; height: 44px; border: 0; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .switch .circle { width: 30px; height: 30px; border-radius: 50%; background: var(--L10); display: flex; align-items: center; justify-content: center; color: var(--D20); transition: transform .12s; }
+  .switch[aria-checked="true"] .circle { background: var(--D20); color: var(--L30); }
+  .switch:active .circle { transform: scale(1.15); }
+  .switch:disabled { cursor: default; opacity: .55; }
+  .switch .circle svg { visibility: hidden; }
+  .switch[aria-checked="true"] .circle svg { visibility: visible; }
+  .show-legacy { margin: 6px 8px; width: calc(100% - 16px); height: 44px; border: 1px solid var(--L10); background: var(--L30); border-radius: 8px; font-size: 14px; color: var(--D20); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .overlay { position: absolute; inset: 0; background: rgba(0,0,0,.35); display: none; align-items: center; justify-content: center; }
+  .overlay.open { display: flex; }
+  .alert { width: 270px; background: #f2f2f2; border-radius: 14px; text-align: center; overflow: hidden; }
+  .alert h3 { margin: 18px 16px 4px; font-size: 17px; }
+  .alert p { margin: 0 16px 16px; font-size: 13px; }
+  .alert .btns { display: flex; border-top: 1px solid #ccc; }
+  .alert .btns button { flex: 1; height: 44px; border: 0; background: none; font-size: 17px; color: #007aff; cursor: pointer; }
+  .alert .btns button + button { border-left: 1px solid #ccc; font-weight: 600; }
+  .toast { position: absolute; left: 16px; right: 16px; bottom: 28px; background: var(--D30); color: var(--L30); padding: 12px 14px; border-radius: 10px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="panel">
+  <h2>CollectionEditView</h2>
+  <p>Entry point (route params):</p>
+  <button id="openCollection">My.Collection { draftMode: false }</button>
+  <button id="openDraft">My.Collection { draftMode: true }</button>
+  <p><b>Variant:</b> chapter headers collapse (chevron) and have a select-all switch (dash = partially selected; tapping it selects all, tapping again clears all).</p>
+  <p>Tap a pack name to "open" the pack. Lead packs of an original cycle ask to mark the whole cycle.</p>
+  <button id="reset">Reset state</button>
+  <p>Redux state:</p>
+  <pre id="state"></pre>
+</div>
+
+<div class="phone" id="phone">
+  <div class="nav">
+    <button class="back" id="back" hidden aria-label="Back">
+      <svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg>
+      Back
+    </button>
+    <h1 id="title"></h1>
+  </div>
+  <div class="content" id="content"></div>
+  <div class="overlay" id="overlay">
+    <div class="alert" role="alertdialog">
+      <h3 id="alertTitle"></h3>
+      <p id="alertMsg"></p>
+      <div class="btns"><button id="alertNo">No</button><button id="alertYes">Yes</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+// ---------- mock data ----------
+const PACKS = {
+  core2026: { name: 'Core Set (2026)', cycle: 'core2026' },
+  tdc:      { name: 'The Drowned City', cycle: 'tdc' },
+  core:     { name: 'Core Set', cycle: 'core' },
+  rcore:    { name: 'Revised Core Set', cycle: 'core' },
+  dwlc: { name: 'The Dunwich Legacy Campaign Expansion', cycle: 'dwl' },
+  dwli: { name: 'The Dunwich Legacy Investigator Expansion', cycle: 'dwl' },
+  dwl:  { name: 'The Dunwich Legacy', cycle: 'dwl', lead: true },
+  tmm:  { name: 'The Miskatonic Museum', cycle: 'dwl' },
+  tece: { name: 'The Essex County Express', cycle: 'dwl' },
+  bota: { name: 'Blood on the Altar', cycle: 'dwl' },
+  uau:  { name: 'Undimensioned and Unseen', cycle: 'dwl' },
+  wda:  { name: 'Where Doom Awaits', cycle: 'dwl' },
+  litas:{ name: 'Lost in Time and Space', cycle: 'dwl' },
+  ptcc: { name: 'The Path to Carcosa Campaign Expansion', cycle: 'ptc' },
+  ptci: { name: 'The Path to Carcosa Investigator Expansion', cycle: 'ptc' },
+  ptc:  { name: 'The Path to Carcosa', cycle: 'ptc', lead: true },
+  eotp: { name: 'Echoes of the Past', cycle: 'ptc' },
+  tuo:  { name: 'The Unspeakable Oath', cycle: 'ptc' },
+  apot: { name: 'A Phantom of Truth', cycle: 'ptc' },
+  tpm:  { name: 'The Pallid Mask', cycle: 'ptc' },
+  bsr:  { name: 'Black Stars Rise', cycle: 'ptc' },
+  dca:  { name: 'Dim Carcosa', cycle: 'ptc' },
+  rtnotz: { name: 'Return to the Night of the Zealot', cycle: 'rt' },
+  rtdwl:  { name: 'Return to The Dunwich Legacy', cycle: 'rt' },
+  rtptc:  { name: 'Return to The Path to Carcosa', cycle: 'rt' },
+  nat: { name: 'Nathaniel Cho', cycle: 'starter' },
+  har: { name: 'Harvey Walters', cycle: 'starter' },
+  win: { name: 'Winifred Habbamock', cycle: 'starter' },
+};
+const ORIGINALS = { dwl: ['dwl','tmm','tece','bota','uau','wda','litas'], ptc: ['ptc','eotp','tuo','apot','tpm','bsr','dca'] };
+const CYCLE_PACKS = { ...ORIGINALS, dwl: [...ORIGINALS.dwl, 'dwlc', 'dwli'], ptc: [...ORIGINALS.ptc, 'ptcc', 'ptci'] };
+
+// Layout as PackListComponent builds it
+const COLLECTION_LAYOUT = [
+  { chapter: 'Chapter 2' },
+  { section: 'Core (2026)', packs: ['core2026'] },
+  { section: 'The Drowned City', packs: ['tdc'] },
+  { chapter: 'Chapter 1' },
+  { section: 'Core Set', packs: ['CORE', 'rcore'] },
+  { section: 'The Dunwich Legacy', packs: ['dwlc', 'dwli'], legacy: 'dwl' },
+  { section: 'The Path to Carcosa', packs: ['ptcc', 'ptci'], legacy: 'ptc' },
+  { section: 'Return to...', packs: ['rtnotz', 'rtdwl', 'rtptc'] },
+  { section: 'Investigator Starter Decks', packs: ['nat', 'har', 'win'] },
+];
+const DRAFT_LAYOUT = [ // cyclesOnly: cycles 2–49 collapse into "Campaigns Cycles", only lead packs
+  { chapter: 'Chapter 2' },
+  { section: 'Campaigns Cycles', packs: ['core2026', 'tdc'] },
+  { chapter: 'Chapter 1' },
+  { section: 'Core Set', packs: ['CORE', 'rcore'] },
+  { section: 'Campaigns Cycles', packs: ['dwl', 'ptc'] },
+  { section: 'Return to...', packs: ['rtnotz', 'rtdwl', 'rtptc'] },
+  { section: 'Investigator Starter Decks', packs: ['nat', 'har', 'win'] },
+];
+
+// ---------- state ----------
+function initialState() {
+  return {
+    stack: [{ draftMode: false }],
+    in_collection: { core: true, dwlc: true, dwli: true, rtnotz: true },
+    draft: { core: true, dwl: true },
+    ignore_collection: false,
+    draftSeparatePacks: true, // draft_from_collection = !draftSeparatePacks
+    showLegacy: {},
+    collapsed: {}, // per mode + chapter
+  };
+}
+let S = initialState();
+const route = () => S.stack[S.stack.length - 1];
+const draftFromCollection = () => !S.draftSeparatePacks;
+// getDraftPacks selector
+const draftPacks = () => (!S.draftSeparatePacks ? S.in_collection : S.draft);
+
+// ---------- actions ----------
+function setChecked(code, value) {
+  if (route().draftMode) S.draft[code] = value;      // setPackDraft
+  else S.in_collection[code] = value;                  // setInCollection
+  render();
+}
+function setCycleChecked(cycle, value) {
+  if (route().draftMode) { S.draft[cycle] = value; }  // setPackDraft(cycle_code) — mirrors the code as written
+  else (CYCLE_PACKS[cycle] || [cycle]).forEach(c => S.in_collection[c] = value); // setCycleInCollection
+  render();
+}
+
+// ---------- rendering helpers ----------
+const CHECK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>';
+const PACK_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3" width="13" height="17" rx="2"/><path d="M8 7h5M8 11h5"/><path d="M19 6v14a1 1 0 0 1-1 1H7"/></svg>';
+const ICONS = {
+  show: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
+  draft: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="10" height="14" rx="1.5"/><rect x="11" y="3" width="10" height="14" rx="1.5" transform="rotate(8 16 10)"/></svg>',
+  card: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/></svg>',
+};
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+let handlers = [];
+const h = fn => { handlers.push(fn); return handlers.length - 1; };
+
+function switchHtml(checked, onToggle, label) {
+  const disabled = !onToggle;
+  const state = checked === 'mixed' ? 'mixed' : String(!!checked);
+  const role = checked === 'mixed' ? 'checkbox' : 'switch';
+  return `<button class="switch" role="${role}" aria-checked="${state}" aria-label="${esc(label)}" ${disabled ? 'disabled' : `data-h="${h(onToggle)}"`}><span class="circle">${CHECK}<span class="dash"></span></span></button>`;
+}
+
+// ---------- chapter selection ----------
+// Every selectable item below a chapter. Collection mode includes the (possibly hidden) original release packs.
+function chapterItems(layout, startIdx, draftMode) {
+  const items = [];
+  for (let i = startIdx + 1; i < layout.length && !layout[i].chapter; i++) {
+    const block = layout[i];
+    for (const code of block.packs) items.push(code);
+    if (block.legacy && !draftMode) items.push(...ORIGINALS[block.legacy]);
+  }
+  return items;
+}
+// 'CORE' counts as two items: "Core Set" (= !no_core) and "Second Core Set" (= core)
+function chapterState(items, cs) {
+  const values = items.flatMap(c => c === 'CORE' ? [!cs.no_core, !!cs.core] : [!!cs[c]]);
+  const n = values.filter(Boolean).length;
+  return { n, total: values.length, value: n === 0 ? false : n === values.length ? true : 'mixed' };
+}
+function setChapter(items, value) {
+  const target = route().draftMode ? S.draft : S.in_collection;
+  for (const code of items) {
+    if (code === 'CORE') { target.no_core = !value; target.core = value; }
+    else target[code] = value;
+  }
+  render();
+}
+function actionRow(icon, title, desc, value, onChange) {
+  return `<div class="action-row"><div class="icon">${ICONS[icon]}</div><div class="text"><div class="title">${esc(title)}</div><div class="desc">${esc(desc)}</div></div>${switchHtml(value, () => onChange(!value), title)}</div>`;
+}
+
+// PackRow
+function packRow({ code, name, checked, onCheck }) {
+  const showSwitch = !!onCheck || checked;
+  return `<div class="row">
+    <button class="tap" data-h="${h(() => toast(`→ navigate('Pack', { pack_code: '${code}' })`))}">
+      <span class="pack-icon">${PACK_ICON}</span><span class="name">${esc(name)}</span>
+    </button>
+    ${showSwitch ? `<div class="sw-wrap">${switchHtml(checked, onCheck, name)}</div>` : ''}
+  </div>`;
+}
+
+function renderPackList(cs, canEdit) {
+  const draftMode = route().draftMode;
+  const cyclesOnly = draftMode;
+  const layout = draftMode ? DRAFT_LAYOUT : COLLECTION_LAYOUT;
+  let out = '';
+  let hidden = false;
+  for (let i = 0; i < layout.length; i++) {
+    const block = layout[i];
+    if (block.chapter) {
+      const key = `${draftMode ? 'draft' : 'collection'}:${block.chapter}`;
+      const collapsed = !!S.collapsed[key];
+      hidden = collapsed;
+      const items = chapterItems(layout, i, draftMode);
+      const st = chapterState(items, cs);
+      out += `<div class="chapter">
+        <button class="toggle" aria-expanded="${!collapsed}" data-h="${h(() => { S.collapsed[key] = !collapsed; render(); })}">
+          <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+          ${block.chapter} <span class="count">${st.n}/${st.total}</span>
+        </button>
+        ${(canEdit || st.n) ? `<div class="sw-wrap">${switchHtml(st.value, canEdit ? () => setChapter(items, st.value !== true) : undefined, `Select all of ${block.chapter}`)}</div>` : ''}
+      </div>`;
+      continue;
+    }
+    if (hidden) continue;
+    out += `<div class="section">${esc(block.section)}</div>`;
+    let codes = block.packs;
+    if (block.legacy) {
+      const originals = ORIGINALS[block.legacy];
+      const anyChecked = originals.some(c => cs[c]);
+      if (S.showLegacy[block.legacy] || anyChecked) codes = codes.concat(originals);
+    }
+    for (const code of codes) {
+      if (code === 'CORE') {
+        // includeNoCore: "Core Set" (no_core inverted) + "Second Core Set" (core)
+        out += packRow({
+          code: 'core', name: 'Core Set', checked: !cs.no_core,
+          onCheck: canEdit && !cs.core ? () => setChecked('no_core', !cs.no_core ? true : false) : undefined,
+        });
+        if (!cs.no_core) {
+          out += packRow({ code: 'core', name: 'Second Core Set', checked: !!cs.core, onCheck: canEdit ? () => onPackToggle('core', cs) : undefined });
+        }
+        continue;
+      }
+      out += packRow({ code, name: PACKS[code].name, checked: !!cs[code], onCheck: canEdit ? () => onPackToggle(code, cs) : undefined });
+    }
+    if (block.legacy && !(S.showLegacy[block.legacy] || ORIGINALS[block.legacy].some(c => cs[c]))) {
+      out += `<button class="show-legacy" data-h="${h(() => { S.showLegacy[block.legacy] = true; render(); })}">${ICONS.show} Show original release packs</button>`;
+    }
+  }
+  return out;
+}
+
+// PackRow.onCheckPress
+function onPackToggle(code, cs) {
+  const value = !cs[code];
+  const pack = PACKS[code] || {};
+  const cycleList = ORIGINALS[pack.cycle] || [];
+  if (route().draftMode) { // alwaysCycle
+    if (pack.lead) setCycleChecked(code, value); else setChecked(code, value);
+    return;
+  }
+  setChecked(code, value);
+  if (pack.lead && cycleList.length) {
+    confirm(value ? 'Mark entire cycle?' : 'Clear entire cycle?',
+      `${value ? 'Mark' : 'Clear'} all packs in the ${pack.name} cycle?`,
+      () => setCycleChecked(pack.cycle, value));
+  }
+}
+
+function render() {
+  handlers = [];
+  const { draftMode } = route();
+  document.getElementById('title').textContent = draftMode ? 'Choose Packs' : 'Edit Collection';
+  document.getElementById('back').hidden = S.stack.length < 2;
+  let html = '';
+  if (draftMode) {
+    const dfc = draftFromCollection();
+    html += `<div style="padding-top:8px">${actionRow('draft', 'Draft from card collection',
+      dfc ? 'Disable to choose which packs to draft from' : 'Draft using your card collection',
+      dfc, v => { S.draftSeparatePacks = !v; render(); })}</div>`;
+    if (dfc) html += `<button class="deck-button" data-h="${h(() => { S.stack.push({ draftMode: false }); render(); })}">${ICONS.card} Edit Collection</button>`;
+    html += renderPackList(draftPacks(), !dfc);
+  } else {
+    html += `<p class="intro">Use these controls to limit which cards are visible while searching, building decks, or upgrading cards to those in your own collection.</p>`;
+    html += actionRow('show', 'Show all cards',
+      S.ignore_collection ? 'Disable to choose individual packs to show' : 'All cards are shown throughout the app',
+      S.ignore_collection, v => { S.ignore_collection = v; render(); });
+    if (!S.ignore_collection) html += renderPackList(S.in_collection, true);
+  }
+  const content = document.getElementById('content');
+  const scroll = content.scrollTop;
+  content.innerHTML = html;
+  content.scrollTop = scroll;
+  document.getElementById('state').textContent = JSON.stringify({
+    route: route(), stackDepth: S.stack.length,
+    ignore_collection: S.ignore_collection, draftSeparatePacks: S.draftSeparatePacks,
+    in_collection: trueKeys(S.in_collection), draft: trueKeys(S.draft),
+  }, null, 1);
+  document.getElementById('openCollection').classList.toggle('on', S.stack.length === 1 && !draftMode);
+  document.getElementById('openDraft').classList.toggle('on', S.stack[0].draftMode);
+}
+const trueKeys = o => Object.keys(o).filter(k => o[k]);
+
+// ---------- chrome ----------
+document.getElementById('phone').addEventListener('click', e => {
+  const el = e.target.closest('[data-h]');
+  if (el && !el.disabled) handlers[+el.dataset.h]();
+});
+document.getElementById('back').onclick = () => { S.stack.pop(); render(); };
+document.getElementById('openCollection').onclick = () => { S.stack = [{ draftMode: false }]; render(); };
+document.getElementById('openDraft').onclick = () => { S.stack = [{ draftMode: true }]; render(); };
+document.getElementById('reset').onclick = () => { S = initialState(); render(); };
+
+let pendingYes = null;
+function confirm(title, msg, onYes) {
+  document.getElementById('alertTitle').textContent = title;
+  document.getElementById('alertMsg').textContent = msg;
+  pendingYes = onYes;
+  document.getElementById('overlay').classList.add('open');
+}
+document.getElementById('alertNo').onclick = () => document.getElementById('overlay').classList.remove('open');
+document.getElementById('alertYes').onclick = () => { document.getElementById('overlay').classList.remove('open'); pendingYes && pendingYes(); };
+
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1600);
+}
+
+render();
+</script>
+</body>
+</html>
