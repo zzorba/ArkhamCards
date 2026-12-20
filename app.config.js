@@ -115,6 +115,7 @@ module.exports = {
     plugins: [
       './plugins/withRNScreensFragmentFactory.js',
       './plugins/withFmtXcode16Fix.js',
+      './plugins/withSymbolAssets.js',
       '@react-native-vector-icons/icomoon',
       [
         'react-native-edge-to-edge',

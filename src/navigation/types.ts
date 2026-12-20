@@ -1,4 +1,4 @@
-import { NavigationProp } from '@react-navigation/native';
+import { NavigationProp, NavigatorScreenParams } from '@react-navigation/native';
 
 // Deck screens
 import { DeckDetailProps } from '@components/deck/DeckDetailView';
@@ -169,7 +169,7 @@ export type CardsStackParamList = BasicStackParamList & {
 
 // Root Stack Navigator types (screens that cover entire app)
 export type RootStackParamList = BasicStackParamList & {
-  Tabs: undefined;
+  Tabs: NavigatorScreenParams<TabParamList> | undefined;
 
   // Deck screens (root level)
   Deck: DeckDetailProps;

@@ -23,6 +23,8 @@ import HeaderButton from '@components/core/HeaderButton';
 import { useFilterButton } from '../hooks';
 import { useSortDialog } from '../CardSortDialog';
 import TuneButton from './TuneButton';
+import { IOS_LIQUID_GLASS } from '@navigation/headerOptions';
+import NativeMythosToggle from './NativeMythosToggle';
 
 export function useFilterSortDialog(filterId: string, screenType: CardScreenType): [React.ReactNode, () => void] {
   const mythosModeSelector = useCallback((state: AppState) => getMythosMode(state, filterId), [filterId]);
@@ -114,9 +116,14 @@ export default function CardSearchComponent(props: Props) {
   // Set up header buttons
   useEffect(() => {
     navigation.setOptions({
-      headerLeft: mythosToggle ? () => (
-        <MythosButton filterId={filterId} />
-      ) : undefined,
+      ...(mythosToggle && IOS_LIQUID_GLASS ? {
+        headerLeft: () => <NativeMythosToggle filterId={filterId} />,
+        headerLeftBackgroundVisible: false,
+      } : {
+        headerLeft: mythosToggle ? () => (
+          <MythosButton filterId={filterId} />
+        ) : undefined,
+      }),
       headerRight: () => (
         <>
           <TuneButton

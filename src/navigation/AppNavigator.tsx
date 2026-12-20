@@ -1,6 +1,7 @@
 import React, { useRef, useCallback, useEffect, useState } from 'react';
 import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native';
 import { createBottomTabNavigator, BottomTabScreenProps, BottomTabNavigationOptions } from '@react-navigation/bottom-tabs';
+import { createNativeBottomTabNavigator, NativeBottomTabNavigationOptions } from '@react-navigation/bottom-tabs/unstable';
 import { createNativeStackNavigator, NativeStackNavigationOptions } from '@react-navigation/native-stack';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -126,6 +127,7 @@ import COLORS from '@styles/colors';
 import { Appearance } from 'react-native';
 import { ApolloClient } from '@apollo/client';
 import { Persistor } from 'redux-persist/es/types';
+import { coloredHeaderButtonOptions, IOS_LIQUID_GLASS } from '@navigation/headerOptions';
 import { CHANGE_TAB, BROWSE_CARDS, BROWSE_DECKS, BROWSE_CAMPAIGNS, BROWSE_SETTINGS } from '@actions/types';
 import {
   RootStackParamList,
@@ -138,6 +140,16 @@ import {
 } from './types';
 
 const Tab = createBottomTabNavigator<TabParamList>();
+const NativeTab = createNativeBottomTabNavigator<TabParamList>();
+const ALL_TABS = [BROWSE_CARDS, BROWSE_DECKS, BROWSE_CAMPAIGNS, BROWSE_SETTINGS];
+
+// Template images rendered from the app icon font, for the native (Liquid Glass) tab bar.
+const NATIVE_TAB_ICONS = {
+  CardsTab: require('../../assets/images/native-icons/tab-cards.png'),
+  DecksTab: require('../../assets/images/native-icons/tab-decks.png'),
+  CampaignsTab: require('../../assets/images/native-icons/tab-campaigns.png'),
+  SettingsTab: require('../../assets/images/native-icons/tab-settings.png'),
+};
 const CardsStack = createNativeStackNavigator<CardsStackParamList>();
 const DecksStack = createNativeStackNavigator<DecksStackParamList>();
 const CampaignsStack = createNativeStackNavigator<CampaignsStackParamList>();
@@ -186,6 +198,7 @@ function getDeckScreenOptionsWithBackground(headerBackgroundColor: string | unde
         color: textColor,
       },
       statusBarStyle: isUpgrade ? ('dark' as const) : ('light' as const),
+      ...coloredHeaderButtonOptions,
     } : {}),
   };
 }
@@ -778,7 +791,6 @@ function TabNavigatorInner() {
   const darkMode = system ? Appearance.getColorScheme() === 'dark' : themeOverride === 'dark';
   const colors = darkMode ? DARK_THEME : LIGHT_THEME;
 
-  const ALL_TABS = [BROWSE_CARDS, BROWSE_DECKS, BROWSE_CAMPAIGNS, BROWSE_SETTINGS];
   const screenOptions = useCallback(({ route }: { route: BottomTabScreenProps<TabParamList>['route'] }): BottomTabNavigationOptions => ({
     tabBarIcon: ({ color, size }) => {
       let iconName: string;
@@ -808,33 +820,71 @@ function TabNavigatorInner() {
     },
     headerShown: false,
   }), [colors]);
+  const onTabPress = useCallback((target: string | undefined) => {
+    // Get tab index from route name
+    const tabIndex = ALL_TABS.findIndex(tab => {
+      switch (target?.split('-')[0]) {
+        case 'CardsTab':
+          return tab === BROWSE_CARDS;
+        case 'DecksTab':
+          return tab === BROWSE_DECKS;
+        case 'CampaignsTab':
+          return tab === BROWSE_CAMPAIGNS;
+        case 'SettingsTab':
+          return tab === BROWSE_SETTINGS;
+        default:
+          return false;
+      }
+    });
+    if (tabIndex !== -1) {
+      dispatch({
+        type: CHANGE_TAB,
+        tab: ALL_TABS[tabIndex],
+      });
+    }
+  }, [dispatch]);
+  const nativeScreenOptions = useCallback(({ route }: { route: BottomTabScreenProps<TabParamList>['route'] }): NativeBottomTabNavigationOptions => ({
+    tabBarIcon: { type: 'image', source: NATIVE_TAB_ICONS[route.name] },
+    tabBarActiveTintColor: colors.D30,
+    tabBarInactiveTintColor: colors.M,
+    tabBarLabelStyle: {
+      fontFamily: 'Alegreya-Medium',
+      fontSize: 12,
+      fontWeight: '500',
+    },
+  }), [colors]);
+  if (IOS_LIQUID_GLASS) {
+    return (
+      <NativeTab.Navigator
+        screenListeners={{ tabPress: (e) => onTabPress(e.target) }}
+        screenOptions={nativeScreenOptions}
+      >
+        <NativeTab.Screen
+          name="CardsTab"
+          component={CardsStackNavigator}
+          options={{ tabBarLabel: cardsLabel }}
+        />
+        <NativeTab.Screen
+          name="DecksTab"
+          component={DecksStackNavigator}
+          options={{ tabBarLabel: decksLabel }}
+        />
+        <NativeTab.Screen
+          name="CampaignsTab"
+          component={CampaignsStackNavigator}
+          options={{ tabBarLabel: campaignsLabel }}
+        />
+        <NativeTab.Screen
+          name="SettingsTab"
+          component={SettingsStackNavigator}
+          options={{ tabBarLabel: settingsLabel }}
+        />
+      </NativeTab.Navigator>
+    );
+  }
   return (
     <Tab.Navigator
-      screenListeners={{
-        tabPress: (e) => {
-          // Get tab index from route name
-          const tabIndex = ALL_TABS.findIndex(tab => {
-            switch (e.target?.split('-')[0]) {
-              case 'CardsTab':
-                return tab === BROWSE_CARDS;
-              case 'DecksTab':
-                return tab === BROWSE_DECKS;
-              case 'CampaignsTab':
-                return tab === BROWSE_CAMPAIGNS;
-              case 'SettingsTab':
-                return tab === BROWSE_SETTINGS;
-              default:
-                return false;
-            }
-          });
-          if (tabIndex !== -1) {
-            dispatch({
-              type: CHANGE_TAB,
-              tab: ALL_TABS[tabIndex],
-            });
-          }
-        },
-      }}
+      screenListeners={{ tabPress: (e) => onTabPress(e.target) }}
       screenOptions={screenOptions}
     >
       <Tab.Screen
@@ -1028,9 +1078,9 @@ function AppNavigatorInner({ navigationRef }: {
       screens: {
         Tabs: {
           screens: {
-            Cards: 'cards',
-            Decks: 'decks',
-            Campaigns: 'campaigns',
+            CardsTab: 'cards',
+            DecksTab: 'decks',
+            CampaignsTab: 'campaigns',
             SettingsTab: 'settings',
           },
         },
