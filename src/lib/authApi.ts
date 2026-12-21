@@ -11,7 +11,7 @@ const NETWORK_RETRY_DELAY_MS = 2000;
 
 // fetch only rejects when no response came back at all (no signal, DNS failure, etc).
 // Idempotent requests get one retry after a short delay before we give up.
-async function fetchArkhamDb(uri: string, options: RequestInit, idempotent: boolean): Promise<Response> {
+async function fetchWithRetry(uri: string, options: RequestInit, idempotent: boolean): Promise<Response> {
   try {
     return await fetch(uri, options);
   } catch (e) {
@@ -26,6 +26,15 @@ async function fetchArkhamDb(uri: string, options: RequestInit, idempotent: bool
     }
     throw new Error(t`Could not reach ArkhamDB. Please check your connection and try again.`);
   }
+}
+
+async function fetchArkhamDb(uri: string, options: RequestInit, idempotent: boolean): Promise<Response> {
+  const response = await fetchWithRetry(uri, options, idempotent);
+  if (response.status === 401) {
+    // The token was revoked or rejected (its JSON error body must not be read as data).
+    throw new Error('badAccessToken');
+  }
+  return response;
 }
 
 interface Params {
@@ -116,6 +125,9 @@ export async function decks(existingLastModified?: string): Promise<DecksRespons
       cacheHit: true,
     };
     return Promise.resolve(result);
+  }
+  if (response.status !== 200) {
+    throw new Error(`Non-200 Status: ${response.status}`);
   }
   const lastModified = response.headers.get('Last-Modified');
   const json = await response.json();
